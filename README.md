@@ -1,0 +1,40 @@
+# Server Project
+
+**A gaming laptop turned home server, and the six apps I built to run on it.**
+
+Website: https://openvibes.github.io/server-project/
+
+Movies, notes, printing, dictation and AI agents, all on my own hardware, with the AI on its own GPU.
+Every service listens only on a private Tailscale network, and nothing goes to someone else's cloud.
+
+## The apps
+
+| App | What it is | Code |
+|---|---|---|
+| **Surflex** | Your own streaming service: HLS streaming for any file, CLIP scene search, Whisper subtitles, LLM synopses, real accounts | private beta |
+| **NotesSync AI** | Notion-style notes for macOS and Android with offline sync, hybrid search, Ask AI and an MCP server | [OpenVibes/notessync-ai](https://github.com/OpenVibes/notessync-ai) |
+| **Printify** | Edit, merge and print photos and PDFs from a phone, on the device or through your own print server | [OpenVibes/printify](https://github.com/OpenVibes/printify) |
+| **WisprRam** | Self-hosted voice dictation: hold a key, speak, clean text in any app | [OpenVibes/wisprram](https://github.com/OpenVibes/wisprram) |
+| **Tasteful** | Write your taste once and every AI agent follows it, over MCP, with an approval inbox | private beta |
+| **Hostdeck** | One deck for every machine you can SSH into: the remote for this whole server | [OpenVibes/hostdeck](https://github.com/OpenVibes/hostdeck) |
+
+## How it runs
+
+- A gaming laptop with an RTX 4060 (8 GB), Ubuntu 26.04 and Docker Compose, one project per app.
+- One Ollama shared by every app (Qwen 2.5 3B and 7B, bge-m3), plus faster-whisper and CLIP.
+- Tailscale only: the firewall denies the LAN, and Docker's published ports are blocked on every non-tailnet interface.
+
+## This site
+
+Plain HTML, CSS and JavaScript with no build step and no dependencies, served by GitHub Pages from `main`.
+Preview it with any static server:
+
+```bash
+python3 -m http.server 8000
+```
+
+The motion respects `prefers-reduced-motion`. The design follows my own `webdev/motions` taste from Tasteful.
+
+## License
+
+MIT

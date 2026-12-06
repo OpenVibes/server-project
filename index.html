@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server Project: a whole cloud under my desk</title>
+  <meta name="description" content="A gaming laptop turned home server, and the six apps I built to run on it: Surflex, NotesSync AI, Printify, WisprRam, Tasteful and Hostdeck. Local AI, private by default, no one else's cloud.">
+  <meta name="theme-color" content="#08080c">
+  <meta property="og:title" content="Server Project">
+  <meta property="og:description" content="A gaming laptop turned home server, and the six apps I built to run on it.">
+  <meta property="og:image" content="https://openvibes.github.io/server-project/assets/og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mascot.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Server Project, back to top">
+      <svg class="mascot" viewBox="0 0 64 64" aria-hidden="true"><use href="#boxy"/></svg>
+      <span>Server Project</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#why">Why</a>
+      <a href="#apps">Apps</a>
+      <a href="#how">How it runs</a>
+      <a href="#timeline">Timeline</a>
+    </nav>
+    <a class="btn small ghost magnetic" href="https://github.com/OpenVibes/server-project">GitHub</a>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <canvas class="hero-bg" aria-hidden="true"></canvas>
+      <div class="hero-grain" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="pill"><span class="led"></span>6 apps · 1 laptop · 0 cloud bills</p>
+          <h1 class="split">
+            <span class="w">My</span> <span class="w">own</span>
+            <span class="swap" aria-live="off"><span class="grad" id="swap">streaming service</span></span>
+            <span class="w">under</span> <span class="w">my</span> <span class="w">desk.</span>
+          </h1>
+          <p class="lede">Server Project is a gaming laptop turned home server, and the six apps I wrote to run on it.
+            Movies, notes, printing, dictation and AI agents, all on my own hardware, with the AI on its own GPU.
+            Nothing goes to someone else's cloud.</p>
+          <div class="ctas">
+            <a class="btn primary magnetic" href="#apps">Explore the apps</a>
+            <a class="btn ghost magnetic" href="https://github.com/OpenVibes">See the code</a>
+          </div>
+        </div>
+
+        <div class="term" aria-label="What the server is running">
+          <div class="term-bar"><i></i><i></i><i></i><span>server:~$ status</span></div>
+          <ul class="term-body">
+            <li><b class="dot"></b><span class="n">surflex</span><span class="p">:8830</span><span class="s">streaming</span></li>
+            <li><b class="dot"></b><span class="n">tasteful</span><span class="p">:8820</span><span class="s">syncing tastes</span></li>
+            <li><b class="dot"></b><span class="n">printify</span><span class="p">:8810</span><span class="s">printer ready</span></li>
+            <li><b class="dot"></b><span class="n">notessync</span><span class="p">:8800</span><span class="s">indexing notes</span></li>
+            <li><b class="dot"></b><span class="n">wisprram</span><span class="p">:8790</span><span class="s">whisper on GPU</span></li>
+            <li><b class="dot amber"></b><span class="n">ollama</span><span class="p">:11434</span><span class="s">qwen2.5 · bge-m3</span></li>
+          </ul>
+          <div class="term-gpu">
+            <span>RTX 4060 · 8 GB</span>
+            <div class="bar"><i></i></div>
+            <span class="muted">5 local models</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <ul class="stats">
+          <li><strong data-count="6">6</strong><span>apps built</span></li>
+          <li><strong data-count="4">4</strong><span>weeks, Nov 9 to Dec 6</span></li>
+          <li><strong data-count="5">5</strong><span>AI models running locally</span></li>
+          <li><strong data-count="3">3</strong><span>MCP servers for AI agents</span></li>
+          <li><strong data-count="0">0</strong><span>ports open to the internet</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Why -->
+    <section class="section" id="why">
+      <div class="wrap">
+        <p class="eyebrow reveal">Why</p>
+        <h2 class="reveal">My stuff should live with me.</h2>
+        <p class="intro reveal">It started with a gaming laptop that sat idle most of the day, and a list of services doing jobs it could do.
+          Each app here began as "why does this need someone else's server?" and ended as something I use from my Mac,
+          my phone and my terminal.</p>
+
+        <div class="why-grid">
+          <article class="why reveal">
+            <span class="why-ico" aria-hidden="true">◎</span>
+            <h3>Own the data</h3>
+            <p>Movies, home videos, notes and print files stay on a disk I can touch. No upload limits, no storage plan, no account on a stranger's server.</p>
+          </article>
+          <article class="why reveal">
+            <span class="why-ico" aria-hidden="true">⚡</span>
+            <h3>AI that runs at home</h3>
+            <p>Whisper, CLIP, Qwen 2.5 and bge-m3 run on an RTX 4060. Fast, private, and free per request, so the apps can use AI everywhere.</p>
+          </article>
+          <article class="why reveal">
+            <span class="why-ico" aria-hidden="true">✦</span>
+            <h3>Built for agents too</h3>
+            <p>Notes, printing and tastes speak MCP. Claude and other agents can search my notes, print a PDF or read how I like my UI.</p>
+          </article>
+          <article class="why reveal">
+            <span class="why-ico" aria-hidden="true">⛨</span>
+            <h3>Private by default</h3>
+            <p>Every service listens only on my Tailscale network. The firewall drops everything else, even from my own Wi-Fi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apps -->
+    <section class="section" id="apps">
+      <div class="wrap">
+        <p class="eyebrow reveal">The apps</p>
+        <h2 class="reveal">Six apps, one box.</h2>
+
+        <div class="filters reveal" role="group" aria-label="Filter apps">
+          <button class="chip on" data-filter="all" aria-pressed="true">All <em>6</em></button>
+          <button class="chip" data-filter="ai" aria-pressed="false">AI <em>4</em></button>
+          <button class="chip" data-filter="media" aria-pressed="false">Media <em>1</em></button>
+          <button class="chip" data-filter="productivity" aria-pressed="false">Productivity <em>3</em></button>
+          <button class="chip" data-filter="dev" aria-pressed="false">Dev tools <em>2</em></button>
+        </div>
+
+        <div class="grid">
+          <!-- Surflex -->
+          <article class="card reveal" data-cats="media ai" style="--hue: 320">
+            <div class="shot"><img src="assets/shots/surflex.jpg" width="1600" height="1000" loading="lazy" alt="Surflex home screen with a featured title and a row of new videos"></div>
+            <div class="card-body">
+              <div class="card-head">
+                <img class="ico" src="assets/icons/surflex.svg" width="40" height="40" alt="">
+                <div>
+                  <h3>Surflex</h3>
+                  <p class="tag">Your own streaming service</p>
+                </div>
+                <span class="badges"><span class="badge beta">Private beta</span><span class="port">:8830</span></span>
+              </div>
+              <ul class="points">
+                <li>Streams MKV, MP4 and AVI in any browser: repackaged once to HLS, with every audio track and subtitle kept.</li>
+                <li>Learns what's inside: CLIP tags scenes and searches by what's on screen, Whisper writes missing subtitles, a local LLM writes the synopsis.</li>
+                <li>Real accounts: invites, two-step sign-in, per-library access and signed media links. Plus a native Mac app.</li>
+              </ul>
+              <p class="stack"><span>Python</span><span>FastAPI</span><span>FFmpeg</span><span>HLS</span><span>CLIP</span><span>Whisper</span><span>Ollama</span><span>Swift</span></p>
+            </div>
+          </article>
+
+          <!-- NotesSync -->
+          <article class="card reveal" data-cats="productivity ai" style="--hue: 230">
+            <div class="shot"><img src="assets/shots/notessync.jpg" width="1600" height="1025" loading="lazy" alt="NotesSync AI on macOS: a page with nested sub-pages in the sidebar"></div>
+            <div class="card-body">
+              <div class="card-head">
+                <img class="ico" src="assets/icons/notessync.svg" width="40" height="40" alt="">
+                <div>
+                  <h3>NotesSync AI</h3>
+                  <p class="tag">Notion-style notes that AI can read and edit</p>
+                </div>
+                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8800</span></span>
+              </div>
+              <ul class="points">
+                <li>Offline-first block editor on macOS (SwiftUI) and Android (Compose), synced with a three-way merge.</li>
+                <li>Hybrid search: Postgres full-text and trigrams plus bge-m3 embeddings, merged with reciprocal rank fusion.</li>
+                <li>Ask AI answers from your own notes with citations, and an MCP server lets Claude search and edit them.</li>
+              </ul>
+              <p class="stack"><span>FastAPI</span><span>PostgreSQL</span><span>pgvector</span><span>Ollama</span><span>SwiftUI</span><span>Kotlin</span><span>MCP</span></p>
+              <p class="links">
+                <a class="link" href="https://openvibes.github.io/notessync-ai/">Website ↗</a>
+                <a class="link" href="https://github.com/OpenVibes/notessync-ai">GitHub ↗</a>
+              </p>
+            </div>
+          </article>
+
+          <!-- Printify -->
+          <article class="card reveal" data-cats="productivity" style="--hue: 28">
+            <div class="shot phones" aria-hidden="false">
+              <img src="assets/shots/home.webp" width="448" height="1000" loading="lazy" alt="Printify home screen">
+              <img src="assets/shots/editor.webp" width="448" height="1000" loading="lazy" alt="Printify editor with the Document filter">
+              <img src="assets/shots/merge.webp" width="448" height="1000" loading="lazy" alt="Printify merge screen">
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <img class="ico" src="assets/icons/printify.png" width="40" height="40" alt="">
+                <div>
+                  <h3>Printify</h3>
+                  <p class="tag">Edit, merge and print from your phone</p>
+                </div>
+                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8810</span></span>
+              </div>
+              <ul class="points">
+                <li>Crop, filter and merge photos and PDFs, then print on the device or through your own print server.</li>
+                <li>Turned an old USB-only laser that Linux barely supports into a network printer, with the open-source captdriver and CUPS.</li>
+                <li>Jobs wait while the printer is off, and AI assistants can print over MCP.</li>
+              </ul>
+              <p class="stack"><span>FastAPI</span><span>SQLite</span><span>CUPS / IPP</span><span>Kotlin</span><span>Compose</span><span>pdf.js</span><span>MCP</span></p>
+              <p class="links">
+                <a class="link" href="https://openvibes.github.io/printify/">Website ↗</a>
+                <a class="link" href="https://openvibes.github.io/printify/web/">Web app ↗</a>
+                <a class="link" href="https://github.com/OpenVibes/printify">GitHub ↗</a>
+              </p>
+            </div>
+          </article>
+
+          <!-- WisprRam -->
+          <article class="card reveal" data-cats="ai productivity" style="--hue: 265">
+            <div class="shot"><img src="assets/shots/wisprram.jpg" width="1600" height="1047" loading="lazy" alt="WisprRam home screen in dark mode"></div>
+            <div class="card-body">
+              <div class="card-head">
+                <img class="ico" src="assets/icons/wisprram.png" width="40" height="40" alt="">
+                <div>
+                  <h3>WisprRam</h3>
+                  <p class="tag">Self-hosted voice dictation</p>
+                </div>
+                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8790</span></span>
+              </div>
+              <ul class="points">
+                <li>Hold a key, speak, and clean text lands in any app on macOS, Windows or Linux.</li>
+                <li>faster-whisper large-v3-turbo plus a local Qwen 2.5 for clean-up: a 3-second clip comes back in about 0.4 s.</li>
+                <li>Command mode, writing styles, a personal dictionary and snippets.</li>
+              </ul>
+              <p class="stack"><span>Electron</span><span>React</span><span>FastAPI</span><span>faster-whisper</span><span>Ollama</span><span>SQLite</span></p>
+              <p class="links">
+                <a class="link" href="https://openvibes.github.io/wisprram/">Website ↗</a>
+                <a class="link" href="https://github.com/OpenVibes/wisprram">GitHub ↗</a>
+              </p>
+            </div>
+          </article>
+
+          <!-- Tasteful -->
+          <article class="card reveal" data-cats="ai dev" style="--hue: 160">
+            <div class="shot"><img src="assets/shots/tasteful.jpg" width="1600" height="1000" loading="lazy" alt="Tasteful landing page: Your taste, in every Codex"></div>
+            <div class="card-body">
+              <div class="card-head">
+                <img class="ico" src="assets/icons/tasteful.svg" width="40" height="40" alt="">
+                <div>
+                  <h3>Tasteful</h3>
+                  <p class="tag">Write your taste once, every AI agent follows it</p>
+                </div>
+                <span class="badges"><span class="badge beta">Private beta</span><span class="port">:8820</span></span>
+              </div>
+              <ul class="points">
+                <li>Tastes are Markdown with revisions, grouped by category. Claude Code, Codex, Gemini and Cursor read them over MCP.</li>
+                <li>Agents propose new rules as they learn what you like, and you approve them in an inbox.</li>
+                <li>Finds every CLAUDE.md, AGENTS.md and SKILL.md on your computers and draws them as a map you can edit.</li>
+              </ul>
+              <p class="note">This page follows my own <code>webdev/motions</code> taste, served by Tasteful.</p>
+              <p class="stack"><span>Python</span><span>FastAPI</span><span>MCP</span><span>SwiftUI</span><span>ES modules</span></p>
+            </div>
+          </article>
+
+          <!-- Hostdeck -->
+          <article class="card reveal" data-cats="dev" style="--hue: 195">
+            <div class="shot"><img src="assets/shots/hostdeck.jpg" width="1600" height="1146" loading="lazy" alt="Hostdeck controlling a Linux desktop: sound, media, power, containers and services"></div>
+            <div class="card-body">
+              <div class="card-head">
+                <img class="ico" src="assets/icons/hostdeck.png" width="40" height="40" alt="">
+                <div>
+                  <h3>Hostdeck</h3>
+                  <p class="tag">The remote for this whole server</p>
+                </div>
+                <span class="badges"><span class="badge oss">Open source</span><span class="port">ssh</span></span>
+              </div>
+              <ul class="points">
+                <li>Live stats, sound, brightness, lock, media keys, Docker containers and services for every host in your SSH config.</li>
+                <li>Health tab: services, logins, failed SSH attempts, pending restarts and what is using the GPU.</li>
+                <li>Native Mac app with a menu bar panel, plus a web client for Linux and Windows. Nothing to install on the hosts.</li>
+              </ul>
+              <p class="stack"><span>Swift</span><span>SwiftUI</span><span>Python</span><span>SSH</span><span>Bash</span></p>
+              <p class="links">
+                <a class="link" href="https://openvibes.github.io/hostdeck/">Website ↗</a>
+                <a class="link" href="https://github.com/OpenVibes/hostdeck">GitHub ↗</a>
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it runs -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <p class="eyebrow reveal">How it runs</p>
+        <h2 class="reveal">One laptop, one private network.</h2>
+
+        <div class="how">
+          <div class="diagram reveal" aria-label="Devices reach the server only through Tailscale">
+            <div class="row devices">
+              <span class="node">Mac</span>
+              <span class="node">Android phone</span>
+              <span class="node">Browser</span>
+              <span class="node">AI agents</span>
+            </div>
+            <div class="pipe"><span>Tailscale · WireGuard</span></div>
+            <div class="box">
+              <div class="box-head">
+                <svg class="mascot" viewBox="0 0 64 64" aria-hidden="true"><use href="#boxy"/></svg>
+                <div><b>The server</b><span>Ubuntu 26.04 · Docker Compose</span></div>
+              </div>
+              <div class="containers">
+                <span>surflex</span><span>notessync + pgvector</span><span>printify → CUPS</span>
+                <span>tasteful</span><span>wisprram</span><span>immich</span>
+              </div>
+              <div class="gpu"><span>Ollama · faster-whisper · CLIP</span><b>RTX 4060 · 8 GB</b></div>
+            </div>
+          </div>
+
+          <dl class="specs reveal">
+            <div><dt>Machine</dt><dd>A gaming laptop: 24 threads, 30 GB of RAM, an RTX 4060 with 8 GB and almost 900 GB of disk.</dd></div>
+            <div><dt>Apps</dt><dd>Each app is its own Docker Compose project that comes back on boot (WisprRam runs as a user service). Data lives in named volumes that are never wiped.</dd></div>
+            <div><dt>Network</dt><dd>Tailscale only, with Tailnet Lock. The firewall denies the LAN, and Docker's published ports are blocked on every non-tailnet interface.</dd></div>
+            <div><dt>AI</dt><dd>One Ollama shared by every app (Qwen 2.5 3B and 7B, bge-m3), plus faster-whisper and CLIP.</dd></div>
+            <div><dt>Access</dt><dd>SSH with keys only, and Hostdeck as the remote control. Deploy scripts run the tests in the image and only restart if they pass.</dd></div>
+          </dl>
+        </div>
+
+        <h3 class="sub reveal">Also on the box</h3>
+        <div class="also">
+          <article class="mini reveal"><b>Immich</b><span>Photo backup from my phone, with face and object search.</span></article>
+          <article class="mini reveal"><b>TypeDash</b><span>My multiplayer typing game, with a redesigned client and 49 themes.</span></article>
+          <article class="mini reveal"><b>Cap renders</b><span>Screen recordings from my Mac are exported on the server's GPU and land in Immich.</span></article>
+          <article class="mini reveal"><b>Agent jobs</b><span>Headless Claude Code runs on the server, working on the code that lives there.</span></article>
+        </div>
+      </div>
+
+      <div class="marquee" aria-label="Technologies used">
+        <div class="track">
+          <span>FastAPI</span><span>Docker</span><span>PostgreSQL</span><span>pgvector</span><span>SQLite</span><span>Ollama</span><span>faster-whisper</span><span>CLIP</span><span>FFmpeg</span><span>HLS</span><span>CUPS</span><span>MCP</span><span>Tailscale</span><span>SwiftUI</span><span>Kotlin</span><span>Jetpack Compose</span><span>Electron</span><span>React</span><span>Ubuntu</span><span>CUDA</span>
+          <span aria-hidden="true">FastAPI</span><span aria-hidden="true">Docker</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">pgvector</span><span aria-hidden="true">SQLite</span><span aria-hidden="true">Ollama</span><span aria-hidden="true">faster-whisper</span><span aria-hidden="true">CLIP</span><span aria-hidden="true">FFmpeg</span><span aria-hidden="true">HLS</span><span aria-hidden="true">CUPS</span><span aria-hidden="true">MCP</span><span aria-hidden="true">Tailscale</span><span aria-hidden="true">SwiftUI</span><span aria-hidden="true">Kotlin</span><span aria-hidden="true">Jetpack Compose</span><span aria-hidden="true">Electron</span><span aria-hidden="true">React</span><span aria-hidden="true">Ubuntu</span><span aria-hidden="true">CUDA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section" id="timeline">
+      <div class="wrap">
+        <p class="eyebrow reveal">Timeline</p>
+        <h2 class="reveal">Four weeks, six apps.</h2>
+        <ol class="timeline">
+          <li class="reveal"><time>Nov 9</time><div><b>WisprRam</b><span>The first app: dictation that runs on the server's GPU.</span></div></li>
+          <li class="reveal"><time>Nov 12</time><div><b>Remote PC</b><span>A small Mac app to control the server. It later grew into Hostdeck.</span></div></li>
+          <li class="reveal"><time>Nov 28</time><div><b>Locked down</b><span>Tailscale only, firewall rules for Docker, keys-only SSH, Tailnet Lock.</span></div></li>
+          <li class="reveal"><time>Dec 1</time><div><b>NotesSync AI</b><span>Notes on macOS and Android, with search and an MCP server.</span></div></li>
+          <li class="reveal"><time>Dec 4</time><div><b>Printify</b><span>The printer joins the network, then any printer does.</span></div></li>
+          <li class="reveal"><time>Dec 6</time><div><b>Tasteful, Hostdeck, Surflex</b><span>A taste library for agents, the remote goes public, and my own streaming service.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta">
+      <div class="wrap cta-inner reveal">
+        <svg class="mascot big" viewBox="0 0 64 64" aria-hidden="true"><use href="#boxy"/></svg>
+        <h2>Want one under your desk?</h2>
+        <p>Every open-source app has its own install guide. Start with any one; they share nothing but the hardware.</p>
+        <div class="ctas center">
+          <a class="btn primary magnetic" href="https://github.com/OpenVibes">OpenVibes on GitHub</a>
+          <a class="btn ghost magnetic" href="https://anisharma.me">My portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>Server Project by Anirudh Sharma · MIT</span>
+      <span class="foot-links">
+        <a href="https://github.com/anisharma07">GitHub</a>
+        <a href="https://x.com/SharmaAni236">X</a>
+        <a href="https://anisharma.me">Portfolio</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Boxy, the mascot: a little server with LED eyes -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="boxy" viewBox="0 0 64 64">
+      <rect x="6" y="10" width="52" height="40" rx="12" fill="#16161f" stroke="#3dffa2" stroke-width="3"/>
+      <g class="eyes"><rect x="20" y="24" width="7" height="10" rx="3.5" fill="#3dffa2"/><rect x="37" y="24" width="7" height="10" rx="3.5" fill="#3dffa2"/></g>
+      <path d="M26 40q6 4 12 0" fill="none" stroke="#3dffa2" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="49" cy="18" r="2.5" fill="#ff9f43"/>
+      <rect x="14" y="52" width="36" height="4" rx="2" fill="#3dffa2" opacity=".35"/>
+    </symbol>
+  </svg>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
