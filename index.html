@@ -69,7 +69,7 @@
           <div class="term-gpu">
             <span>RTX 4060 · 8 GB</span>
             <div class="bar"><i></i></div>
-            <span class="muted">5 local models</span>
+            <span class="muted">4 models on GPU</span>
           </div>
         </div>
       </div>
@@ -103,7 +103,7 @@
           <article class="why reveal">
             <span class="why-ico" aria-hidden="true">⚡</span>
             <h3>AI that runs at home</h3>
-            <p>Whisper, CLIP, Qwen 2.5 and bge-m3 run on an RTX 4060. Fast, private, and free per request, so the apps can use AI everywhere.</p>
+            <p>Whisper, Qwen 2.5 and bge-m3 run on an RTX 4060, with CLIP alongside. Fast, private, and free per request, so the apps can use AI everywhere.</p>
           </article>
           <article class="why reveal">
             <span class="why-ico" aria-hidden="true">✦</span>
@@ -309,7 +309,7 @@
                 <span>surflex</span><span>notessync + pgvector</span><span>printify → CUPS</span>
                 <span>tasteful</span><span>wisprram</span><span>immich</span>
               </div>
-              <div class="gpu"><span>Ollama · faster-whisper · CLIP</span><b>RTX 4060 · 8 GB</b></div>
+              <div class="gpu"><span>Ollama · faster-whisper</span><b>RTX 4060 · 8 GB</b></div>
             </div>
           </div>
 
@@ -317,7 +317,7 @@
             <div><dt>Machine</dt><dd>A gaming laptop: 24 threads, 30 GB of RAM, an RTX 4060 with 8 GB and almost 900 GB of disk.</dd></div>
             <div><dt>Apps</dt><dd>Each app is its own Docker Compose project that comes back on boot (WisprRam runs as a user service). Data lives in named volumes that are never wiped.</dd></div>
             <div><dt>Network</dt><dd>Tailscale only, with Tailnet Lock. The firewall denies the LAN, and Docker's published ports are blocked on every non-tailnet interface.</dd></div>
-            <div><dt>AI</dt><dd>One Ollama shared by every app (Qwen 2.5 3B and 7B, bge-m3), plus faster-whisper and CLIP.</dd></div>
+            <div><dt>AI</dt><dd>One Ollama shared by the apps (Qwen 2.5 3B and 7B, bge-m3) and faster-whisper on the GPU, plus CLIP for Surflex.</dd></div>
             <div><dt>Access</dt><dd>SSH with keys only, and Hostdeck as the remote control. Deploy scripts run the tests in the image and only restart if they pass.</dd></div>
           </dl>
         </div>

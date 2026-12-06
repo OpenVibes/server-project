@@ -21,7 +21,7 @@ Every service listens only on a private Tailscale network, and nothing goes to s
 ## How it runs
 
 - A gaming laptop with an RTX 4060 (8 GB), Ubuntu 26.04 and Docker Compose, one project per app.
-- One Ollama shared by every app (Qwen 2.5 3B and 7B, bge-m3), plus faster-whisper and CLIP.
+- One Ollama shared by the apps (Qwen 2.5 3B and 7B, bge-m3) and faster-whisper on the GPU, plus CLIP for Surflex.
 - Tailscale only: the firewall denies the LAN, and Docker's published ports are blocked on every non-tailnet interface.
 
 ## This site
