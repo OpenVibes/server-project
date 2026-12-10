@@ -12,7 +12,7 @@ Every service listens only on a private Tailscale network, and nothing goes to s
 | App | What it is | Code |
 |---|---|---|
 | **Surflex** | Your own streaming service: HLS streaming for any file, CLIP scene search, Whisper subtitles, LLM synopses, real accounts | [OpenVibes/surflex](https://github.com/OpenVibes/surflex) |
-| **NotesSync AI** | Notion-style notes for macOS and Android with offline sync, hybrid search, Ask AI and an MCP server | [OpenVibes/notessync-ai](https://github.com/OpenVibes/notessync-ai) |
+| **Paperloft** | Your notes, under your own roof: offline-first notes for macOS and Android with tables, hybrid search, Ask AI and an MCP server | [OpenVibes/paperloft](https://github.com/OpenVibes/paperloft) |
 | **Printify** | Edit, merge and print photos and PDFs from a phone, on the device or through your own print server | [OpenVibes/printify](https://github.com/OpenVibes/printify) |
 | **WisprRam** | Self-hosted voice dictation: hold a key, speak, clean text in any app | [OpenVibes/wisprram](https://github.com/OpenVibes/wisprram) |
 | **Tasteful** | Write your taste once and every AI agent follows it, over MCP, with an approval inbox | private beta |

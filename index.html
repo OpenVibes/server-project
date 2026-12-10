@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Server Project: a whole cloud under my desk</title>
-  <meta name="description" content="A gaming laptop turned home server, and the six apps I built to run on it: Surflex, NotesSync AI, Printify, WisprRam, Tasteful and Hostdeck. Local AI, private by default, no one else's cloud.">
+  <meta name="description" content="A gaming laptop turned home server, and the six apps I built to run on it: Surflex, Paperloft, Printify, WisprRam, Tasteful and Hostdeck. Local AI, private by default, no one else's cloud.">
   <meta name="theme-color" content="#08080c">
   <meta property="og:title" content="Server Project">
   <meta property="og:description" content="A gaming laptop turned home server, and the six apps I built to run on it.">
@@ -62,7 +62,7 @@
             <li><b class="dot"></b><span class="n">surflex</span><span class="p">:8830</span><span class="s">streaming</span></li>
             <li><b class="dot"></b><span class="n">tasteful</span><span class="p">:8820</span><span class="s">syncing tastes</span></li>
             <li><b class="dot"></b><span class="n">printify</span><span class="p">:8810</span><span class="s">printer ready</span></li>
-            <li><b class="dot"></b><span class="n">notessync</span><span class="p">:8800</span><span class="s">indexing notes</span></li>
+            <li><b class="dot"></b><span class="n">paperloft</span><span class="p">:8800</span><span class="s">indexing notes</span></li>
             <li><b class="dot"></b><span class="n">wisprram</span><span class="p">:8790</span><span class="s">whisper on GPU</span></li>
             <li><b class="dot amber"></b><span class="n">ollama</span><span class="p">:11434</span><span class="s">qwen2.5 · bge-m3</span></li>
           </ul>
@@ -159,27 +159,28 @@
             </div>
           </article>
 
-          <!-- NotesSync -->
+          <!-- Paperloft -->
           <article class="card reveal" data-cats="productivity ai" style="--hue: 230">
-            <div class="shot"><img src="assets/shots/notessync.jpg" width="1600" height="1025" loading="lazy" alt="NotesSync AI on macOS: a page with nested sub-pages in the sidebar"></div>
+            <div class="shot"><img src="assets/shots/paperloft.jpg" width="1600" height="1025" loading="lazy" alt="Paperloft on macOS: a page with a table of books, and Ask AI answering with a small table"></div>
             <div class="card-body">
               <div class="card-head">
-                <img class="ico" src="assets/icons/notessync.svg" width="40" height="40" alt="">
+                <img class="ico" src="assets/icons/paperloft.svg" width="40" height="40" alt="">
                 <div>
-                  <h3>NotesSync AI</h3>
-                  <p class="tag">Notion-style notes that AI can read and edit</p>
+                  <h3>Paperloft</h3>
+                  <p class="tag">Your notes, under your own roof</p>
                 </div>
                 <span class="badges"><span class="badge oss">Open source</span><span class="port">:8800</span></span>
               </div>
               <ul class="points">
                 <li>Offline-first block editor on macOS (SwiftUI) and Android (Compose), synced with a three-way merge.</li>
                 <li>Hybrid search: Postgres full-text and trigrams plus bge-m3 embeddings, merged with reciprocal rank fusion.</li>
-                <li>Ask AI answers from your own notes with citations, and an MCP server lets Claude search and edit them.</li>
+                <li>Tables you edit cell by cell, images and PDFs with OCR, and Ask AI answers from your notes with citations.</li>
+                <li>An MCP server with 20 tools lets Claude search and edit notes and build tables.</li>
               </ul>
               <p class="stack"><span>FastAPI</span><span>PostgreSQL</span><span>pgvector</span><span>Ollama</span><span>SwiftUI</span><span>Kotlin</span><span>MCP</span></p>
               <p class="links">
-                <a class="link" href="https://openvibes.github.io/notessync-ai/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/notessync-ai">GitHub ↗</a>
+                <a class="link" href="https://openvibes.github.io/paperloft/">Website ↗</a>
+                <a class="link" href="https://github.com/OpenVibes/paperloft">GitHub ↗</a>
               </p>
             </div>
           </article>
@@ -310,7 +311,7 @@
                 <div><b>The server</b><span>Ubuntu 26.04 · Docker Compose</span></div>
               </div>
               <div class="containers">
-                <span>surflex</span><span>notessync + pgvector</span><span>printify → CUPS</span>
+                <span>surflex</span><span>paperloft + pgvector</span><span>printify → CUPS</span>
                 <span>tasteful</span><span>wisprram</span><span>immich</span>
               </div>
               <div class="gpu"><span>Ollama · faster-whisper</span><b>RTX 4060 · 8 GB</b></div>
@@ -352,7 +353,7 @@
           <li class="reveal"><time>Nov 9</time><div><b>WisprRam</b><span>The first app: dictation that runs on the server's GPU.</span></div></li>
           <li class="reveal"><time>Nov 12</time><div><b>Remote PC</b><span>A small Mac app to control the server. It later grew into Hostdeck.</span></div></li>
           <li class="reveal"><time>Nov 28</time><div><b>Locked down</b><span>Tailscale only, firewall rules for Docker, keys-only SSH, Tailnet Lock.</span></div></li>
-          <li class="reveal"><time>Dec 1</time><div><b>NotesSync AI</b><span>Notes on macOS and Android, with search and an MCP server.</span></div></li>
+          <li class="reveal"><time>Dec 1</time><div><b>NotesSync AI</b><span>Notes on macOS and Android, with search and an MCP server. Renamed Paperloft on Dec 10.</span></div></li>
           <li class="reveal"><time>Dec 4</time><div><b>Printify</b><span>The printer joins the network, then any printer does.</span></div></li>
           <li class="reveal"><time>Dec 6</time><div><b>Tasteful, Hostdeck, Surflex</b><span>A taste library for agents, the remote goes public, and my own streaming service.</span></div></li>
         </ol>
