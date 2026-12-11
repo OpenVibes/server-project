@@ -1,10 +1,10 @@
 # Server Project
 
-**A gaming laptop turned home server, and the six apps I built to run on it.**
+**A gaming laptop turned home server, and the eight apps I built to run on it.**
 
 Website: https://openvibes.github.io/server-project/
 
-Movies, notes, printing, dictation and AI agents, all on my own hardware, with the AI on its own GPU.
+Movies, notes, pictures, printing, dictation and an app store, all on my own hardware, with the AI on its own GPU.
 Every service listens only on a private Tailscale network, and nothing goes to someone else's cloud.
 
 ## The apps
@@ -17,6 +17,8 @@ Every service listens only on a private Tailscale network, and nothing goes to s
 | **WisprRam** | Self-hosted voice dictation: hold a key, speak, clean text in any app | [OpenVibes/wisprram](https://github.com/OpenVibes/wisprram) |
 | **Tasteful** | Write your taste once and every AI agent follows it, over MCP, with an approval inbox | private beta |
 | **Hostdeck** | One deck for every machine you can SSH into: the remote for this whole server | [OpenVibes/hostdeck](https://github.com/OpenVibes/hostdeck) |
+| **AppYard** | Every app you build, one tap away: a private app store for your own Android apps, with publishing over MCP | [OpenVibes/appyard](https://github.com/OpenVibes/appyard) |
+| **Icon Gallery** | Hang what you love: a private gallery for app icons, wallpapers, images and frames | [OpenVibes/icon-gallery](https://github.com/OpenVibes/icon-gallery) |
 
 ## How it runs
 

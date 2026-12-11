@@ -14,7 +14,7 @@ addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
 // ---------- Scramble word in the headline ----------
-const words = ["streaming service", "notes app", "print server", "voice typing", "taste library", "remote control"];
+const words = ["streaming service", "notes app", "print server", "voice typing", "taste library", "app store", "art gallery", "remote control"];
 const swap = $("#swap");
 const glyphs = "abcdefghijklmnopqrstuvwxyz#%&*+=<>/";
 function scrambleTo(next) {
