@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Server Project: a whole cloud under my desk</title>
-  <meta name="description" content="A gaming laptop turned home server, and the nine apps I built to run on it: Surflex, Paperloft, Printify, WisprRam, Tasteful, Hostdeck, Idlebeat, AppYard and Icon Gallery. Local AI, private by default, no one else's cloud.">
+  <meta name="description" content="A gaming laptop turned home server, and the ten apps I built to run on it: Surflex, Paperloft, Printify, WisprRam, Tasteful, Hostdeck, Idlebeat, AppYard, Icon Gallery and SmartShop. Local AI, private by default, no one else's cloud.">
   <meta name="theme-color" content="#08080c">
   <meta property="og:title" content="Server Project">
-  <meta property="og:description" content="A gaming laptop turned home server, and the nine apps I built to run on it.">
+  <meta property="og:description" content="A gaming laptop turned home server, and the ten apps I built to run on it.">
   <meta property="og:image" content="https://openvibes.github.io/server-project/assets/og.jpg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -41,14 +41,14 @@
       <div class="hero-grain" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="pill"><span class="led"></span>9 apps · 1 laptop · 0 cloud bills</p>
+          <p class="pill"><span class="led"></span>10 apps · 1 laptop · 0 cloud bills</p>
           <h1 class="split">
             <span class="w">My</span> <span class="w">own</span>
             <span class="swap" aria-live="off"><span class="grad" id="swap">streaming service</span></span>
             <span class="w">under</span> <span class="w">my</span> <span class="w">desk.</span>
           </h1>
-          <p class="lede">Server Project is a gaming laptop turned home server, and the nine apps I wrote to run on it.
-            Movies, notes, pictures, printing, dictation, an app store and a watch on my coding agents, all on my own hardware, with the AI on its own GPU.
+          <p class="lede">Server Project is a gaming laptop turned home server, and the ten apps I wrote to run on it.
+            Movies, notes, pictures, printing, dictation, an app store, a watch on my coding agents and a shopping board my agents fill, all on my own hardware, with the AI on its own GPU.
             Nothing goes to someone else's cloud.</p>
           <div class="ctas">
             <a class="btn primary magnetic" href="#apps">Explore the apps</a>
@@ -59,6 +59,7 @@
         <div class="term" aria-label="What the server is running">
           <div class="term-bar"><i></i><i></i><i></i><span>server:~$ status</span></div>
           <ul class="term-body">
+            <li><b class="dot"></b><span class="n">smartshop</span><span class="p">:8910</span><span class="s">checking prices</span></li>
             <li><b class="dot"></b><span class="n">icon-gallery</span><span class="p">:8870</span><span class="s">hanging pictures</span></li>
             <li><b class="dot"></b><span class="n">appyard</span><span class="p">:8860</span><span class="s">updates ready</span></li>
             <li><b class="dot"></b><span class="n">idlebeat</span><span class="p">:8840</span><span class="s">watching agents</span></li>
@@ -79,10 +80,10 @@
 
       <div class="wrap">
         <ul class="stats">
-          <li><strong data-count="9">9</strong><span>apps built</span></li>
-          <li><strong data-count="5">5</strong><span>weeks, Nov 9 to Dec 11</span></li>
+          <li><strong data-count="10">10</strong><span>apps built</span></li>
+          <li><strong data-count="5">5</strong><span>weeks, Nov 9 to Dec 14</span></li>
           <li><strong data-count="5">5</strong><span>AI models running locally</span></li>
-          <li><strong data-count="6">6</strong><span>MCP servers for AI agents</span></li>
+          <li><strong data-count="7">7</strong><span>MCP servers for AI agents</span></li>
           <li><strong data-count="0">0</strong><span>ports open to the internet</span></li>
         </ul>
       </div>
@@ -126,13 +127,13 @@
     <section class="section" id="apps">
       <div class="wrap">
         <p class="eyebrow reveal">The apps</p>
-        <h2 class="reveal">Nine apps, one box.</h2>
+        <h2 class="reveal">Ten apps, one box.</h2>
 
         <div class="filters reveal" role="group" aria-label="Filter apps">
-          <button class="chip on" data-filter="all" aria-pressed="true">All <em>9</em></button>
-          <button class="chip" data-filter="ai" aria-pressed="false">AI <em>5</em></button>
+          <button class="chip on" data-filter="all" aria-pressed="true">All <em>10</em></button>
+          <button class="chip" data-filter="ai" aria-pressed="false">AI <em>6</em></button>
           <button class="chip" data-filter="media" aria-pressed="false">Media <em>2</em></button>
-          <button class="chip" data-filter="productivity" aria-pressed="false">Productivity <em>3</em></button>
+          <button class="chip" data-filter="productivity" aria-pressed="false">Productivity <em>4</em></button>
           <button class="chip" data-filter="dev" aria-pressed="false">Dev tools <em>4</em></button>
         </div>
 
@@ -368,6 +369,31 @@
               </p>
             </div>
           </article>
+
+          <!-- SmartShop -->
+          <article class="card reveal" data-cats="ai productivity" style="--hue: 38">
+            <div class="shot"><img src="assets/shots/smartshop.jpg" width="1600" height="1000" loading="lazy" alt="A SmartShop collection: a Home Server basket of ₹17,843 out of ₹25,000, an agent's ask in progress, and product cards with the cheapest store and what it saves"></div>
+            <div class="card-body">
+              <div class="card-head">
+                <img class="ico" src="assets/icons/smartshop.svg" width="40" height="40" alt="">
+                <div>
+                  <h3>SmartShop</h3>
+                  <p class="tag">Every store on one card</p>
+                </div>
+                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8910</span></span>
+              </div>
+              <ul class="points">
+                <li>Shopping lists that agents fill: I write what I'm building, and Claude Code or Codex adds the products with every store's price and link.</li>
+                <li>One card per product, cheapest store marked; prices re-checked every 12 hours, with history and drops.</li>
+                <li>Compare up to six side by side, with a verdict from the local model. It never buys anything.</li>
+              </ul>
+              <p class="stack"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>ES modules</span><span>Ollama</span><span>MCP</span></p>
+              <p class="links">
+                <a class="link" href="https://openvibes.github.io/smartshop/">Website ↗</a>
+                <a class="link" href="https://github.com/OpenVibes/smartshop">GitHub ↗</a>
+              </p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -431,7 +457,7 @@
     <section class="section" id="timeline">
       <div class="wrap">
         <p class="eyebrow reveal">Timeline</p>
-        <h2 class="reveal">Five weeks, nine apps.</h2>
+        <h2 class="reveal">Five weeks, ten apps.</h2>
         <ol class="timeline">
           <li class="reveal"><time>Nov 9</time><div><b>WisprRam</b><span>The first app: dictation that runs on the server's GPU.</span></div></li>
           <li class="reveal"><time>Nov 12</time><div><b>Remote PC</b><span>A small Mac app to control the server. It later grew into Hostdeck.</span></div></li>
@@ -442,6 +468,7 @@
           <li class="reveal"><time>Dec 7</time><div><b>Idlebeat</b><span>One board for every coding agent at work, on the server and the Mac.</span></div></li>
           <li class="reveal"><time>Dec 10</time><div><b>AppYard</b><span>An app store for my own apps, so updates stop needing a cable.</span></div></li>
           <li class="reveal"><time>Dec 11</time><div><b>Icon Gallery</b><span>A wall for every icon, wallpaper and picture worth keeping.</span></div></li>
+          <li class="reveal"><time>Dec 14</time><div><b>SmartShop</b><span>Shopping lists my agents fill, with every store's price on one card.</span></div></li>
         </ol>
       </div>
     </section>

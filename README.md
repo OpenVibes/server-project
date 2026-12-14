@@ -1,10 +1,10 @@
 # Server Project
 
-**A gaming laptop turned home server, and the nine apps I built to run on it.**
+**A gaming laptop turned home server, and the ten apps I built to run on it.**
 
 Website: https://openvibes.github.io/server-project/
 
-Movies, notes, pictures, printing, dictation and an app store, all on my own hardware, with the AI on its own GPU.
+Movies, notes, pictures, printing, dictation, an app store and shopping lists, all on my own hardware, with the AI on its own GPU.
 Every service listens only on a private Tailscale network, and nothing goes to someone else's cloud.
 
 ## The apps
@@ -20,6 +20,7 @@ Every service listens only on a private Tailscale network, and nothing goes to s
 | **Idlebeat** | The heartbeat of every coding agent: see which agent CLIs are working or idle, read and reply to them, from the web, a Mac or a phone | [OpenVibes/idlebeat](https://github.com/OpenVibes/idlebeat) |
 | **AppYard** | Every app you build, one tap away: a private app store for your own Android apps, with publishing over MCP | [OpenVibes/appyard](https://github.com/OpenVibes/appyard) |
 | **Icon Gallery** | Hang what you love: a private gallery for app icons, wallpapers, images and frames | [OpenVibes/icon-gallery](https://github.com/OpenVibes/icon-gallery) |
+| **SmartShop** | Every store on one card: shopping lists your AI agents fill, with every store's price, price history and compare | [OpenVibes/smartshop](https://github.com/OpenVibes/smartshop) |
 
 ## How it runs
 
