@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Server Project: a whole cloud under my desk</title>
-  <meta name="description" content="A gaming laptop turned home server, and the twelve apps I built to run on it: Surflex, Paperloft, Printify, WisprRam, Tasteful, Hostdeck, Idlebeat, AppYard, Icon Gallery, SmartShop, Daytrail and Hookmill. Local AI, private by default, no one else's cloud.">
+  <meta name="description" content="A gaming laptop turned home server, and the thirteen apps I built to run on it: Surflex, Paperloft, Printify, WisprRam, Tasteful, Hostdeck, Idlebeat, AppYard, Icon Gallery, Smart Mail, SmartShop, Daytrail and Hookmill. Local AI, private by default, no one else's cloud.">
   <meta name="theme-color" content="#08080c">
   <meta property="og:title" content="Server Project">
-  <meta property="og:description" content="A gaming laptop turned home server, and the twelve apps I built to run on it.">
+  <meta property="og:description" content="A gaming laptop turned home server, and the thirteen apps I built to run on it.">
   <meta property="og:image" content="https://openvibes.github.io/server-project/assets/og.jpg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -41,14 +41,14 @@
       <div class="hero-grain" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="pill"><span class="led"></span>10 apps · 1 laptop · 0 cloud bills</p>
+          <p class="pill"><span class="led"></span>13 apps · 1 laptop · 0 cloud bills</p>
           <h1 class="split">
             <span class="w">My</span> <span class="w">own</span>
             <span class="swap" aria-live="off"><span class="grad" id="swap">streaming service</span></span>
             <span class="w">under</span> <span class="w">my</span> <span class="w">desk.</span>
           </h1>
-          <p class="lede">Server Project is a gaming laptop turned home server, and the twelve apps I wrote to run on it.
-            Movies, notes, pictures, printing, dictation, an app store, a watch on my coding agents, a shopping board my agents fill, and a record of what got made each day that turns into posts, all on my own hardware, with the AI on its own GPU.
+          <p class="lede">Server Project is a gaming laptop turned home server, and the thirteen apps I wrote to run on it.
+            Movies, notes, pictures, printing, dictation, an app store, an inbox my agents write to, a watch on my coding agents, a shopping board my agents fill, and a record of what got made each day that turns into posts, all on my own hardware, with the AI on its own GPU.
             Nothing goes to someone else's cloud.</p>
           <div class="ctas">
             <a class="btn primary magnetic" href="#apps">Explore the apps</a>
@@ -70,6 +70,7 @@
             <li><b class="dot"></b><span class="n">printify</span><span class="p">:8810</span><span class="s">printer ready</span></li>
             <li><b class="dot"></b><span class="n">paperloft</span><span class="p">:8800</span><span class="s">indexing notes</span></li>
             <li><b class="dot"></b><span class="n">wisprram</span><span class="p">:8790</span><span class="s">whisper on GPU</span></li>
+            <li><b class="dot"></b><span class="n">smartmail</span><span class="p">:8770</span><span class="s">triaging mail</span></li>
             <li><b class="dot amber"></b><span class="n">ollama</span><span class="p">:11434</span><span class="s">qwen2.5 · bge-m3</span></li>
           </ul>
           <div class="term-gpu">
@@ -82,10 +83,10 @@
 
       <div class="wrap">
         <ul class="stats">
-          <li><strong data-count="12">12</strong><span>apps built</span></li>
+          <li><strong data-count="13">13</strong><span>apps built</span></li>
           <li><strong data-count="5">5</strong><span>weeks, Nov 9 to Dec 14</span></li>
           <li><strong data-count="5">5</strong><span>AI models running locally</span></li>
-          <li><strong data-count="9">9</strong><span>MCP servers for AI agents</span></li>
+          <li><strong data-count="10">10</strong><span>MCP servers for AI agents</span></li>
           <li><strong data-count="0">0</strong><span>ports open to the internet</span></li>
         </ul>
       </div>
@@ -129,14 +130,14 @@
     <section class="section" id="apps">
       <div class="wrap">
         <p class="eyebrow reveal">The apps</p>
-        <h2 class="reveal">Twelve apps, one box.</h2>
+        <h2 class="reveal">Thirteen apps, one box.</h2>
 
         <div class="filters reveal" role="group" aria-label="Filter apps">
-          <button class="chip on" data-filter="all" aria-pressed="true">All <em>12</em></button>
-          <button class="chip" data-filter="ai" aria-pressed="false">AI <em>8</em></button>
+          <button class="chip on" data-filter="all" aria-pressed="true">All <em>13</em></button>
+          <button class="chip" data-filter="ai" aria-pressed="false">AI <em>9</em></button>
           <button class="chip" data-filter="media" aria-pressed="false">Media <em>2</em></button>
-          <button class="chip" data-filter="productivity" aria-pressed="false">Productivity <em>6</em></button>
-          <button class="chip" data-filter="dev" aria-pressed="false">Dev tools <em>5</em></button>
+          <button class="chip" data-filter="productivity" aria-pressed="false">Productivity <em>7</em></button>
+          <button class="chip" data-filter="dev" aria-pressed="false">Dev tools <em>6</em></button>
         </div>
 
         <div class="grid">
@@ -372,6 +373,31 @@
             </div>
           </article>
 
+          <!-- Smart Mail -->
+          <article class="card reveal" data-cats="ai productivity dev" style="--hue: 174">
+            <div class="shot"><img src="assets/shots/smartmail.jpg" width="1600" height="1000" loading="lazy" alt="Smart Mail web inbox showing local model summary, ×6 folded uptime alert, and quick-choice agent reply buttons"></div>
+            <div class="card-body">
+              <div class="card-head">
+                <img class="ico" src="assets/icons/smartmail.svg" width="40" height="40" alt="">
+                <div>
+                  <h3>Smart Mail</h3>
+                  <p class="tag">The inbox your agents write to</p>
+                </div>
+                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8770</span></span>
+              </div>
+              <ul class="points">
+                <li>One inbox for AI agent questions, cron heartbeats, RSS feeds, page diffs, HTTP health checks and GitHub releases.</li>
+                <li>A local Ollama model summarises and triages every mail, folds alert storms (<code>×n</code>), and writes a morning daily digest.</li>
+                <li>Tap quick choices on the web or Android app and your reply returns straight to the agent over MCP.</li>
+              </ul>
+              <p class="stack"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>Ollama</span><span>MCP</span><span>Kotlin</span></p>
+              <p class="links">
+                <a class="link" href="https://openvibes.github.io/smartmail/">Website ↗</a>
+                <a class="link" href="https://github.com/OpenVibes/smartmail">GitHub ↗</a>
+              </p>
+            </div>
+          </article>
+
           <!-- SmartShop -->
           <article class="card reveal" data-cats="ai productivity" style="--hue: 38">
             <div class="shot"><img src="assets/shots/smartshop.jpg" width="1600" height="1000" loading="lazy" alt="A SmartShop collection: a Home Server basket of ₹17,843 out of ₹25,000, an agent's ask in progress, and product cards with the cheapest store and what it saves"></div>
@@ -508,7 +534,7 @@
     <section class="section" id="timeline">
       <div class="wrap">
         <p class="eyebrow reveal">Timeline</p>
-        <h2 class="reveal">Five weeks, twelve apps.</h2>
+        <h2 class="reveal">Five weeks, thirteen apps.</h2>
         <ol class="timeline">
           <li class="reveal"><time>Nov 9</time><div><b>WisprRam</b><span>The first app: dictation that runs on the server's GPU.</span></div></li>
           <li class="reveal"><time>Nov 12</time><div><b>Remote PC</b><span>A small Mac app to control the server. It later grew into Hostdeck.</span></div></li>
@@ -519,6 +545,7 @@
           <li class="reveal"><time>Dec 7</time><div><b>Idlebeat</b><span>One board for every coding agent at work, on the server and the Mac.</span></div></li>
           <li class="reveal"><time>Dec 10</time><div><b>AppYard</b><span>An app store for my own apps, so updates stop needing a cable.</span></div></li>
           <li class="reveal"><time>Dec 11</time><div><b>Icon Gallery</b><span>A wall for every icon, wallpaper and picture worth keeping.</span></div></li>
+          <li class="reveal"><time>Dec 13</time><div><b>Smart Mail</b><span>An inbox my agents and watchers write to, with local triage and replies.</span></div></li>
           <li class="reveal"><time>Dec 14</time><div><b>SmartShop</b><span>Shopping lists my agents fill, with every store's price on one card.</span></div></li>
           <li class="reveal"><time>Dec 14</time><div><b>Daytrail, Hookmill</b><span>A record of what my agents and I made each day, and a mill that turns it into posts.</span></div></li>
         </ol>
