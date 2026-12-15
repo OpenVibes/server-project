@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Server Project: a whole cloud under my desk</title>
-  <meta name="description" content="A gaming laptop turned home server, and the eighteen apps I built to run on it: Surflex, Paperloft, Printify, WisprRam, Tasteful, Hostdeck, Idlebeat, AppYard, Icon Gallery, Smart Mail, SmartShop, Daytrail, Hookmill, Smart Lab, Deskgeist, Pingset, Reelwell and WebYard. Local AI, private by default, no one else's cloud.">
+  <meta name="description" content="A laptop turned home server, and the eighteen apps I built to run on it: Surflex, Paperloft, Printify, WisprRam, Tasteful, Hostdeck, Idlebeat, AppYard, Icon Gallery, Smart Mail, SmartShop, Daytrail, Hookmill, Smart Lab, Deskgeist, Pingset, Reelwell and WebYard. Local AI, private by default, no one else's cloud.">
   <meta name="theme-color" content="#08080c">
   <meta property="og:title" content="Server Project">
-  <meta property="og:description" content="A gaming laptop turned home server, and the eighteen apps I built to run on it.">
+  <meta property="og:description" content="A laptop turned home server, and the eighteen apps I built to run on it.">
   <meta property="og:image" content="https://openvibes.github.io/server-project/assets/og.jpg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -47,7 +47,7 @@
             <span class="swap" aria-live="off"><span class="grad" id="swap">streaming service</span></span>
             <span class="w">under</span> <span class="w">my</span> <span class="w">desk.</span>
           </h1>
-          <p class="lede">Server Project is a gaming laptop turned home server, and the eighteen apps I wrote to run on it.
+          <p class="lede">Server Project is a laptop turned home server, and the eighteen apps I wrote to run on it.
             Movies, notes, pictures, printing, dictation, messages and calls, an app store, an inbox my agents write to, a watch on my coding agents, a shopping board they fill, a record of each day that turns into posts, every cut of every film, a notebook lab, a local AI chat and one page that shows what's up, all on my own hardware, with the AI on its own GPU.
             Nothing goes to someone else's cloud.</p>
           <div class="ctas">
@@ -79,7 +79,7 @@
             <li><b class="dot amber"></b><span class="n">ollama</span><span class="p">:11434</span><span class="s">qwen2.5 · bge-m3</span></li>
           </ul>
           <div class="term-gpu">
-            <span>RTX 4060 · 8 GB</span>
+            <span>GPU</span>
             <div class="bar"><i></i></div>
             <span class="muted">4 models on GPU</span>
           </div>
@@ -102,7 +102,7 @@
       <div class="wrap">
         <p class="eyebrow reveal">Why</p>
         <h2 class="reveal">My stuff should live with me.</h2>
-        <p class="intro reveal">It started with a gaming laptop that sat idle most of the day, and a list of services doing jobs it could do.
+        <p class="intro reveal">It started with a laptop that sat idle most of the day, and a list of services doing jobs it could do.
           Each app here began as "why does this need someone else's server?" and ended as something I use from my Mac,
           my phone and my terminal.</p>
 
@@ -115,7 +115,7 @@
           <article class="why reveal">
             <span class="why-ico" aria-hidden="true">⚡</span>
             <h3>AI that runs at home</h3>
-            <p>Whisper, Qwen 2.5 and bge-m3 run on an RTX 4060, with CLIP alongside. Fast, private, and free per request, so the apps can use AI everywhere.</p>
+            <p>Whisper, Qwen 2.5 and bge-m3 run on the server's own GPU, with CLIP alongside. Fast, private, and free per request, so the apps can use AI everywhere.</p>
           </article>
           <article class="why reveal">
             <span class="why-ico" aria-hidden="true">✦</span>
@@ -623,7 +623,7 @@
             <div class="box">
               <div class="box-head">
                 <svg class="mascot" viewBox="0 0 64 64" aria-hidden="true"><use href="#boxy"/></svg>
-                <div><b>The server</b><span>Ubuntu 26.04 · Docker Compose</span></div>
+                <div><b>The server</b><span>Linux · Docker Compose</span></div>
               </div>
               <div class="containers">
                 <span>surflex</span><span>paperloft + pgvector</span><span>printify → CUPS</span>
@@ -632,12 +632,11 @@
                 <span>deskgeist</span><span>pingset → WebRTC</span><span>reelwell</span>
                 <span>webyard</span><span>immich</span><span>typedash</span>
               </div>
-              <div class="gpu"><span>Ollama · faster-whisper</span><b>RTX 4060 · 8 GB</b></div>
+              <div class="gpu"><span>Ollama · faster-whisper</span><b>GPU</b></div>
             </div>
           </div>
 
           <dl class="specs reveal">
-            <div><dt>Machine</dt><dd>A gaming laptop: 24 threads, 30 GB of RAM, an RTX 4060 with 8 GB and almost 900 GB of disk.</dd></div>
             <div><dt>Apps</dt><dd>Each app is its own Docker Compose project that comes back on boot (WisprRam and Idlebeat run as user services). Data lives in named volumes that are never wiped.</dd></div>
             <div><dt>Network</dt><dd>Tailscale only, with Tailnet Lock. The firewall denies the LAN, and Docker's published ports are blocked on every non-tailnet interface.</dd></div>
             <div><dt>AI</dt><dd>One Ollama shared by the apps (Qwen 2.5 3B and 7B, bge-m3) and faster-whisper on the GPU, plus CLIP for Surflex.</dd></div>
@@ -656,8 +655,8 @@
 
       <div class="marquee" aria-label="Technologies used">
         <div class="track">
-          <span>FastAPI</span><span>Docker</span><span>PostgreSQL</span><span>pgvector</span><span>SQLite</span><span>Ollama</span><span>faster-whisper</span><span>CLIP</span><span>FFmpeg</span><span>HLS</span><span>CUPS</span><span>MCP</span><span>Tailscale</span><span>SwiftUI</span><span>Kotlin</span><span>Jetpack Compose</span><span>Electron</span><span>React</span><span>Ubuntu</span><span>CUDA</span>
-          <span aria-hidden="true">FastAPI</span><span aria-hidden="true">Docker</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">pgvector</span><span aria-hidden="true">SQLite</span><span aria-hidden="true">Ollama</span><span aria-hidden="true">faster-whisper</span><span aria-hidden="true">CLIP</span><span aria-hidden="true">FFmpeg</span><span aria-hidden="true">HLS</span><span aria-hidden="true">CUPS</span><span aria-hidden="true">MCP</span><span aria-hidden="true">Tailscale</span><span aria-hidden="true">SwiftUI</span><span aria-hidden="true">Kotlin</span><span aria-hidden="true">Jetpack Compose</span><span aria-hidden="true">Electron</span><span aria-hidden="true">React</span><span aria-hidden="true">Ubuntu</span><span aria-hidden="true">CUDA</span>
+          <span>FastAPI</span><span>Docker</span><span>PostgreSQL</span><span>pgvector</span><span>SQLite</span><span>Ollama</span><span>faster-whisper</span><span>CLIP</span><span>FFmpeg</span><span>HLS</span><span>CUPS</span><span>MCP</span><span>Tailscale</span><span>SwiftUI</span><span>Kotlin</span><span>Jetpack Compose</span><span>Electron</span><span>React</span><span>Linux</span>
+          <span aria-hidden="true">FastAPI</span><span aria-hidden="true">Docker</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">pgvector</span><span aria-hidden="true">SQLite</span><span aria-hidden="true">Ollama</span><span aria-hidden="true">faster-whisper</span><span aria-hidden="true">CLIP</span><span aria-hidden="true">FFmpeg</span><span aria-hidden="true">HLS</span><span aria-hidden="true">CUPS</span><span aria-hidden="true">MCP</span><span aria-hidden="true">Tailscale</span><span aria-hidden="true">SwiftUI</span><span aria-hidden="true">Kotlin</span><span aria-hidden="true">Jetpack Compose</span><span aria-hidden="true">Electron</span><span aria-hidden="true">React</span><span aria-hidden="true">Linux</span>
         </div>
       </div>
     </section>
