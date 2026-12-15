@@ -1,10 +1,10 @@
 # Server Project
 
-**A gaming laptop turned home server, and the fifteen apps I built to run on it.**
+**A gaming laptop turned home server, and the eighteen apps I built to run on it.**
 
 Website: https://openvibes.github.io/server-project/
 
-Movies, notes, pictures, printing, dictation, an app store, shopping lists, a daily record that turns into posts, a notebook lab and a local AI chat, all on my own hardware, with the AI on its own GPU.
+Movies, notes, pictures, printing, dictation, messages and calls, an app store, shopping lists, a daily record that turns into posts, a library of every film cut, a notebook lab, a local AI chat and a status page for all of it, all on my own hardware, with the AI on its own GPU.
 Every service listens only on a private Tailscale network, and nothing goes to someone else's cloud.
 
 ## The apps
@@ -26,6 +26,9 @@ Every service listens only on a private Tailscale network, and nothing goes to s
 | **Hookmill** | Your progress, milled into posts: post ideas in your voice, drafts with an exact counter, and media made by your own agents | [OpenVibes/hookmill](https://github.com/OpenVibes/hookmill) |
 | **Smart Lab** | Notebooks that run anywhere, results that come home: versioned notebooks, remote GPU workers, live metrics, a model registry and a 24-tool MCP server | [OpenVibes/smartlab](https://github.com/OpenVibes/smartlab) |
 | **Deskgeist** | The mind under your desk: self-hosted chat for local Ollama models with MCP app connectors, tool approval cards, and Mac and Android apps | [OpenVibes/deskgeist](https://github.com/OpenVibes/deskgeist) |
+| **Pingset** | Your private line, hosted at home: chats, groups, files, stickers and WebRTC calls across the web, Mac, Android, iPhone and iPad | [OpenVibes/pingset](https://github.com/OpenVibes/pingset) |
+| **Reelwell** | Every cut, one room: every version of every video you render, compared on one clock, with an FFmpeg editor and an MCP server | [OpenVibes/reelwell](https://github.com/OpenVibes/reelwell) |
+| **WebYard** | Every web app on your server, one glance away: one card per app with live status, uptime bars and port discovery | [OpenVibes/webyard](https://github.com/OpenVibes/webyard) |
 
 ## How it runs
 
