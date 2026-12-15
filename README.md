@@ -1,10 +1,10 @@
 # Server Project
 
-**A gaming laptop turned home server, and the thirteen apps I built to run on it.**
+**A gaming laptop turned home server, and the fifteen apps I built to run on it.**
 
 Website: https://openvibes.github.io/server-project/
 
-Movies, notes, pictures, printing, dictation, an app store, shopping lists and a daily record that turns into posts, all on my own hardware, with the AI on its own GPU.
+Movies, notes, pictures, printing, dictation, an app store, shopping lists, a daily record that turns into posts, a notebook lab and a local AI chat, all on my own hardware, with the AI on its own GPU.
 Every service listens only on a private Tailscale network, and nothing goes to someone else's cloud.
 
 ## The apps
@@ -24,6 +24,8 @@ Every service listens only on a private Tailscale network, and nothing goes to s
 | **SmartShop** | Every store on one card: shopping lists your AI agents fill, with every store's price, price history and compare | [OpenVibes/smartshop](https://github.com/OpenVibes/smartshop) |
 | **Daytrail** | Every day leaves a trail: what you and your coding agents made each day on every computer, from one Scan button | [OpenVibes/daytrail](https://github.com/OpenVibes/daytrail) |
 | **Hookmill** | Your progress, milled into posts: post ideas in your voice, drafts with an exact counter, and media made by your own agents | [OpenVibes/hookmill](https://github.com/OpenVibes/hookmill) |
+| **Smart Lab** | Notebooks that run anywhere, results that come home: versioned notebooks, remote GPU workers, live metrics, a model registry and a 24-tool MCP server | [OpenVibes/smartlab](https://github.com/OpenVibes/smartlab) |
+| **Deskgeist** | The mind under your desk: self-hosted chat for local Ollama models with MCP app connectors, tool approval cards, and Mac and Android apps | [OpenVibes/deskgeist](https://github.com/OpenVibes/deskgeist) |
 
 ## How it runs
 
