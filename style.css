@@ -140,7 +140,7 @@ h1 .w { display: inline-block; }
 .term-body { list-style: none; margin: 0; padding: 12px 8px; }
 .term-body li {
   display: grid; grid-template-columns: 8px 13ch 1fr auto; grid-template-areas: "d n s p";
-  column-gap: 10px; row-gap: 6px; padding: 5px 10px; border-radius: 10px;
+  column-gap: 10px; row-gap: 6px; padding: 3.5px 10px; border-radius: 10px;
   opacity: 0; transform: translateX(-8px); transition: opacity 300ms var(--ease), transform 300ms var(--ease), background 200ms;
 }
 .term-body li.on { opacity: 1; transform: none; }

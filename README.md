@@ -1,10 +1,10 @@
 # Server Project
 
-**A laptop turned home server, and the eighteen apps I built to run on it.**
+**A laptop turned home server, and the nineteen apps I built to run on it.**
 
 Website: https://openvibes.github.io/server-project/
 
-Movies, notes, pictures, printing, dictation, messages and calls, an app store, shopping lists, a daily record that turns into posts, a library of every film cut, a notebook lab, a local AI chat and a status page for all of it, all on my own hardware, with the AI on its own GPU.
+Movies, notes, pictures, printing, dictation, messages and calls, an app store, shopping lists, a daily record that turns into posts, a library of every film cut, a notebook lab, a shelf for every LaTeX draft, a local AI chat and a status page for all of it, all on my own hardware, with the AI on its own GPU.
 Every service listens only on a private Tailscale network, and nothing goes to someone else's cloud.
 
 ## The apps
@@ -29,6 +29,7 @@ Every service listens only on a private Tailscale network, and nothing goes to s
 | **Pingset** | Your private line, hosted at home: chats, groups, files, stickers and WebRTC calls across the web, Mac, Android, iPhone and iPad | [OpenVibes/pingset](https://github.com/OpenVibes/pingset) |
 | **Reelwell** | Every cut, one room: every version of every video you render, compared on one clock, with an FFmpeg editor and an MCP server | [OpenVibes/reelwell](https://github.com/OpenVibes/reelwell) |
 | **WebYard** | Every web app on your server, one glance away: one card per app with live status, uptime bars and port discovery | [OpenVibes/webyard](https://github.com/OpenVibes/webyard) |
+| **Texloft** | Every draft finds its shelf: every LaTeX document you have in one library, drafts grouped into one paper, builds without litter, checks before you send it and an MCP server | [OpenVibes/texloft](https://github.com/OpenVibes/texloft) |
 
 ## How it runs
 

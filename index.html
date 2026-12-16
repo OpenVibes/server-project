@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Server Project: a whole cloud under my desk</title>
-  <meta name="description" content="A laptop turned home server, and the eighteen apps I built to run on it: Surflex, Paperloft, Printify, WisprRam, Tasteful, Hostdeck, Idlebeat, AppYard, Icon Gallery, Smart Mail, SmartShop, Daytrail, Hookmill, Smart Lab, Deskgeist, Pingset, Reelwell and WebYard. Local AI, private by default, no one else's cloud.">
+  <meta name="description" content="A laptop turned home server, and the nineteen apps I built to run on it: Surflex, Paperloft, Printify, WisprRam, Tasteful, Hostdeck, Idlebeat, AppYard, Icon Gallery, Smart Mail, SmartShop, Daytrail, Hookmill, Smart Lab, Deskgeist, Pingset, Reelwell, WebYard and Texloft. Local AI, private by default, no one else's cloud.">
   <meta name="theme-color" content="#08080c">
   <meta property="og:title" content="Server Project">
-  <meta property="og:description" content="A laptop turned home server, and the eighteen apps I built to run on it.">
+  <meta property="og:description" content="A laptop turned home server, and the nineteen apps I built to run on it.">
   <meta property="og:image" content="https://openvibes.github.io/server-project/assets/og.jpg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -41,14 +41,14 @@
       <div class="hero-grain" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="pill"><span class="led"></span>18 apps · 1 laptop · 0 cloud bills</p>
+          <p class="pill"><span class="led"></span>19 apps · 1 laptop · 0 cloud bills</p>
           <h1 class="split">
             <span class="w">My</span> <span class="w">own</span>
             <span class="swap" aria-live="off"><span class="grad" id="swap">streaming service</span></span>
             <span class="w">under</span> <span class="w">my</span> <span class="w">desk.</span>
           </h1>
-          <p class="lede">Server Project is a laptop turned home server, and the eighteen apps I wrote to run on it.
-            Movies, notes, pictures, printing, dictation, messages and calls, an app store, an inbox my agents write to, a watch on my coding agents, a shopping board they fill, a record of each day that turns into posts, every cut of every film, a notebook lab, a local AI chat and one page that shows what's up, all on my own hardware, with the AI on its own GPU.
+          <p class="lede">Server Project is a laptop turned home server, and the nineteen apps I wrote to run on it.
+            Movies, notes, pictures, printing, dictation, messages and calls, an app store, an inbox my agents write to, a watch on my coding agents, a shopping board they fill, a record of each day that turns into posts, every cut of every film, a notebook lab, a shelf for every LaTeX draft, a local AI chat and one page that shows what's up, all on my own hardware, with the AI on its own GPU.
             Nothing goes to someone else's cloud.</p>
           <div class="ctas">
             <a class="btn primary magnetic" href="#apps">Explore the apps</a>
@@ -59,6 +59,7 @@
         <div class="term" aria-label="What the server is running">
           <div class="term-bar"><i></i><i></i><i></i><span>server:~$ status</span></div>
           <ul class="term-body">
+            <li><b class="dot"></b><span class="n">texloft</span><span class="p">:8950</span><span class="s">shelving drafts</span></li>
             <li><b class="dot"></b><span class="n">daytrail</span><span class="p">:8940</span><span class="s">tracing the day</span></li>
             <li><b class="dot"></b><span class="n">hookmill</span><span class="p">:8930</span><span class="s">milling posts</span></li>
             <li><b class="dot"></b><span class="n">deskgeist</span><span class="p">:8920</span><span class="s">chatting locally</span></li>
@@ -88,10 +89,10 @@
 
       <div class="wrap">
         <ul class="stats">
-          <li><strong data-count="18">18</strong><span>apps built</span></li>
-          <li><strong data-count="5">5</strong><span>weeks, Nov 9 to Dec 15</span></li>
+          <li><strong data-count="19">19</strong><span>apps built</span></li>
+          <li><strong data-count="5">5</strong><span>weeks, Nov 9 to Dec 16</span></li>
           <li><strong data-count="5">5</strong><span>AI models running locally</span></li>
-          <li><strong data-count="15">15</strong><span>MCP servers for AI agents</span></li>
+          <li><strong data-count="16">16</strong><span>MCP servers for AI agents</span></li>
           <li><strong data-count="0">0</strong><span>ports open to the internet</span></li>
         </ul>
       </div>
@@ -135,13 +136,13 @@
     <section class="section" id="apps">
       <div class="wrap">
         <p class="eyebrow reveal">The apps</p>
-        <h2 class="reveal">Eighteen apps, one box.</h2>
+        <h2 class="reveal">Nineteen apps, one box.</h2>
 
         <div class="filters reveal" role="group" aria-label="Filter apps">
-          <button class="chip on" data-filter="all" aria-pressed="true">All <em>18</em></button>
-          <button class="chip" data-filter="ai" aria-pressed="false">AI <em>12</em></button>
+          <button class="chip on" data-filter="all" aria-pressed="true">All <em>19</em></button>
+          <button class="chip" data-filter="ai" aria-pressed="false">AI <em>13</em></button>
           <button class="chip" data-filter="media" aria-pressed="false">Media <em>3</em></button>
-          <button class="chip" data-filter="productivity" aria-pressed="false">Productivity <em>9</em></button>
+          <button class="chip" data-filter="productivity" aria-pressed="false">Productivity <em>10</em></button>
           <button class="chip" data-filter="dev" aria-pressed="false">Dev tools <em>8</em></button>
         </div>
 
@@ -452,6 +453,31 @@
             </div>
           </article>
 
+          <!-- Texloft -->
+          <article class="card reveal" data-cats="productivity ai" style="--hue: 194">
+            <div class="shot"><img src="assets/shots/texloft.jpg" width="1600" height="1000" loading="lazy" alt="The Texloft library: a cover for every LaTeX document, drafts of one paper stacked behind it, with deadlines and what needs attention above"></div>
+            <div class="card-body">
+              <div class="card-head">
+                <img class="ico" src="assets/icons/texloft.svg" width="40" height="40" alt="">
+                <div>
+                  <h3>Texloft</h3>
+                  <p class="tag">Every draft finds its shelf</p>
+                </div>
+                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8950</span></span>
+              </div>
+              <ul class="points">
+                <li>Finds every LaTeX document where it already lives and keeps the drafts of one paper as one project with a timeline.</li>
+                <li>PDF and source side by side, built on the computer that has the files, with no .aux litter left behind.</li>
+                <li>Shows the figures, icons and references each one uses, checks it before it's sent, and has a 26-tool MCP server and an Android app.</li>
+              </ul>
+              <p class="stack"><span>FastAPI</span><span>SQLite</span><span>latexmk</span><span>Kotlin</span><span>Ollama</span><span>MCP</span></p>
+              <p class="links">
+                <a class="link" href="https://openvibes.github.io/texloft/">Website ↗</a>
+                <a class="link" href="https://github.com/OpenVibes/texloft">GitHub ↗</a>
+              </p>
+            </div>
+          </article>
+
           <!-- Hookmill -->
           <article class="card reveal" data-cats="ai productivity" style="--hue: 56">
             <div class="shot"><img src="assets/shots/hookmill.jpg" width="1600" height="1000" loading="lazy" alt="Hookmill's suggested posts: four ideas from the day's material, each with an angle, a media hint, Order it, Keep as draft and Dismiss"></div>
@@ -630,7 +656,7 @@
                 <span>tasteful</span><span>appyard</span><span>icon-gallery</span>
                 <span>wisprram</span><span>idlebeat</span><span>smartlab</span>
                 <span>deskgeist</span><span>pingset → WebRTC</span><span>reelwell</span>
-                <span>webyard</span><span>immich</span><span>typedash</span>
+                <span>webyard</span><span>texloft</span><span>immich</span>
               </div>
               <div class="gpu"><span>Ollama · faster-whisper</span><b>GPU</b></div>
             </div>
@@ -665,7 +691,7 @@
     <section class="section" id="timeline">
       <div class="wrap">
         <p class="eyebrow reveal">Timeline</p>
-        <h2 class="reveal">Five weeks, eighteen apps.</h2>
+        <h2 class="reveal">Five weeks, nineteen apps.</h2>
         <ol class="timeline">
           <li class="reveal"><time>Nov 9</time><div><b>WisprRam</b><span>The first app: dictation that runs on the server's GPU.</span></div></li>
           <li class="reveal"><time>Nov 12</time><div><b>Remote PC</b><span>A small Mac app to control the server. It later grew into Hostdeck.</span></div></li>
@@ -684,6 +710,7 @@
           <li class="reveal"><time>Dec 14</time><div><b>Daytrail, Hookmill</b><span>A record of what my agents and I made each day, and a mill that turns it into posts.</span></div></li>
           <li class="reveal"><time>Dec 14</time><div><b>Smart Lab</b><span>One notebook server for every GPU I can reach, with runs and checkpoints coming home to disk.</span></div></li>
           <li class="reveal"><time>Dec 15</time><div><b>Deskgeist</b><span>A chat for my local Ollama models that uses my apps over MCP and asks before changing anything.</span></div></li>
+          <li class="reveal"><time>Dec 16</time><div><b>Texloft</b><span>A shelf for every LaTeX file I have, with fifteen drafts of one paper kept as one paper.</span></div></li>
         </ol>
       </div>
     </section>
