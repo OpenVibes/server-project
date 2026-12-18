@@ -2,7 +2,7 @@
 
 **A laptop turned home server, and the twenty apps I built to run on it.**
 
-Website: https://openvibes.github.io/server-project/
+Website: https://servewell.site/
 
 Movies, notes, pictures, printing, dictation, messages and calls, an app store, shopping lists, a daily record that turns into posts, a library of every film cut, a notebook lab, a shelf for every LaTeX draft, a map of every research paper, a local AI chat and a status page for all of it, all on my own hardware, with the AI on its own GPU.
 Every service listens only on a private Tailscale network, and nothing goes to someone else's cloud.
