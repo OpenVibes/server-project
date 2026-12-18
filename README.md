@@ -20,7 +20,7 @@ Every service listens only on a private Tailscale network, and nothing goes to s
 | **Idlebeat** | The heartbeat of every coding agent: see which agent CLIs are working or idle, read and reply to them, from the web, a Mac or a phone | [OpenVibes/idlebeat](https://github.com/OpenVibes/idlebeat) |
 | **AppYard** | Every app you build, one tap away: a private app store for your own Android apps, with publishing over MCP | [OpenVibes/appyard](https://github.com/OpenVibes/appyard) |
 | **Icon Gallery** | Hang what you love: a private gallery for app icons, wallpapers, images and frames | [OpenVibes/icon-gallery](https://github.com/OpenVibes/icon-gallery) |
-| **Smart Mail** | The inbox your agents write to: agent questions with quick-reply choices, local Ollama triage, five built-in watchers, and an Android app | [OpenVibes/smartmail](https://github.com/OpenVibes/smartmail) |
+| **Ping Mail** | The inbox your agents write to: agent questions with quick-reply choices, local Ollama triage, five built-in watchers, and an Android app | [OpenVibes/pingmail](https://github.com/OpenVibes/pingmail) |
 | **SmartShop** | Every store on one card: shopping lists your AI agents fill, with every store's price, price history and compare | [OpenVibes/smartshop](https://github.com/OpenVibes/smartshop) |
 | **Daytrail** | Every day leaves a trail: what you and your coding agents made each day on every computer, from one Scan button | [OpenVibes/daytrail](https://github.com/OpenVibes/daytrail) |
 | **Hookmill** | Your progress, milled into posts: post ideas in your voice, drafts with an exact counter, and media made by your own agents | [OpenVibes/hookmill](https://github.com/OpenVibes/hookmill) |
