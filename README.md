@@ -1,10 +1,10 @@
 # Server Project
 
-**A laptop turned home server, and the twenty apps I built to run on it.**
+**A laptop turned home server, and the twenty-one apps I built to run on it.**
 
 Website: https://servewell.site/
 
-Movies, notes, pictures, printing, dictation, messages and calls, an app store, shopping lists, a daily record that turns into posts, a library of every film cut, a notebook lab, a shelf for every LaTeX draft, a map of every research paper, a local AI chat and a status page for all of it, all on my own hardware, with the AI on its own GPU.
+Movies, notes, pictures, printing, dictation, messages and calls, an app store, shopping lists, a daily record that turns into posts, a library of every film cut, a notebook lab, a shelf for every LaTeX draft, a map of every research paper, a glass for each coding agent's limit, a local AI chat and a status page for all of it, all on my own hardware, with the AI on its own GPU.
 Every service listens only on a private Tailscale network, and nothing goes to someone else's cloud.
 
 ## The apps
@@ -31,6 +31,7 @@ Every service listens only on a private Tailscale network, and nothing goes to s
 | **WebYard** | Every web app on your server, one glance away: one card per app with live status, uptime bars and port discovery | [OpenVibes/webyard](https://github.com/OpenVibes/webyard) |
 | **Texloft** | Every draft finds its shelf: every LaTeX document you have in one library, drafts grouped into one paper, builds without litter, checks before you send it and an MCP server | [OpenVibes/texloft](https://github.com/OpenVibes/texloft) |
 | **Refgrove** | Every paper near its kin: every research PDF you have, with its real title, topics, citations between papers, a similarity map and an MCP server | [OpenVibes/refgrove](https://github.com/OpenVibes/refgrove) |
+| **Juice** | Every limit, by the glass: how much of each coding agent's limit is left on every computer, as a glass of juice, with refill times, history, phone alerts and an MCP server | [OpenVibes/juice](https://github.com/OpenVibes/juice) |
 
 ## How it runs
 
