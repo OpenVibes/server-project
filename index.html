@@ -2,810 +2,654 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Server Project: a whole cloud under my desk</title>
-  <meta name="description" content="A laptop turned home server, and the twenty-one apps I built to run on it: Surflex, Paperloft, Printify, WisprRam, Tasteful, Hostdeck, Idlebeat, AppYard, Icon Gallery, Ping Mail, SmartShop, Daytrail, Hookmill, Smart Lab, Deskgeist, Pingset, Reelwell, WebYard, Texloft, Refgrove and Juice. Local AI, private by default, no one else's cloud.">
-  <meta name="theme-color" content="#08080c">
-  <meta property="og:title" content="Server Project">
-  <meta property="og:description" content="A laptop turned home server, and the twenty-one apps I built to run on it.">
+  <meta name="description" content="One laptop turned home server, and the twenty-one apps I built to run on it: films, notes, chat, printing, dictation and a local AI. Open source, private by default, no one else's cloud.">
+  <meta name="theme-color" content="#0e3d2e">
+  <link rel="canonical" href="https://servewell.site/">
+  <meta property="og:title" content="Server Project: a whole cloud under my desk">
+  <meta property="og:description" content="One laptop turned home server, and the twenty-one apps I built to run on it.">
   <meta property="og:image" content="https://servewell.site/assets/og.jpg">
+  <meta property="og:url" content="https://servewell.site/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mascot.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script>
+    // The 3D story needs WebGL and motion. Without either, the page stays a normal, still page.
+    (function (d) {
+      try { if (!matchMedia("(prefers-reduced-motion: reduce)").matches && document.createElement("canvas").getContext("webgl2")) d.classList.add("live"); } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <noscript><style>#sheet { display: block; position: static; height: auto; margin: 40px auto; } #sheet .app { display: grid; height: auto; min-height: 600px; } #sheet .bar, #sheet .cover, #sheet .play, .filters { display: none; }</style></noscript>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#apps">Skip to the apps</a>
 
   <header class="nav">
-    <a class="brand" href="#top" aria-label="Server Project, back to top">
-      <svg class="mascot" viewBox="0 0 64 64" aria-hidden="true"><use href="#boxy"/></svg>
-      <span>Server Project</span>
-    </a>
+    <a class="brand" href="#top"><svg class="boxy" viewBox="0 0 64 64" aria-hidden="true"><use href="#boxy"/></svg>Server Project</a>
     <nav aria-label="Sections">
-      <a href="#why">Why</a>
       <a href="#apps">Apps</a>
-      <a href="#how">How it runs</a>
-      <a href="#timeline">Timeline</a>
+      <a href="#inside">Inside</a>
+      <a href="#weeks">Six weeks</a>
+      <a href="https://github.com/OpenVibes">GitHub</a>
     </nav>
-    <a class="btn small ghost magnetic" href="https://github.com/OpenVibes/server-project">GitHub</a>
   </header>
 
-  <main id="main">
-    <!-- Hero -->
-    <section class="hero" id="top">
-      <canvas class="hero-bg" aria-hidden="true"></canvas>
-      <div class="hero-grain" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="pill"><span class="led"></span>21 apps · 1 laptop · 0 cloud bills</p>
-          <h1 class="split">
-            <span class="w">My</span> <span class="w">own</span>
-            <span class="swap" aria-live="off"><span class="grad" id="swap">streaming service</span></span>
-            <span class="w">under</span> <span class="w">my</span> <span class="w">desk.</span>
-          </h1>
-          <p class="lede">Server Project is a laptop turned home server, and the twenty-one apps I wrote to run on it.
-            Movies, notes, pictures, printing, dictation, messages and calls, an app store, an inbox my agents write to, a watch on my coding agents, a glass for each agent's limit, a shopping board they fill, a record of each day that turns into posts, every cut of every film, a notebook lab, a shelf for every LaTeX draft, a map of every paper I've read, a local AI chat and one page that shows what's up, all on my own hardware, with the AI on its own GPU.
-            Nothing goes to someone else's cloud.</p>
-          <div class="ctas">
-            <a class="btn primary magnetic" href="#apps">Explore the apps</a>
-            <a class="btn ghost magnetic" href="https://github.com/OpenVibes">See the code</a>
-          </div>
+  <main>
+    <div class="story" id="top">
+      <div class="stage">
+        <div class="green" aria-hidden="true"></div>
+        <div class="under" aria-hidden="true"><i class="desk"></i></div>
+
+        <section class="hero">
+          <h1><span>A whole cloud</span> <span>under my desk.</span></h1>
+        </section>
+
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <img class="poster" src="assets/laptop.webp" width="1500" height="1130" alt="A silver laptop with a smiling face on its screen. Every key on its keyboard is one of the twenty-one app icons.">
+
+        <div class="hero-foot">
+          <p>One laptop runs twenty-one apps I wrote for it: films, notes, chat, printing and a local AI. Nothing goes to someone else's cloud.</p>
+          <a class="btn light" href="#apps">See the apps</a>
         </div>
 
-        <div class="term" aria-label="What the server is running">
-          <div class="term-bar"><i></i><i></i><i></i><span>server:~$ status</span></div>
-          <ul class="term-body">
-            <li><b class="dot"></b><span class="n">juice</span><span class="p">:8980</span><span class="s">pouring glasses</span></li>
-            <li><b class="dot"></b><span class="n">refgrove</span><span class="p">:8960</span><span class="s">mapping papers</span></li>
-            <li><b class="dot"></b><span class="n">texloft</span><span class="p">:8950</span><span class="s">shelving drafts</span></li>
-            <li><b class="dot"></b><span class="n">daytrail</span><span class="p">:8940</span><span class="s">tracing the day</span></li>
-            <li><b class="dot"></b><span class="n">hookmill</span><span class="p">:8930</span><span class="s">milling posts</span></li>
-            <li><b class="dot"></b><span class="n">deskgeist</span><span class="p">:8920</span><span class="s">chatting locally</span></li>
-            <li><b class="dot"></b><span class="n">smartshop</span><span class="p">:8910</span><span class="s">checking prices</span></li>
-            <li><b class="dot"></b><span class="n">smartlab</span><span class="p">:8900</span><span class="s">running notebooks</span></li>
-            <li><b class="dot"></b><span class="n">reelwell</span><span class="p">:8880</span><span class="s">lining up takes</span></li>
-            <li><b class="dot"></b><span class="n">icon-gallery</span><span class="p">:8870</span><span class="s">hanging pictures</span></li>
-            <li><b class="dot"></b><span class="n">appyard</span><span class="p">:8860</span><span class="s">updates ready</span></li>
-            <li><b class="dot"></b><span class="n">pingset</span><span class="p">:8850</span><span class="s">carrying messages</span></li>
-            <li><b class="dot"></b><span class="n">idlebeat</span><span class="p">:8840</span><span class="s">watching agents</span></li>
-            <li><b class="dot"></b><span class="n">surflex</span><span class="p">:8830</span><span class="s">streaming</span></li>
-            <li><b class="dot"></b><span class="n">tasteful</span><span class="p">:8820</span><span class="s">syncing tastes</span></li>
-            <li><b class="dot"></b><span class="n">printify</span><span class="p">:8810</span><span class="s">printer ready</span></li>
-            <li><b class="dot"></b><span class="n">paperloft</span><span class="p">:8800</span><span class="s">indexing notes</span></li>
-            <li><b class="dot"></b><span class="n">wisprram</span><span class="p">:8790</span><span class="s">whisper on GPU</span></li>
-            <li><b class="dot"></b><span class="n">webyard</span><span class="p">:8780</span><span class="s">checking every app</span></li>
-            <li><b class="dot"></b><span class="n">smartmail</span><span class="p">:8770</span><span class="s">triaging mail</span></li>
-            <li><b class="dot amber"></b><span class="n">ollama</span><span class="p">:11434</span><span class="s">qwen2.5 · bge-m3</span></li>
+        <section class="apps" id="apps" aria-labelledby="apps-title">
+          <div class="apps-head">
+            <h2 id="apps-title">Press any key.</h2>
+            <div class="filters" role="group" aria-label="Show only">
+              <button type="button" data-filter="all" aria-pressed="true">All 21</button>
+              <button type="button" data-filter="ai" aria-pressed="false">AI</button>
+              <button type="button" data-filter="media" aria-pressed="false">Media</button>
+              <button type="button" data-filter="productivity" aria-pressed="false">Everyday</button>
+              <button type="button" data-filter="dev" aria-pressed="false">For building</button>
+            </div>
+          </div>
+          <ul class="grid">
+          <li><a class="tile" href="#surflex" data-app="surflex" data-cats="media ai" data-edge="#7d0f0a" style="--a: #F0261A">
+            <span class="face"><img src="assets/icons/surflex.png" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Surflex</b><small>Films and shows</small></a></li>
+          <li><a class="tile" href="#paperloft" data-app="paperloft" data-cats="productivity ai" data-edge="#1f2dae" style="--a: #FFE14D">
+            <span class="face"><img src="assets/icons/paperloft.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Paperloft</b><small>Notes</small></a></li>
+          <li><a class="tile" href="#juice" data-app="juice" data-cats="ai dev" data-edge="#b34c66" style="--a: #F77F98">
+            <span class="face"><img src="assets/icons/juice.png" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Juice</b><small>Agent limits</small></a></li>
+          <li><a class="tile" href="#idlebeat" data-app="idlebeat" data-cats="ai dev" data-edge="#6f8f2c" style="--a: #C6F36B">
+            <span class="face"><img src="assets/icons/idlebeat.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Idlebeat</b><small>Agent monitor</small></a></li>
+          <li><a class="tile" href="#smartlab" data-app="smartlab" data-cats="ai dev" data-edge="#d94c12" style="--a: #FF6A2B">
+            <span class="face"><img src="assets/icons/smartlab.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Smart Lab</b><small>Notebooks</small></a></li>
+          <li><a class="tile" href="#hostdeck" data-app="hostdeck" data-cats="dev" data-edge="#236173" style="--a: #5FC2D6">
+            <span class="face"><img src="assets/icons/hostdeck.png" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Hostdeck</b><small>Remote control</small></a></li>
+          <li><a class="tile" href="#refgrove" data-app="refgrove" data-cats="productivity ai" data-edge="#4d7a55" style="--a: #FF9DB0">
+            <span class="face"><img src="assets/icons/refgrove.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Refgrove</b><small>Research papers</small></a></li>
+          <li><a class="tile" href="#pingset" data-app="pingset" data-cats="productivity ai" data-edge="#0c6b61" style="--a: #14B8A6">
+            <span class="face"><img src="assets/icons/pingset.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Pingset</b><small>Chat and calls</small></a></li>
+          <li><a class="tile" href="#smartshop" data-app="smartshop" data-cats="ai productivity" data-edge="#a86d0f" style="--a: #FFB02E">
+            <span class="face"><img src="assets/icons/smartshop.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>SmartShop</b><small>Shopping lists</small></a></li>
+          <li><a class="tile" href="#wisprram" data-app="wisprram" data-cats="ai productivity" data-edge="#4a2f9c" style="--a: #A68BFF">
+            <span class="face"><img src="assets/icons/wisprram.png" width="104" height="104" alt="" loading="lazy"></span>
+            <b>WisprRam</b><small>Dictation</small></a></li>
+          <li><a class="tile" href="#appyard" data-app="appyard" data-cats="dev" data-edge="#8f1c53" style="--a: #E5398A">
+            <span class="face"><img src="assets/icons/appyard.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>AppYard</b><small>App store</small></a></li>
+          <li><a class="tile" href="#deskgeist" data-app="deskgeist" data-cats="ai productivity" data-edge="#2f7a3f" style="--a: #7CE38B">
+            <span class="face"><img src="assets/icons/deskgeist.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Deskgeist</b><small>Local AI chat</small></a></li>
+          <li><a class="tile" href="#icon-gallery" data-app="icon-gallery" data-cats="media" data-edge="#a8481f" style="--a: #F2B632">
+            <span class="face"><img src="assets/icons/icon-gallery.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Icon Gallery</b><small>Icons and art</small></a></li>
+          <li><a class="tile" href="#webyard" data-app="webyard" data-cats="dev" data-edge="#2450a8" style="--a: #4C8DFF">
+            <span class="face"><img src="assets/icons/webyard.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>WebYard</b><small>App status</small></a></li>
+          <li><a class="tile" href="#printify" data-app="printify" data-cats="productivity" data-edge="#99381b" style="--a: #F2663F">
+            <span class="face"><img src="assets/icons/printify.png" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Printify</b><small>Printing</small></a></li>
+          <li><a class="tile" href="#texloft" data-app="texloft" data-cats="productivity ai" data-edge="#3c7186" style="--a: #9ADCF0">
+            <span class="face"><img src="assets/icons/texloft.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Texloft</b><small>LaTeX library</small></a></li>
+          <li><a class="tile" href="#smartmail" data-app="smartmail" data-cats="ai productivity dev" data-edge="#dfeae6" style="--a: #22C7B8">
+            <span class="face"><img src="assets/icons/smartmail.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Ping Mail</b><small>Agent inbox</small></a></li>
+          <li><a class="tile" href="#tasteful" data-app="tasteful" data-cats="ai dev" data-edge="#5a4a8a" style="--a: #5EE6A8">
+            <span class="face"><img src="assets/icons/tasteful.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Tasteful</b><small>Taste for agents</small></a></li>
+          <li><a class="tile" href="#hookmill" data-app="hookmill" data-cats="ai productivity" data-edge="#8c8424" style="--a: #EDE35B">
+            <span class="face"><img src="assets/icons/hookmill.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Hookmill</b><small>Post ideas</small></a></li>
+          <li><a class="tile" href="#daytrail" data-app="daytrail" data-cats="dev productivity ai" data-edge="#7a6340" style="--a: #E3C08D">
+            <span class="face"><img src="assets/icons/daytrail.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Daytrail</b><small>Daily record</small></a></li>
+          <li><a class="tile" href="#reelwell" data-app="reelwell" data-cats="media" data-edge="#12725a" style="--a: #22D3A6">
+            <span class="face"><img src="assets/icons/reelwell.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Reelwell</b><small>Film versions</small></a></li>
           </ul>
-          <div class="term-gpu">
-            <span>GPU</span>
-            <div class="bar"><i></i></div>
-            <span class="muted">4 models on GPU</span>
-          </div>
-        </div>
-      </div>
+        </section>
 
-      <div class="wrap">
-        <ul class="stats">
-          <li><strong data-count="21">21</strong><span>apps built</span></li>
-          <li><strong data-count="6">6</strong><span>weeks, Nov 9 to Dec 20</span></li>
-          <li><strong data-count="5">5</strong><span>AI models running locally</span></li>
-          <li><strong data-count="18">18</strong><span>MCP servers for AI agents</span></li>
-          <li><strong data-count="0">0</strong><span>ports open to the internet</span></li>
-        </ul>
+        <section class="inside" id="inside" aria-label="How it runs">
+          <article class="step">
+            <h2>Every app keeps to itself.</h2>
+            <p>Nearly all of them are their own Docker project, and all of them come back on boot. A new version only goes live if its tests pass.</p>
+          </article>
+          <article class="step">
+            <h2>The AI runs right here.</h2>
+            <p>Whisper, Qwen 2.5, bge-m3 and CLIP share one GPU. There's no bill per request, so every app gets to use them. Eighteen of the apps also speak MCP, so an agent can search my notes or print a PDF.</p>
+          </article>
+          <article class="step">
+            <h2>The data stays on a disk I can touch.</h2>
+            <p>Films, home videos, notes and print files. No upload limits, no storage plan, no account on a stranger's server.</p>
+          </article>
+          <article class="step">
+            <h2>Only my devices get in.</h2>
+            <p>Everything listens on a private Tailscale network. The firewall drops the rest, even from my own Wi-Fi. Ports open to the internet: zero.</p>
+          </article>
+          <span class="pin tall" data-at="gpu" data-step="1">GPU</span>
+          <span class="pin tall" data-at="disk" data-step="2">Disk</span>
+          <span class="pin" data-at="mac" data-step="3">Mac</span>
+          <span class="pin" data-at="phone" data-step="3">Phone</span>
+          <span class="pin" data-at="ipad" data-step="3">iPad</span>
+          <span class="pin" data-at="agents" data-step="3">AI agents</span>
+          <span class="pin no" data-at="internet" data-step="3">Internet</span>
+          <span class="pin no" data-at="wifi" data-step="3">Home Wi-Fi</span>
+        </section>
       </div>
+    </div>
+
+    <section class="why" aria-label="Why I built it">
+      <p>It started with a laptop that sat idle most of the day. Each app began as <em>“why does this need someone else's server?”</em> and ended as something I use from my Mac, my phone and my terminal.</p>
     </section>
 
-    <!-- Why -->
-    <section class="section" id="why">
-      <div class="wrap">
-        <p class="eyebrow reveal">Why</p>
-        <h2 class="reveal">My stuff should live with me.</h2>
-        <p class="intro reveal">It started with a laptop that sat idle most of the day, and a list of services doing jobs it could do.
-          Each app here began as "why does this need someone else's server?" and ended as something I use from my Mac,
-          my phone and my terminal.</p>
-
-        <div class="why-grid">
-          <article class="why reveal">
-            <span class="why-ico" aria-hidden="true">◎</span>
-            <h3>Own the data</h3>
-            <p>Movies, home videos, notes and print files stay on a disk I can touch. No upload limits, no storage plan, no account on a stranger's server.</p>
-          </article>
-          <article class="why reveal">
-            <span class="why-ico" aria-hidden="true">⚡</span>
-            <h3>AI that runs at home</h3>
-            <p>Whisper, Qwen 2.5 and bge-m3 run on the server's own GPU, with CLIP alongside. Fast, private, and free per request, so the apps can use AI everywhere.</p>
-          </article>
-          <article class="why reveal">
-            <span class="why-ico" aria-hidden="true">✦</span>
-            <h3>Built for agents too</h3>
-            <p>Notes, printing, tastes, pictures and the app store speak MCP. Claude and other agents can search my notes, print a PDF or put a new build on my phone.</p>
-          </article>
-          <article class="why reveal">
-            <span class="why-ico" aria-hidden="true">⛨</span>
-            <h3>Private by default</h3>
-            <p>Every service listens only on my Tailscale network. The firewall drops everything else, even from my own Wi-Fi.</p>
-          </article>
-        </div>
+    <section class="weeks" id="weeks" aria-labelledby="weeks-title">
+      <div class="weeks-head">
+        <h2 id="weeks-title">Six weeks, twenty-one apps.</h2>
+        <p class="reader" aria-live="polite"><b>Nov 9 to Dec 20</b> <span>Point at a day to see what it brought.</span></p>
       </div>
-    </section>
-
-    <!-- Apps -->
-    <section class="section" id="apps">
-      <div class="wrap">
-        <p class="eyebrow reveal">The apps</p>
-        <h2 class="reveal">Twenty-one apps, one box.</h2>
-
-        <div class="filters reveal" role="group" aria-label="Filter apps">
-          <button class="chip on" data-filter="all" aria-pressed="true">All <em>21</em></button>
-          <button class="chip" data-filter="ai" aria-pressed="false">AI <em>15</em></button>
-          <button class="chip" data-filter="media" aria-pressed="false">Media <em>3</em></button>
-          <button class="chip" data-filter="productivity" aria-pressed="false">Productivity <em>11</em></button>
-          <button class="chip" data-filter="dev" aria-pressed="false">Dev tools <em>9</em></button>
-        </div>
-
-        <div class="grid">
-          <!-- Surflex -->
-          <article class="card reveal" data-cats="media ai" style="--hue: 320">
-            <div class="shot"><img src="assets/shots/surflex.jpg" width="1600" height="1000" loading="lazy" alt="Surflex home screen with a featured title and a row of new videos"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/surflex.png" width="40" height="40" alt="">
-                <div>
-                  <h3>Surflex</h3>
-                  <p class="tag">Your own streaming service</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8830</span></span>
-              </div>
-              <ul class="points">
-                <li>Streams MKV, MP4 and AVI in any browser: repackaged once to HLS, with every audio track and subtitle kept.</li>
-                <li>Learns what's inside: CLIP tags scenes and searches by what's on screen, Whisper writes missing subtitles, a local LLM writes the synopsis.</li>
-                <li>Real accounts: invites, two-step sign-in, per-library access and signed media links. Plus a native Mac app.</li>
-              </ul>
-              <p class="stack"><span>Python</span><span>FastAPI</span><span>FFmpeg</span><span>HLS</span><span>CLIP</span><span>Whisper</span><span>Ollama</span><span>Swift</span></p>
-              <p class="links">
-                <a class="link" href="https://surflex.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/surflex">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- Paperloft -->
-          <article class="card reveal" data-cats="productivity ai" style="--hue: 230">
-            <div class="shot"><img src="assets/shots/paperloft.jpg" width="1600" height="1025" loading="lazy" alt="Paperloft on macOS: a page with a table of books, and Ask AI answering with a small table"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/paperloft.svg" width="40" height="40" alt="">
-                <div>
-                  <h3>Paperloft</h3>
-                  <p class="tag">Your notes, under your own roof</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8800</span></span>
-              </div>
-              <ul class="points">
-                <li>Offline-first block editor on macOS (SwiftUI) and Android (Compose), synced with a three-way merge.</li>
-                <li>Hybrid search: Postgres full-text and trigrams plus bge-m3 embeddings, merged with reciprocal rank fusion.</li>
-                <li>Tables you edit cell by cell, images and PDFs with OCR, and Ask AI answers from your notes with citations.</li>
-                <li>An MCP server with 20 tools lets Claude search and edit notes and build tables.</li>
-              </ul>
-              <p class="stack"><span>FastAPI</span><span>PostgreSQL</span><span>pgvector</span><span>Ollama</span><span>SwiftUI</span><span>Kotlin</span><span>MCP</span></p>
-              <p class="links">
-                <a class="link" href="https://paperloft.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/paperloft">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- Printify -->
-          <article class="card reveal" data-cats="productivity" style="--hue: 28">
-            <div class="shot phones" aria-hidden="false">
-              <img src="assets/shots/home.webp" width="448" height="1000" loading="lazy" alt="Printify home screen">
-              <img src="assets/shots/editor.webp" width="448" height="1000" loading="lazy" alt="Printify editor with the Document filter">
-              <img src="assets/shots/merge.webp" width="448" height="1000" loading="lazy" alt="Printify merge screen">
-            </div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/printify.png" width="40" height="40" alt="">
-                <div>
-                  <h3>Printify</h3>
-                  <p class="tag">Edit, merge and print from your phone</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8810</span></span>
-              </div>
-              <ul class="points">
-                <li>Crop, filter and merge photos and PDFs, then print on the device or through your own print server.</li>
-                <li>Turned an old USB-only laser that Linux barely supports into a network printer, with the open-source captdriver and CUPS.</li>
-                <li>Jobs wait while the printer is off, and AI assistants can print over MCP.</li>
-              </ul>
-              <p class="stack"><span>FastAPI</span><span>SQLite</span><span>CUPS / IPP</span><span>Kotlin</span><span>Compose</span><span>pdf.js</span><span>MCP</span></p>
-              <p class="links">
-                <a class="link" href="https://printify.servewell.site/">Website ↗</a>
-                <a class="link" href="https://printify.servewell.site/web/">Web app ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/printify">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- WisprRam -->
-          <article class="card reveal" data-cats="ai productivity" style="--hue: 265">
-            <div class="shot"><img src="assets/shots/wisprram.jpg" width="1600" height="1047" loading="lazy" alt="WisprRam home screen in dark mode"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/wisprram.png" width="40" height="40" alt="">
-                <div>
-                  <h3>WisprRam</h3>
-                  <p class="tag">Self-hosted voice dictation</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8790</span></span>
-              </div>
-              <ul class="points">
-                <li>Hold a key, speak, and clean text lands in any app on macOS, Windows or Linux.</li>
-                <li>faster-whisper large-v3-turbo plus a local Qwen 2.5 for clean-up: a 3-second clip comes back in about 0.4 s.</li>
-                <li>Command mode, writing styles, a personal dictionary and snippets.</li>
-              </ul>
-              <p class="stack"><span>Electron</span><span>React</span><span>FastAPI</span><span>faster-whisper</span><span>Ollama</span><span>SQLite</span></p>
-              <p class="links">
-                <a class="link" href="https://wisprram.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/wisprram">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- Tasteful -->
-          <article class="card reveal" data-cats="ai dev" style="--hue: 160">
-            <div class="shot"><img src="assets/shots/tasteful.jpg" width="1600" height="1000" loading="lazy" alt="Tasteful landing page: Your taste, in every Codex"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/tasteful.svg" width="40" height="40" alt="">
-                <div>
-                  <h3>Tasteful</h3>
-                  <p class="tag">Write your taste once, every AI agent follows it</p>
-                </div>
-                <span class="badges"><span class="badge beta">Private beta</span><span class="port">:8820</span></span>
-              </div>
-              <ul class="points">
-                <li>Tastes are Markdown with revisions, grouped by category. Claude Code, Codex, Gemini and Cursor read them over MCP.</li>
-                <li>Agents propose new rules as they learn what you like, and you approve them in an inbox.</li>
-                <li>Finds every CLAUDE.md, AGENTS.md and SKILL.md on your computers and draws them as a map you can edit.</li>
-              </ul>
-              <p class="note">This page follows my own <code>webdev/motions</code> taste, served by Tasteful.</p>
-              <p class="stack"><span>Python</span><span>FastAPI</span><span>MCP</span><span>SwiftUI</span><span>ES modules</span></p>
-            </div>
-          </article>
-
-          <!-- Hostdeck -->
-          <article class="card reveal" data-cats="dev" style="--hue: 195">
-            <div class="shot"><img src="assets/shots/hostdeck.jpg" width="1600" height="1146" loading="lazy" alt="Hostdeck controlling a Linux desktop: sound, media, power, containers and services"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/hostdeck.png" width="40" height="40" alt="">
-                <div>
-                  <h3>Hostdeck</h3>
-                  <p class="tag">The remote for this whole server</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">ssh</span></span>
-              </div>
-              <ul class="points">
-                <li>Live stats, sound, brightness, lock, media keys, Docker containers and services for every host in your SSH config.</li>
-                <li>Health tab: services, logins, failed SSH attempts, pending restarts and what is using the GPU.</li>
-                <li>Native Mac app with a menu bar panel, plus a web client for Linux and Windows. Nothing to install on the hosts.</li>
-              </ul>
-              <p class="stack"><span>Swift</span><span>SwiftUI</span><span>Python</span><span>SSH</span><span>Bash</span></p>
-              <p class="links">
-                <a class="link" href="https://hostdeck.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/hostdeck">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- Idlebeat -->
-          <article class="card reveal" data-cats="ai dev" style="--hue: 80">
-            <div class="shot"><img src="assets/shots/idlebeat.jpg" width="1600" height="1046" loading="lazy" alt="Idlebeat's dashboard: eight coding agents grouped by folder, each marked working, idle or needs you"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/idlebeat.svg" width="40" height="40" alt="">
-                <div>
-                  <h3>Idlebeat</h3>
-                  <p class="tag">The heartbeat of every coding agent</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8840</span></span>
-              </div>
-              <ul class="points">
-                <li>Shows every Claude Code, Codex, Gemini and OpenCode session on the server and my Mac: working, idle or waiting for me.</li>
-                <li>Read a session's chat, type into it, start a new one, or hand it to another agent when it runs out of room.</li>
-                <li>A phone notification when an agent finishes or needs an answer, and an MCP server so agents can send me files.</li>
-              </ul>
-              <p class="stack"><span>Python</span><span>tmux</span><span>Swift</span><span>Kotlin</span><span>Compose</span><span>MCP</span></p>
-              <p class="links">
-                <a class="link" href="https://idlebeat.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/idlebeat">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- Juice -->
-          <article class="card reveal" data-cats="ai dev" style="--hue: 345">
-            <div class="shot"><img src="assets/shots/juice.jpg" width="1600" height="1000" loading="lazy" alt="The Juice shelf: a glass per coding agent on each computer, filled to the share of its limit that is left"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/juice.png" width="40" height="40" alt="">
-                <div>
-                  <h3>Juice</h3>
-                  <p class="tag">Every limit, by the glass</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8980</span></span>
-              </div>
-              <ul class="points">
-                <li>One glass per coding agent (Claude Code, Codex, Antigravity, Gemini CLI, OpenCode), filled to the share of its limit that's left.</li>
-                <li>A small reporter on each computer and the Mac app send their readings in; Refresh on the phone makes every computer read again.</li>
-                <li>When each window refills, a 7-day history, a phone notification when a glass runs dry, and an MCP server.</li>
-              </ul>
-              <p class="stack"><span>FastAPI</span><span>SQLite</span><span>Swift</span><span>Kotlin</span><span>Compose</span><span>MCP</span></p>
-              <p class="links">
-                <a class="link" href="https://juice.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/juice">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- AppYard -->
-          <article class="card reveal" data-cats="dev" style="--hue: 330">
-            <div class="shot phones" aria-hidden="false">
-              <img src="assets/shots/appyard-home.webp" width="448" height="1000" loading="lazy" alt="AppYard's home on a phone in dark mode: a banner, trending apps and Install buttons">
-              <img src="assets/shots/appyard-app.webp" width="448" height="1000" loading="lazy" alt="An app's page in AppYard: banner, rating, size, version and screenshots">
-              <img src="assets/shots/appyard-dark.webp" width="448" height="1000" loading="lazy" alt="An app's page in AppYard in dark mode">
-            </div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/appyard.svg" width="40" height="40" alt="">
-                <div>
-                  <h3>AppYard</h3>
-                  <p class="tag">Every app you build, one tap away</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8860</span></span>
-              </div>
-              <ul class="points">
-                <li>A private app store for my own Android apps: publish a build and my phone shows the update.</li>
-                <li>Keeps every version, reads the name, icon and permissions out of the APK, and refuses a build signed with the wrong key.</li>
-                <li>Coding agents publish over MCP, release notes and screenshots included.</li>
-              </ul>
-              <p class="stack"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>Kotlin</span><span>Compose</span><span>MCP</span></p>
-              <p class="links">
-                <a class="link" href="https://appyard.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/appyard">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- Icon Gallery -->
-          <article class="card reveal" data-cats="media" style="--hue: 42">
-            <div class="shot"><img src="assets/shots/icon-gallery.jpg" width="1600" height="1000" loading="lazy" alt="Icon Gallery's wall: landscapes, app icons and empty frames hung edge to edge on a dark page"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/icon-gallery.svg" width="40" height="40" alt="">
-                <div>
-                  <h3>Icon Gallery</h3>
-                  <p class="tag">Hang what you love</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8870</span></span>
-              </div>
-              <ul class="points">
-                <li>One wall for the app icons, wallpapers, images and frames that get lost in Downloads. It sorts them itself.</li>
-                <li>Shows each one in place: an icon on a home screen, a wallpaper behind a lock screen, a picture inside a frame.</li>
-                <li>Finds them by words or colour, and turns an icon into a ready-made iOS, Android, Mac or web set.</li>
-              </ul>
-              <p class="stack"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>ES modules</span><span>Kotlin</span><span>MCP</span></p>
-              <p class="links">
-                <a class="link" href="https://icon-gallery.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/icon-gallery">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- Ping Mail -->
-          <article class="card reveal" data-cats="ai productivity dev" style="--hue: 174">
-            <div class="shot"><img src="assets/shots/smartmail.jpg" width="1600" height="1000" loading="lazy" alt="Ping Mail web inbox showing local model summary, ×6 folded uptime alert, and quick-choice agent reply buttons"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/smartmail.svg" width="40" height="40" alt="">
-                <div>
-                  <h3>Ping Mail</h3>
-                  <p class="tag">The inbox your agents write to</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8770</span></span>
-              </div>
-              <ul class="points">
-                <li>One inbox for AI agent questions, cron heartbeats, RSS feeds, page diffs, HTTP health checks and GitHub releases.</li>
-                <li>A local Ollama model summarises and triages every mail, folds alert storms (<code>×n</code>), and writes a morning daily digest.</li>
-                <li>Tap quick choices on the web or Android app and your reply returns straight to the agent over MCP.</li>
-              </ul>
-              <p class="stack"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>Ollama</span><span>MCP</span><span>Kotlin</span></p>
-              <p class="links">
-                <a class="link" href="https://smartmail.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/pingmail">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- SmartShop -->
-          <article class="card reveal" data-cats="ai productivity" style="--hue: 38">
-            <div class="shot"><img src="assets/shots/smartshop.jpg" width="1600" height="1000" loading="lazy" alt="A SmartShop collection: a Home Server basket of ₹17,843 out of ₹25,000, an agent's ask in progress, and product cards with the cheapest store and what it saves"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/smartshop.svg" width="40" height="40" alt="">
-                <div>
-                  <h3>SmartShop</h3>
-                  <p class="tag">Every store on one card</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8910</span></span>
-              </div>
-              <ul class="points">
-                <li>Shopping lists that agents fill: I write what I'm building, and Claude Code or Codex adds the products with every store's price and link.</li>
-                <li>One card per product, cheapest store marked; prices re-checked every 12 hours, with history and drops.</li>
-                <li>Compare up to six side by side, with a verdict from the local model. It never buys anything.</li>
-              </ul>
-              <p class="stack"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>ES modules</span><span>Ollama</span><span>MCP</span></p>
-              <p class="links">
-                <a class="link" href="https://smartshop.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/smartshop">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-          <!-- Daytrail -->
-          <article class="card reveal" data-cats="dev productivity ai" style="--hue: 36">
-            <div class="shot"><img src="assets/shots/daytrail.jpg" width="1600" height="1000" loading="lazy" alt="Daytrail's Today page: a short story of the day, tiles for artefacts, commits, lines and agent sessions against yesterday, and who made what"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/daytrail.svg" width="40" height="40" alt="">
-                <div>
-                  <h3>Daytrail</h3>
-                  <p class="tag">Every day leaves a trail</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8940</span></span>
-              </div>
-              <ul class="points">
-                <li>One Scan button asks the Mac and the server what's new: films, apps, banners, screenshots, documents and commits.</li>
-                <li>Credits every file to me or the agent that made it, from the agents' own session logs.</li>
-                <li>Today against yesterday, a year heatmap, projects and a library, with a short story written by the local model.</li>
-              </ul>
-              <p class="stack"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>ES modules</span><span>Ollama</span><span>MCP</span></p>
-              <p class="links">
-                <a class="link" href="https://daytrail.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/daytrail">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- Refgrove -->
-          <article class="card reveal" data-cats="productivity ai" style="--hue: 348">
-            <div class="shot"><img src="assets/shots/refgrove.jpg" width="1600" height="1000" loading="lazy" alt="The Refgrove map: every paper a coloured dot, similar papers close together in named groups"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/refgrove.svg" width="40" height="40" alt="">
-                <div>
-                  <h3>Refgrove</h3>
-                  <p class="tag">Every paper near its kin</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8960</span></span>
-              </div>
-              <ul class="points">
-                <li>Gathers the research PDFs scattered over my computers and reads each one's real title, authors and references off the page.</li>
-                <li>Draws a 2D and 3D map where similar papers sit together, groups them into topics and links the ones that cite each other.</li>
-                <li>Lists the works they keep citing that I don't have, answers questions with page numbers, and has a 24-tool MCP server and an Android app.</li>
-              </ul>
-              <p class="stack"><span>FastAPI</span><span>SPECTER3</span><span>GROBID</span><span>UMAP</span><span>Kotlin</span><span>Ollama</span><span>MCP</span></p>
-              <p class="links">
-                <a class="link" href="https://refgrove.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/refgrove">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- Texloft -->
-          <article class="card reveal" data-cats="productivity ai" style="--hue: 194">
-            <div class="shot"><img src="assets/shots/texloft.jpg" width="1600" height="1000" loading="lazy" alt="The Texloft library: a cover for every LaTeX document, drafts of one paper stacked behind it, with deadlines and what needs attention above"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/texloft.svg" width="40" height="40" alt="">
-                <div>
-                  <h3>Texloft</h3>
-                  <p class="tag">Every draft finds its shelf</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8950</span></span>
-              </div>
-              <ul class="points">
-                <li>Finds every LaTeX document where it already lives and keeps the drafts of one paper as one project with a timeline.</li>
-                <li>PDF and source side by side, built on the computer that has the files, with no .aux litter left behind.</li>
-                <li>Shows the figures, icons and references each one uses, checks it before it's sent, and has a 26-tool MCP server and an Android app.</li>
-              </ul>
-              <p class="stack"><span>FastAPI</span><span>SQLite</span><span>latexmk</span><span>Kotlin</span><span>Ollama</span><span>MCP</span></p>
-              <p class="links">
-                <a class="link" href="https://texloft.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/texloft">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- Hookmill -->
-          <article class="card reveal" data-cats="ai productivity" style="--hue: 56">
-            <div class="shot"><img src="assets/shots/hookmill.jpg" width="1600" height="1000" loading="lazy" alt="Hookmill's suggested posts: four ideas from the day's material, each with an angle, a media hint, Order it, Keep as draft and Dismiss"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/hookmill.svg" width="40" height="40" alt="">
-                <div>
-                  <h3>Hookmill</h3>
-                  <p class="tag">Your progress, milled into posts</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8930</span></span>
-              </div>
-              <ul class="points">
-                <li>Post ideas in my own voice from the day's Daytrail record, notes and files, written by the local model.</li>
-                <li>Drafts with a counter that counts like X does, threads and media, planned on a calendar. It never posts by itself.</li>
-                <li>Orders for posters, banners and clips: a runner hands the brief to Codex or Claude Code on the server.</li>
-              </ul>
-              <p class="stack"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>Kotlin</span><span>Ollama</span><span>MCP</span></p>
-              <p class="links">
-                <a class="link" href="https://hookmill.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/hookmill">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- Smart Lab -->
-          <article class="card reveal" data-cats="ai dev" style="--hue: 18">
-            <div class="shot"><img src="assets/shots/smartlab.jpg" width="1600" height="1000" loading="lazy" alt="Smart Lab notebook editor with a PyTorch CIFAR-10 ResNet notebook, Workstation runtime picker, Run as job button and project sidebar"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/smartlab.svg" width="40" height="40" alt="">
-                <div>
-                  <h3>Smart Lab</h3>
-                  <p class="tag">Notebooks that run anywhere. Results that come home.</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8900</span></span>
-              </div>
-              <ul class="points">
-                <li>Versioned browser notebooks with interactive cells or batch jobs, sent to my own machines, SSH GPU boxes, Colab or Kaggle.</li>
-                <li>Live metric curves, side-by-side run comparison and a versioned model registry, saved as plain folders on disk.</li>
-                <li>Local Ollama explains tracebacks and drafts cells; a 24-tool MCP server lets agents run experiments, plus an Android app.</li>
-              </ul>
-              <p class="stack"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>Ollama</span><span>MCP</span><span>Kotlin</span></p>
-              <p class="links">
-                <a class="link" href="https://smartlab.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/smartlab">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- Deskgeist -->
-          <article class="card reveal" data-cats="ai productivity" style="--hue: 130">
-            <div class="shot"><img src="assets/shots/deskgeist.jpg" width="1600" height="1000" loading="lazy" alt="A chat in Deskgeist asking to create a packing list page in Paperloft, with an approval card showing Allow, Allow in this chat, Always allow and Don't"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/deskgeist.svg" width="40" height="40" alt="">
-                <div>
-                  <h3>Deskgeist</h3>
-                  <p class="tag">The mind under your desk</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8920</span></span>
-              </div>
-              <ul class="points">
-                <li>Self-hosted chat for local Ollama models: wake or sleep models, watch GPU memory, download GGUFs and tune every knob.</li>
-                <li>Connects to my other apps over MCP: read tools run directly, and any change waits on an Allow or Don't card.</li>
-                <li>Answers stream on the server so they survive closing a tab, with native Mac and Android apps plus /v1 and MCP endpoints.</li>
-              </ul>
-              <p class="stack"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>Ollama</span><span>SwiftUI</span><span>Kotlin</span><span>MCP</span></p>
-              <p class="links">
-                <a class="link" href="https://deskgeist.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/deskgeist">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- Pingset -->
-          <article class="card reveal" data-cats="productivity ai" style="--hue: 174">
-            <div class="shot"><img src="assets/shots/pingset.jpg" width="1600" height="1000" loading="lazy" alt="A group chat called Weekend trip in Pingset, with a pinned message, a shared PDF, emoji reactions and a photo, beside the chat list"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/pingset.svg" width="40" height="40" alt="">
-                <div>
-                  <h3>Pingset</h3>
-                  <p class="tag">Your private line, hosted at home</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8850</span></span>
-              </div>
-              <ul class="points">
-                <li>Chats and groups with replies, reactions, read receipts and disappearing messages, plus voice notes, files and my own sticker packs.</li>
-                <li>Voice and video calls over WebRTC that work between the web, Mac, Android, iPhone and iPad.</li>
-                <li>A local Ollama model sums up a busy chat on request, and a 9-tool MCP server logs what agents do, with undo.</li>
-              </ul>
-              <p class="stack"><span>FastAPI</span><span>SQLite</span><span>WebRTC</span><span>Kotlin</span><span>SwiftUI</span><span>MCP</span></p>
-              <p class="links">
-                <a class="link" href="https://pingset.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/pingset">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- Reelwell -->
-          <article class="card reveal" data-cats="media" style="--hue: 162">
-            <div class="shot"><img src="assets/shots/reelwell.jpg" width="1600" height="1000" loading="lazy" alt="Two versions of a launch film side by side in Reelwell, sharing one play bar"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/reelwell.svg" width="40" height="40" alt="">
-                <div>
-                  <h3>Reelwell</h3>
-                  <p class="tag">Every cut, one room</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8880</span></span>
-              </div>
-              <ul class="points">
-                <li>Every render of a film sits in one project as v1, v2, v3, kept where it was rendered instead of copied.</li>
-                <li>Puts two to four versions on one clock, so I can see what changed between cuts.</li>
-                <li>A timeline editor renders the next version with FFmpeg, 14 MCP tools let agents file their own renders, plus an Android app.</li>
-              </ul>
-              <p class="stack"><span>FastAPI</span><span>SQLite</span><span>FFmpeg</span><span>Kotlin</span><span>MCP</span></p>
-              <p class="links">
-                <a class="link" href="https://reelwell.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/reelwell">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-
-          <!-- WebYard -->
-          <article class="card reveal" data-cats="dev" style="--hue: 217">
-            <div class="shot"><img src="assets/shots/webyard.jpg" width="1600" height="1000" loading="lazy" alt="The WebYard dashboard: a card per app with its live, slow or down status, response time and a day of uptime bars"></div>
-            <div class="card-body">
-              <div class="card-head">
-                <img class="ico" src="assets/icons/webyard.svg" width="40" height="40" alt="">
-                <div>
-                  <h3>WebYard</h3>
-                  <p class="tag">Every web app on your server, one glance away</p>
-                </div>
-                <span class="badges"><span class="badge oss">Open source</span><span class="port">:8780</span></span>
-              </div>
-              <ul class="points">
-                <li>One card per app with its link, checked every 30 seconds, with uptime bars for the last day and week.</li>
-                <li>Finds open ports on the server that aren't in the yard yet and adds them in one click.</li>
-                <li>Every up and down is logged and shown live, with an 8-tool MCP server and an Android app.</li>
-              </ul>
-              <p class="stack"><span>FastAPI</span><span>SQLite</span><span>SSE</span><span>Kotlin</span><span>MCP</span></p>
-              <p class="links">
-                <a class="link" href="https://webyard.servewell.site/">Website ↗</a>
-                <a class="link" href="https://github.com/OpenVibes/webyard">GitHub ↗</a>
-              </p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- How it runs -->
-    <section class="section" id="how">
-      <div class="wrap">
-        <p class="eyebrow reveal">How it runs</p>
-        <h2 class="reveal">One laptop, one private network.</h2>
-
-        <div class="how">
-          <div class="diagram reveal" aria-label="Devices reach the server only through Tailscale">
-            <div class="row devices">
-              <span class="node">Mac</span>
-              <span class="node">Android phone</span>
-              <span class="node">Browser</span>
-              <span class="node">AI agents</span>
-            </div>
-            <div class="pipe"><span>Tailscale · WireGuard</span></div>
-            <div class="box">
-              <div class="box-head">
-                <svg class="mascot" viewBox="0 0 64 64" aria-hidden="true"><use href="#boxy"/></svg>
-                <div><b>The server</b><span>Linux · Docker Compose</span></div>
-              </div>
-              <div class="containers">
-                <span>surflex</span><span>paperloft + pgvector</span><span>printify → CUPS</span>
-                <span>tasteful</span><span>appyard</span><span>icon-gallery</span>
-                <span>wisprram</span><span>idlebeat</span><span>smartlab</span>
-                <span>deskgeist</span><span>pingset → WebRTC</span><span>reelwell</span>
-                <span>webyard</span><span>texloft</span><span>refgrove → GROBID</span>
-                <span>juice</span>
-              </div>
-              <div class="gpu"><span>Ollama · faster-whisper</span><b>GPU</b></div>
-            </div>
-          </div>
-
-          <dl class="specs reveal">
-            <div><dt>Apps</dt><dd>Each app is its own Docker Compose project that comes back on boot (WisprRam and Idlebeat run as user services). Data lives in named volumes that are never wiped.</dd></div>
-            <div><dt>Network</dt><dd>Tailscale only, with Tailnet Lock. The firewall denies the LAN, and Docker's published ports are blocked on every non-tailnet interface.</dd></div>
-            <div><dt>AI</dt><dd>One Ollama shared by the apps (Qwen 2.5 3B and 7B, bge-m3) and faster-whisper on the GPU, plus CLIP for Surflex.</dd></div>
-            <div><dt>Access</dt><dd>SSH with keys only, and Hostdeck as the remote control. Deploy scripts run the tests in the image and only restart if they pass.</dd></div>
-          </dl>
-        </div>
-
-        <h3 class="sub reveal">Also on the box</h3>
-        <div class="also">
-          <article class="mini reveal"><b>Immich</b><span>Photo backup from my phone, with face and object search.</span></article>
-          <article class="mini reveal"><b>TypeDash</b><span>My multiplayer typing game, with a redesigned client and 49 themes.</span></article>
-          <article class="mini reveal"><b>Cap renders</b><span>Screen recordings from my Mac are exported on the server's GPU and land in Immich.</span></article>
-          <article class="mini reveal"><b>Agent jobs</b><span>Headless Claude Code runs on the server, working on the code that lives there.</span></article>
-        </div>
-      </div>
-
-      <div class="marquee" aria-label="Technologies used">
-        <div class="track">
-          <span>FastAPI</span><span>Docker</span><span>PostgreSQL</span><span>pgvector</span><span>SQLite</span><span>Ollama</span><span>faster-whisper</span><span>CLIP</span><span>FFmpeg</span><span>HLS</span><span>CUPS</span><span>MCP</span><span>Tailscale</span><span>SwiftUI</span><span>Kotlin</span><span>Jetpack Compose</span><span>Electron</span><span>React</span><span>Linux</span>
-          <span aria-hidden="true">FastAPI</span><span aria-hidden="true">Docker</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">pgvector</span><span aria-hidden="true">SQLite</span><span aria-hidden="true">Ollama</span><span aria-hidden="true">faster-whisper</span><span aria-hidden="true">CLIP</span><span aria-hidden="true">FFmpeg</span><span aria-hidden="true">HLS</span><span aria-hidden="true">CUPS</span><span aria-hidden="true">MCP</span><span aria-hidden="true">Tailscale</span><span aria-hidden="true">SwiftUI</span><span aria-hidden="true">Kotlin</span><span aria-hidden="true">Jetpack Compose</span><span aria-hidden="true">Electron</span><span aria-hidden="true">React</span><span aria-hidden="true">Linux</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Timeline -->
-    <section class="section" id="timeline">
-      <div class="wrap">
-        <p class="eyebrow reveal">Timeline</p>
-        <h2 class="reveal">Six weeks, twenty-one apps.</h2>
-        <ol class="timeline">
-          <li class="reveal"><time>Nov 9</time><div><b>WisprRam</b><span>The first app: dictation that runs on the server's GPU.</span></div></li>
-          <li class="reveal"><time>Nov 12</time><div><b>Remote PC</b><span>A small Mac app to control the server. It later grew into Hostdeck.</span></div></li>
-          <li class="reveal"><time>Nov 28</time><div><b>Locked down</b><span>Tailscale only, firewall rules for Docker, keys-only SSH, Tailnet Lock.</span></div></li>
-          <li class="reveal"><time>Dec 1</time><div><b>NotesSync AI</b><span>Notes on macOS and Android, with search and an MCP server. Renamed Paperloft on Dec 10.</span></div></li>
-          <li class="reveal"><time>Dec 4</time><div><b>Printify</b><span>The printer joins the network, then any printer does.</span></div></li>
-          <li class="reveal"><time>Dec 6</time><div><b>Tasteful, Hostdeck, Surflex</b><span>A taste library for agents, the remote goes public, and my own streaming service.</span></div></li>
-          <li class="reveal"><time>Dec 7</time><div><b>Idlebeat</b><span>One board for every coding agent at work, on the server and the Mac.</span></div></li>
-          <li class="reveal"><time>Dec 9</time><div><b>Pingset</b><span>Messages and calls on my own server. Native Android, iPhone and iPad apps followed on Dec 13.</span></div></li>
-          <li class="reveal"><time>Dec 10</time><div><b>AppYard</b><span>An app store for my own apps, so updates stop needing a cable.</span></div></li>
-          <li class="reveal"><time>Dec 11</time><div><b>Icon Gallery</b><span>A wall for every icon, wallpaper and picture worth keeping.</span></div></li>
-          <li class="reveal"><time>Dec 11</time><div><b>Reelwell</b><span>One room for every version of every film, so final_v3 stops being a filename.</span></div></li>
-          <li class="reveal"><time>Dec 13</time><div><b>WebYard</b><span>By now there were enough apps to need a page that says which ones are up.</span></div></li>
-          <li class="reveal"><time>Dec 13</time><div><b>Ping Mail</b><span>An inbox my agents and watchers write to, with local triage and replies.</span></div></li>
-          <li class="reveal"><time>Dec 14</time><div><b>SmartShop</b><span>Shopping lists my agents fill, with every store's price on one card.</span></div></li>
-          <li class="reveal"><time>Dec 14</time><div><b>Daytrail, Hookmill</b><span>A record of what my agents and I made each day, and a mill that turns it into posts.</span></div></li>
-          <li class="reveal"><time>Dec 14</time><div><b>Smart Lab</b><span>One notebook server for every GPU I can reach, with runs and checkpoints coming home to disk.</span></div></li>
-          <li class="reveal"><time>Dec 15</time><div><b>Deskgeist</b><span>A chat for my local Ollama models that uses my apps over MCP and asks before changing anything.</span></div></li>
-          <li class="reveal"><time>Dec 16</time><div><b>Texloft</b><span>A shelf for every LaTeX file I have, with fifteen drafts of one paper kept as one paper.</span></div></li>
-          <li class="reveal"><time>Dec 17</time><div><b>Refgrove</b><span>Every research paper I have, on a map where the similar ones sit together.</span></div></li>
-          <li class="reveal"><time>Dec 20</time><div><b>Juice</b><span>How much of each coding agent's limit is left on every computer, as a glass of juice.</span></div></li>
+      <div class="table">
+        <ol class="calendar">
+        <li style="--i: 0" class="on n1"><time datetime="2026-11-09">Nov 9</time>
+          <button type="button" data-day="Nov 9" data-apps="wisprram"><span class="pics"><img src="assets/icons/wisprram.png" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>WisprRam</b> <span>The first app: dictation that runs on the server's GPU.</span></span></button></li>
+        <li style="--i: 1"><time datetime="2026-11-10">10</time></li>
+        <li style="--i: 2"><time datetime="2026-11-11">11</time></li>
+        <li style="--i: 3" class="on n1"><time datetime="2026-11-12">12</time>
+          <button type="button" data-day="Nov 12" data-apps=""><span class="pics"><i class="mark"></i></span><span class="what"><b>Remote PC</b> <span>A small Mac app to control the server. It later grew into Hostdeck.</span></span></button></li>
+        <li style="--i: 4"><time datetime="2026-11-13">13</time></li>
+        <li style="--i: 5"><time datetime="2026-11-14">14</time></li>
+        <li style="--i: 6"><time datetime="2026-11-15">15</time></li>
+        <li style="--i: 7"><time datetime="2026-11-16">16</time></li>
+        <li style="--i: 8"><time datetime="2026-11-17">17</time></li>
+        <li style="--i: 9"><time datetime="2026-11-18">18</time></li>
+        <li style="--i: 10"><time datetime="2026-11-19">19</time></li>
+        <li style="--i: 11"><time datetime="2026-11-20">20</time></li>
+        <li style="--i: 12"><time datetime="2026-11-21">21</time></li>
+        <li style="--i: 13"><time datetime="2026-11-22">22</time></li>
+        <li style="--i: 14"><time datetime="2026-11-23">23</time></li>
+        <li style="--i: 15"><time datetime="2026-11-24">24</time></li>
+        <li style="--i: 16"><time datetime="2026-11-25">25</time></li>
+        <li style="--i: 17"><time datetime="2026-11-26">26</time></li>
+        <li style="--i: 18"><time datetime="2026-11-27">27</time></li>
+        <li style="--i: 19" class="on n1"><time datetime="2026-11-28">28</time>
+          <button type="button" data-day="Nov 28" data-apps=""><span class="pics"><i class="mark"></i></span><span class="what"><b>Locked down</b> <span>Tailscale only, firewall rules for Docker, keys-only SSH, Tailnet Lock.</span></span></button></li>
+        <li style="--i: 20"><time datetime="2026-11-29">29</time></li>
+        <li style="--i: 21"><time datetime="2026-11-30">30</time></li>
+        <li style="--i: 22" class="on n1"><time datetime="2026-12-01">Dec 1</time>
+          <button type="button" data-day="Dec 1" data-apps="paperloft"><span class="pics"><img src="assets/icons/paperloft.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Paperloft</b> <span>Notes on macOS and Android, with search and an MCP server. It was called NotesSync AI until Dec 10.</span></span></button></li>
+        <li style="--i: 23"><time datetime="2026-12-02">2</time></li>
+        <li style="--i: 24"><time datetime="2026-12-03">3</time></li>
+        <li style="--i: 25" class="on n1"><time datetime="2026-12-04">4</time>
+          <button type="button" data-day="Dec 4" data-apps="printify"><span class="pics"><img src="assets/icons/printify.png" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Printify</b> <span>The printer joins the network, then any printer does.</span></span></button></li>
+        <li style="--i: 26"><time datetime="2026-12-05">5</time></li>
+        <li style="--i: 27" class="on n3"><time datetime="2026-12-06">6</time>
+          <button type="button" data-day="Dec 6" data-apps="tasteful hostdeck surflex"><span class="pics"><img src="assets/icons/tasteful.svg" width="48" height="48" alt="" loading="lazy"><img src="assets/icons/hostdeck.png" width="48" height="48" alt="" loading="lazy"><img src="assets/icons/surflex.png" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Tasteful, Hostdeck, Surflex</b> <span>A taste library for agents, the remote goes public, and my own streaming service.</span></span></button></li>
+        <li style="--i: 28" class="on n1"><time datetime="2026-12-07">7</time>
+          <button type="button" data-day="Dec 7" data-apps="idlebeat"><span class="pics"><img src="assets/icons/idlebeat.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Idlebeat</b> <span>One board for every coding agent at work, on the server and the Mac.</span></span></button></li>
+        <li style="--i: 29"><time datetime="2026-12-08">8</time></li>
+        <li style="--i: 30" class="on n1"><time datetime="2026-12-09">9</time>
+          <button type="button" data-day="Dec 9" data-apps="pingset"><span class="pics"><img src="assets/icons/pingset.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Pingset</b> <span>Messages and calls on my own server. Android, iPhone and iPad apps followed on Dec 13.</span></span></button></li>
+        <li style="--i: 31" class="on n1"><time datetime="2026-12-10">10</time>
+          <button type="button" data-day="Dec 10" data-apps="appyard"><span class="pics"><img src="assets/icons/appyard.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>AppYard</b> <span>An app store for my own apps, so updates stop needing a cable.</span></span></button></li>
+        <li style="--i: 32" class="on n2"><time datetime="2026-12-11">11</time>
+          <button type="button" data-day="Dec 11" data-apps="icon-gallery reelwell"><span class="pics"><img src="assets/icons/icon-gallery.svg" width="48" height="48" alt="" loading="lazy"><img src="assets/icons/reelwell.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Icon Gallery, Reelwell</b> <span>A wall for every picture worth keeping, and one room for every version of every film.</span></span></button></li>
+        <li style="--i: 33"><time datetime="2026-12-12">12</time></li>
+        <li style="--i: 34" class="on n2"><time datetime="2026-12-13">13</time>
+          <button type="button" data-day="Dec 13" data-apps="webyard smartmail"><span class="pics"><img src="assets/icons/webyard.svg" width="48" height="48" alt="" loading="lazy"><img src="assets/icons/smartmail.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>WebYard, Ping Mail</b> <span>By now there were enough apps to need a page that says which ones are up. And an inbox my agents write to.</span></span></button></li>
+        <li style="--i: 35" class="on n4"><time datetime="2026-12-14">14</time>
+          <button type="button" data-day="Dec 14" data-apps="smartshop daytrail hookmill smartlab"><span class="pics"><img src="assets/icons/smartshop.svg" width="48" height="48" alt="" loading="lazy"><img src="assets/icons/daytrail.svg" width="48" height="48" alt="" loading="lazy"><img src="assets/icons/hookmill.svg" width="48" height="48" alt="" loading="lazy"><img src="assets/icons/smartlab.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>SmartShop, Daytrail, Hookmill, Smart Lab</b> <span>Lists my agents fill, a record of each day, a mill that turns it into posts, and one notebook server for every GPU I can reach.</span></span></button></li>
+        <li style="--i: 36" class="on n1"><time datetime="2026-12-15">15</time>
+          <button type="button" data-day="Dec 15" data-apps="deskgeist"><span class="pics"><img src="assets/icons/deskgeist.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Deskgeist</b> <span>A chat for my local models that uses my apps over MCP and asks before changing anything.</span></span></button></li>
+        <li style="--i: 37" class="on n1"><time datetime="2026-12-16">16</time>
+          <button type="button" data-day="Dec 16" data-apps="texloft"><span class="pics"><img src="assets/icons/texloft.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Texloft</b> <span>A shelf for every LaTeX file I have, with fifteen drafts of one paper kept as one paper.</span></span></button></li>
+        <li style="--i: 38" class="on n1"><time datetime="2026-12-17">17</time>
+          <button type="button" data-day="Dec 17" data-apps="refgrove"><span class="pics"><img src="assets/icons/refgrove.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Refgrove</b> <span>Every research paper I have, on a map where the similar ones sit together.</span></span></button></li>
+        <li style="--i: 39"><time datetime="2026-12-18">18</time></li>
+        <li style="--i: 40"><time datetime="2026-12-19">19</time></li>
+        <li style="--i: 41" class="on n1"><time datetime="2026-12-20">20</time>
+          <button type="button" data-day="Dec 20" data-apps="juice"><span class="pics"><img src="assets/icons/juice.png" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Juice</b> <span>How much of each coding agent's limit is left on every computer, as a glass of juice.</span></span></button></li>
         </ol>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="section cta">
-      <div class="wrap cta-inner reveal">
-        <svg class="mascot big" viewBox="0 0 64 64" aria-hidden="true"><use href="#boxy"/></svg>
-        <h2>Want one under your desk?</h2>
-        <p>Every open-source app has its own install guide. Start with any one; they share nothing but the hardware.</p>
-        <div class="ctas center">
-          <a class="btn primary magnetic" href="https://github.com/OpenVibes">OpenVibes on GitHub</a>
-          <a class="btn ghost magnetic" href="https://anisharma.me">My portfolio</a>
-        </div>
-      </div>
+    <section class="end">
+      <svg class="boxy" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="6" y="10" width="52" height="42" rx="12" fill="#06130e" stroke="#3dffa2" stroke-width="3"/>
+        <g class="eyes-at"><g class="eyes"><rect x="20" y="23" width="7" height="11" rx="3.5" fill="#3dffa2"/><rect x="37" y="23" width="7" height="11" rx="3.5" fill="#3dffa2"/></g>
+        <path d="M26 41q6 4 12 0" fill="none" stroke="#3dffa2" stroke-width="3" stroke-linecap="round"/></g>
+        <circle cx="49" cy="19" r="2.5" fill="#ff9f43"/>
+      </svg>
+      <h2>Want one under your desk?</h2>
+      <p>Every open-source app has its own install guide. Start with any one; they share nothing but the hardware.</p>
+      <p class="go"><a class="btn dark" href="https://github.com/OpenVibes">Get the code</a><a class="btn ink-line" href="https://anisharma.me">My portfolio</a></p>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="wrap foot-inner">
-      <span>Server Project by OpenVibes · MIT</span>
-      <span class="foot-links">
-        <a href="https://github.com/anisharma07">GitHub</a>
-        <a href="https://x.com/SharmaAni236">X</a>
-        <a href="https://anisharma.me">Portfolio</a>
-      </span>
-    </div>
+    <p>Also on the same laptop: Immich for my photos, TypeDash (my typing game, now with 49 themes), screen recordings exported on its GPU, and coding agents at work.</p>
+    <p><span>Server Project by OpenVibes, MIT licensed.</span> <a href="https://github.com/OpenVibes/server-project">This site's code</a> <a href="https://x.com/SharmaAni236">X</a> <a href="https://github.com/anisharma07">GitHub</a></p>
   </footer>
+
+  <dialog id="sheet" tabindex="-1" aria-label="App details">
+    <div class="cover" aria-hidden="true"><img src="assets/mascot.svg" width="100" height="100" alt=""></div>
+    <article class="app" id="app-surflex" data-app="surflex" style="--a: #F0261A" aria-labelledby="t-surflex" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/surflex.jpg" width="1600" height="1000" alt="Surflex's home screen: a featured film with Play and More info, and a row of new titles" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/surflex/releases/latest/download/Surflex_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/surflex.png" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-surflex">Surflex</h3>
+        <p class="slogan">Your own streaming service.</p>
+        <ul>
+          <li>Streams MKV, MP4 and AVI in any browser: repackaged once to HLS, with every audio track and subtitle kept.</li>
+          <li>Learns what's inside: CLIP tags scenes and searches by what's on screen, Whisper writes missing subtitles, a local LLM writes the synopsis.</li>
+          <li>Real accounts: invites, two-step sign-in, per-library access and signed media links. Plus a native Mac app.</li>
+        </ul>
+        <p class="stack">Python, FastAPI, FFmpeg, HLS, CLIP, Whisper, Ollama, Swift</p>
+        <p class="go"><a class="btn solid" href="https://surflex.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/surflex">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-paperloft" data-app="paperloft" style="--a: #FFE14D" aria-labelledby="t-paperloft" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/paperloft.jpg" width="1600" height="1025" alt="Paperloft on macOS: a page with a table of books, and Ask AI answering with a small table" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/paperloft/releases/latest/download/Paperloft_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/paperloft.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-paperloft">Paperloft</h3>
+        <p class="slogan">Your notes, under your own roof.</p>
+        <ul>
+          <li>Offline-first block editor on macOS (SwiftUI) and Android (Compose), synced with a three-way merge.</li>
+          <li>Hybrid search: Postgres full-text and trigrams plus bge-m3 embeddings, merged with reciprocal rank fusion.</li>
+          <li>Tables you edit cell by cell, images and PDFs with OCR, and Ask AI answers from your notes with citations.</li>
+          <li>An MCP server with 20 tools lets Claude search and edit notes and build tables.</li>
+        </ul>
+        <p class="stack">FastAPI, PostgreSQL, pgvector, Ollama, SwiftUI, Kotlin, MCP</p>
+        <p class="go"><a class="btn solid" href="https://paperloft.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/paperloft">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-juice" data-app="juice" style="--a: #F77F98" aria-labelledby="t-juice" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/juice.jpg" width="1600" height="1000" alt="The Juice shelf: a glass per coding agent on each computer, filled to the share of its limit that is left" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/juice/releases/latest/download/Juice_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/juice.png" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-juice">Juice</h3>
+        <p class="slogan">Every limit, by the glass.</p>
+        <ul>
+          <li>One glass per coding agent (Claude Code, Codex, Antigravity, Gemini CLI, OpenCode), filled to the share of its limit that's left.</li>
+          <li>A small reporter on each computer and the Mac app send their readings in; Refresh on the phone makes every computer read again.</li>
+          <li>When each window refills, a 7-day history, a phone notification when a glass runs dry, and an MCP server.</li>
+        </ul>
+        <p class="stack">FastAPI, SQLite, Swift, Kotlin, Compose, MCP</p>
+        <p class="go"><a class="btn solid" href="https://juice.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/juice">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-idlebeat" data-app="idlebeat" style="--a: #C6F36B" aria-labelledby="t-idlebeat" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/idlebeat.jpg" width="1600" height="1046" alt="Idlebeat's dashboard: eight coding agents grouped by folder, each marked working, idle or needs you" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/idlebeat/releases/latest/download/Idlebeat_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/idlebeat.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-idlebeat">Idlebeat</h3>
+        <p class="slogan">The heartbeat of every coding agent.</p>
+        <ul>
+          <li>Shows every Claude Code, Codex, Gemini and OpenCode session on the server and my Mac: working, idle or waiting for me.</li>
+          <li>Read a session's chat, type into it, start a new one, or hand it to another agent when it runs out of room.</li>
+          <li>A phone notification when an agent finishes or needs an answer, and an MCP server so agents can send me files.</li>
+        </ul>
+        <p class="stack">Python, tmux, Swift, Kotlin, Compose, MCP</p>
+        <p class="go"><a class="btn solid" href="https://idlebeat.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/idlebeat">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-smartlab" data-app="smartlab" style="--a: #FF6A2B" aria-labelledby="t-smartlab" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/smartlab.jpg" width="1600" height="1000" alt="Smart Lab notebook editor with a PyTorch CIFAR-10 ResNet notebook, Workstation runtime picker, Run as job button and project sidebar" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/smartlab/releases/latest/download/SmartLab_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/smartlab.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-smartlab">Smart Lab</h3>
+        <p class="slogan">Notebooks that run anywhere. Results that come home.</p>
+        <ul>
+          <li>Versioned browser notebooks with interactive cells or batch jobs, sent to my own machines, SSH GPU boxes, Colab or Kaggle.</li>
+          <li>Live metric curves, side-by-side run comparison and a versioned model registry, saved as plain folders on disk.</li>
+          <li>Local Ollama explains tracebacks and drafts cells; a 24-tool MCP server lets agents run experiments, plus an Android app.</li>
+        </ul>
+        <p class="stack">Python, FastAPI, SQLite, Ollama, MCP, Kotlin</p>
+        <p class="go"><a class="btn solid" href="https://smartlab.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/smartlab">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-hostdeck" data-app="hostdeck" style="--a: #5FC2D6" aria-labelledby="t-hostdeck" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/hostdeck.jpg" width="1600" height="1146" alt="Hostdeck controlling a Linux desktop: sound, media, power, containers and services" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/hostdeck/releases/latest/download/Hostdeck_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/hostdeck.png" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-hostdeck">Hostdeck</h3>
+        <p class="slogan">The remote for this whole server.</p>
+        <ul>
+          <li>Live stats, sound, brightness, lock, media keys, Docker containers and services for every host in your SSH config.</li>
+          <li>Health tab: services, logins, failed SSH attempts, pending restarts and what is using the GPU.</li>
+          <li>Native Mac app with a menu bar panel, plus a web client for Linux and Windows. Nothing to install on the hosts.</li>
+        </ul>
+        <p class="stack">Swift, SwiftUI, Python, SSH, Bash</p>
+        <p class="go"><a class="btn solid" href="https://hostdeck.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/hostdeck">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-refgrove" data-app="refgrove" style="--a: #FF9DB0" aria-labelledby="t-refgrove" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/refgrove.jpg" width="1600" height="1000" alt="The Refgrove map: every paper a coloured dot, similar papers close together in named groups" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/refgrove/releases/latest/download/Refgrove_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/refgrove.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-refgrove">Refgrove</h3>
+        <p class="slogan">Every paper near its kin.</p>
+        <ul>
+          <li>Gathers the research PDFs scattered over my computers and reads each one's real title, authors and references off the page.</li>
+          <li>Draws a 2D and 3D map where similar papers sit together, groups them into topics and links the ones that cite each other.</li>
+          <li>Lists the works they keep citing that I don't have, answers questions with page numbers, and has a 24-tool MCP server and an Android app.</li>
+        </ul>
+        <p class="stack">FastAPI, SPECTER3, GROBID, UMAP, Kotlin, Ollama, MCP</p>
+        <p class="go"><a class="btn solid" href="https://refgrove.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/refgrove">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-pingset" data-app="pingset" style="--a: #14B8A6" aria-labelledby="t-pingset" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/pingset.jpg" width="1600" height="1000" alt="A group chat called Weekend trip in Pingset, with a pinned message, a shared PDF, emoji reactions and a photo, beside the chat list" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/pingset/releases/latest/download/Pingset_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/pingset.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-pingset">Pingset</h3>
+        <p class="slogan">Your private line, hosted at home.</p>
+        <ul>
+          <li>Chats and groups with replies, reactions, read receipts and disappearing messages, plus voice notes, files and my own sticker packs.</li>
+          <li>Voice and video calls over WebRTC that work between the web, Mac, Android, iPhone and iPad.</li>
+          <li>A local Ollama model sums up a busy chat on request, and a 9-tool MCP server logs what agents do, with undo.</li>
+        </ul>
+        <p class="stack">FastAPI, SQLite, WebRTC, Kotlin, SwiftUI, MCP</p>
+        <p class="go"><a class="btn solid" href="https://pingset.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/pingset">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-smartshop" data-app="smartshop" style="--a: #FFB02E" aria-labelledby="t-smartshop" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/smartshop.jpg" width="1600" height="1000" alt="A SmartShop collection: a Home Server basket of ₹17,843 out of ₹25,000, an agent's ask in progress, and product cards with the cheapest store and what it saves" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/smartshop/releases/latest/download/SmartShop_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/smartshop.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-smartshop">SmartShop</h3>
+        <p class="slogan">Every store on one card.</p>
+        <ul>
+          <li>Shopping lists that agents fill: I write what I'm building, and Claude Code or Codex adds the products with every store's price and link.</li>
+          <li>One card per product, cheapest store marked; prices re-checked every 12 hours, with history and drops.</li>
+          <li>Compare up to six side by side, with a verdict from the local model. It never buys anything.</li>
+        </ul>
+        <p class="stack">Python, FastAPI, SQLite, ES modules, Ollama, MCP</p>
+        <p class="go"><a class="btn solid" href="https://smartshop.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/smartshop">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-wisprram" data-app="wisprram" style="--a: #A68BFF" aria-labelledby="t-wisprram" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/wisprram.jpg" width="1600" height="1047" alt="WisprRam home screen in dark mode" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://wisprram.servewell.site/assets/wisprram-film.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/wisprram.png" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-wisprram">WisprRam</h3>
+        <p class="slogan">Self-hosted voice dictation.</p>
+        <ul>
+          <li>Hold a key, speak, and clean text lands in any app on macOS, Windows or Linux.</li>
+          <li>faster-whisper large-v3-turbo plus a local Qwen 2.5 for clean-up: a 3-second clip comes back in about 0.4 s.</li>
+          <li>Command mode, writing styles, a personal dictionary and snippets.</li>
+        </ul>
+        <p class="stack">Electron, React, FastAPI, faster-whisper, Ollama, SQLite</p>
+        <p class="go"><a class="btn solid" href="https://wisprram.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/wisprram">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-appyard" data-app="appyard" style="--a: #E5398A" aria-labelledby="t-appyard" hidden>
+      <div class="art phones">
+        <div class="shot"><img src="assets/shots/appyard-home.webp" width="448" height="1000" alt="AppYard's home on a phone in dark mode: a banner, trending apps and Install buttons" loading="lazy"><img src="assets/shots/appyard-app.webp" width="448" height="1000" alt="An app's page in AppYard: banner, rating, size, version and screenshots" loading="lazy"><img src="assets/shots/appyard-dark.webp" width="448" height="1000" alt="An app's page in AppYard in dark mode" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/appyard/releases/latest/download/AppYard_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/appyard.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-appyard">AppYard</h3>
+        <p class="slogan">Every app you build, one tap away.</p>
+        <ul>
+          <li>A private app store for my own Android apps: publish a build and my phone shows the update.</li>
+          <li>Keeps every version, reads the name, icon and permissions out of the APK, and refuses a build signed with the wrong key.</li>
+          <li>Coding agents publish over MCP, release notes and screenshots included.</li>
+        </ul>
+        <p class="stack">Python, FastAPI, SQLite, Kotlin, Compose, MCP</p>
+        <p class="go"><a class="btn solid" href="https://appyard.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/appyard">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-deskgeist" data-app="deskgeist" style="--a: #7CE38B" aria-labelledby="t-deskgeist" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/deskgeist.jpg" width="1600" height="1000" alt="A chat in Deskgeist asking to create a packing list page in Paperloft, with an approval card showing Allow, Allow in this chat, Always allow and Don't" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/deskgeist/releases/latest/download/Deskgeist_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/deskgeist.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-deskgeist">Deskgeist</h3>
+        <p class="slogan">The mind under your desk.</p>
+        <ul>
+          <li>Self-hosted chat for local Ollama models: wake or sleep models, watch GPU memory, download GGUFs and tune every knob.</li>
+          <li>Connects to my other apps over MCP: read tools run directly, and any change waits on an Allow or Don't card.</li>
+          <li>Answers stream on the server so they survive closing a tab, with native Mac and Android apps plus /v1 and MCP endpoints.</li>
+        </ul>
+        <p class="stack">Python, FastAPI, SQLite, Ollama, SwiftUI, Kotlin, MCP</p>
+        <p class="go"><a class="btn solid" href="https://deskgeist.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/deskgeist">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-icon-gallery" data-app="icon-gallery" style="--a: #F2B632" aria-labelledby="t-icon-gallery" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/icon-gallery.jpg" width="1600" height="1000" alt="Icon Gallery's wall: landscapes, app icons and empty frames hung edge to edge on a dark page" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/icon-gallery/releases/latest/download/IconGallery_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/icon-gallery.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-icon-gallery">Icon Gallery</h3>
+        <p class="slogan">Hang what you love.</p>
+        <ul>
+          <li>One wall for the app icons, wallpapers, images and frames that get lost in Downloads. It sorts them itself.</li>
+          <li>Shows each one in place: an icon on a home screen, a wallpaper behind a lock screen, a picture inside a frame.</li>
+          <li>Finds them by words or colour, and turns an icon into a ready-made iOS, Android, Mac or web set.</li>
+        </ul>
+        <p class="stack">Python, FastAPI, SQLite, ES modules, Kotlin, MCP</p>
+        <p class="go"><a class="btn solid" href="https://icon-gallery.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/icon-gallery">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-webyard" data-app="webyard" style="--a: #4C8DFF" aria-labelledby="t-webyard" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/webyard.jpg" width="1600" height="1000" alt="The WebYard dashboard: a card per app with its live, slow or down status, response time and a day of uptime bars" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/webyard/releases/latest/download/WebYard_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/webyard.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-webyard">WebYard</h3>
+        <p class="slogan">Every web app on your server, one glance away.</p>
+        <ul>
+          <li>One card per app with its link, checked every 30 seconds, with uptime bars for the last day and week.</li>
+          <li>Finds open ports on the server that aren't in the yard yet and adds them in one click.</li>
+          <li>Every up and down is logged and shown live, with an 8-tool MCP server and an Android app.</li>
+        </ul>
+        <p class="stack">FastAPI, SQLite, SSE, Kotlin, MCP</p>
+        <p class="go"><a class="btn solid" href="https://webyard.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/webyard">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-printify" data-app="printify" style="--a: #F2663F" aria-labelledby="t-printify" hidden>
+      <div class="art phones">
+        <div class="shot"><img src="assets/shots/home.webp" width="448" height="1000" alt="Printify home screen" loading="lazy"><img src="assets/shots/editor.webp" width="448" height="1000" alt="Printify editor with the Document filter" loading="lazy"><img src="assets/shots/merge.webp" width="448" height="1000" alt="Printify merge screen" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://printify.servewell.site/assets/film.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/printify.png" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-printify">Printify</h3>
+        <p class="slogan">Edit, merge and print from your phone.</p>
+        <ul>
+          <li>Crop, filter and merge photos and PDFs, then print on the device or through your own print server.</li>
+          <li>Turned an old USB-only laser that Linux barely supports into a network printer, with the open-source captdriver and CUPS.</li>
+          <li>Jobs wait while the printer is off, and AI assistants can print over MCP.</li>
+        </ul>
+        <p class="stack">FastAPI, SQLite, CUPS / IPP, Kotlin, Compose, pdf.js, MCP</p>
+        <p class="go"><a class="btn solid" href="https://printify.servewell.site/">Visit the site</a><a class="btn line" href="https://printify.servewell.site/web/">Open the web app</a><a class="btn line" href="https://github.com/OpenVibes/printify">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-texloft" data-app="texloft" style="--a: #9ADCF0" aria-labelledby="t-texloft" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/texloft.jpg" width="1600" height="1000" alt="The Texloft library: a cover for every LaTeX document, drafts of one paper stacked behind it, with deadlines and what needs attention above" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/texloft/releases/latest/download/Texloft_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/texloft.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-texloft">Texloft</h3>
+        <p class="slogan">Every draft finds its shelf.</p>
+        <ul>
+          <li>Finds every LaTeX document where it already lives and keeps the drafts of one paper as one project with a timeline.</li>
+          <li>PDF and source side by side, built on the computer that has the files, with no .aux litter left behind.</li>
+          <li>Shows the figures, icons and references each one uses, checks it before it's sent, and has a 26-tool MCP server and an Android app.</li>
+        </ul>
+        <p class="stack">FastAPI, SQLite, latexmk, Kotlin, Ollama, MCP</p>
+        <p class="go"><a class="btn solid" href="https://texloft.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/texloft">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-smartmail" data-app="smartmail" style="--a: #22C7B8" aria-labelledby="t-smartmail" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/smartmail.jpg" width="1600" height="1000" alt="Ping Mail web inbox showing local model summary, ×6 folded uptime alert, and quick-choice agent reply buttons" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/pingmail/releases/latest/download/PingMail_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/smartmail.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-smartmail">Ping Mail</h3>
+        <p class="slogan">The inbox your agents write to.</p>
+        <ul>
+          <li>One inbox for AI agent questions, cron heartbeats, RSS feeds, page diffs, HTTP health checks and GitHub releases.</li>
+          <li>A local Ollama model summarises and triages every mail, folds alert storms (<code>×n</code>), and writes a morning daily digest.</li>
+          <li>Tap quick choices on the web or Android app and your reply returns straight to the agent over MCP.</li>
+        </ul>
+        <p class="stack">Python, FastAPI, SQLite, Ollama, MCP, Kotlin</p>
+        <p class="go"><a class="btn solid" href="https://smartmail.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/pingmail">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-tasteful" data-app="tasteful" style="--a: #5EE6A8" aria-labelledby="t-tasteful" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/tasteful.jpg" width="1600" height="1000" alt="Tasteful landing page: Your taste, in every Codex" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://tasteful.servewell.site/assets/film.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/tasteful.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-tasteful">Tasteful</h3>
+        <p class="slogan">Write your taste once, every AI agent follows it.</p>
+        <ul>
+          <li>Tastes are Markdown with revisions, grouped by category. Claude Code, Codex, Gemini and Cursor read them over MCP.</li>
+          <li>Agents propose new rules as they learn what you like, and you approve them in an inbox.</li>
+          <li>Finds every CLAUDE.md, AGENTS.md and SKILL.md on your computers and draws them as a map you can edit.</li>
+        </ul>
+        <p class="stack">Python, FastAPI, MCP, SwiftUI, ES modules</p>
+        <p class="go"><a class="btn solid" href="https://tasteful.servewell.site/">Visit the site</a><span class="beta">Private beta</span></p>
+      </div>
+    </article>
+    <article class="app" id="app-hookmill" data-app="hookmill" style="--a: #EDE35B" aria-labelledby="t-hookmill" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/hookmill.jpg" width="1600" height="1000" alt="Hookmill's suggested posts: four ideas from the day's material, each with an angle, a media hint, Order it, Keep as draft and Dismiss" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/hookmill/releases/latest/download/Hookmill_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/hookmill.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-hookmill">Hookmill</h3>
+        <p class="slogan">Your progress, milled into posts.</p>
+        <ul>
+          <li>Post ideas in my own voice from the day's Daytrail record, notes and files, written by the local model.</li>
+          <li>Drafts with a counter that counts like X does, threads and media, planned on a calendar. It never posts by itself.</li>
+          <li>Orders for posters, banners and clips: a runner hands the brief to Codex or Claude Code on the server.</li>
+        </ul>
+        <p class="stack">Python, FastAPI, SQLite, Kotlin, Ollama, MCP</p>
+        <p class="go"><a class="btn solid" href="https://hookmill.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/hookmill">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-daytrail" data-app="daytrail" style="--a: #E3C08D" aria-labelledby="t-daytrail" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/daytrail.jpg" width="1600" height="1000" alt="Daytrail's Today page: a short story of the day, tiles for artefacts, commits, lines and agent sessions against yesterday, and who made what" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/daytrail/releases/latest/download/Daytrail_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/daytrail.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-daytrail">Daytrail</h3>
+        <p class="slogan">Every day leaves a trail.</p>
+        <ul>
+          <li>One Scan button asks the Mac and the server what's new: films, apps, banners, screenshots, documents and commits.</li>
+          <li>Credits every file to me or the agent that made it, from the agents' own session logs.</li>
+          <li>Today against yesterday, a year heatmap, projects and a library, with a short story written by the local model.</li>
+        </ul>
+        <p class="stack">Python, FastAPI, SQLite, ES modules, Ollama, MCP</p>
+        <p class="go"><a class="btn solid" href="https://daytrail.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/daytrail">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-reelwell" data-app="reelwell" style="--a: #22D3A6" aria-labelledby="t-reelwell" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/reelwell.jpg" width="1600" height="1000" alt="Two versions of a launch film side by side in Reelwell, sharing one play bar" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/reelwell/releases/latest/download/Reelwell_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/reelwell.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-reelwell">Reelwell</h3>
+        <p class="slogan">Every cut, one room.</p>
+        <ul>
+          <li>Every render of a film sits in one project as v1, v2, v3, kept where it was rendered instead of copied.</li>
+          <li>Puts two to four versions on one clock, so I can see what changed between cuts.</li>
+          <li>A timeline editor renders the next version with FFmpeg, 14 MCP tools let agents file their own renders, plus an Android app.</li>
+        </ul>
+        <p class="stack">FastAPI, SQLite, FFmpeg, Kotlin, MCP</p>
+        <p class="go"><a class="btn solid" href="https://reelwell.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/reelwell">Code</a></p>
+      </div>
+    </article>
+    <div class="bar">
+      <button type="button" data-go="-1" aria-label="Previous app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+      <button type="button" data-go="1" aria-label="Next app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+      <button type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </dialog>
 
   <!-- Boxy, the mascot: a little server with LED eyes -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="boxy" viewBox="0 0 64 64">
-      <rect x="6" y="10" width="52" height="40" rx="12" fill="#16161f" stroke="#3dffa2" stroke-width="3"/>
-      <g class="eyes"><rect x="20" y="24" width="7" height="10" rx="3.5" fill="#3dffa2"/><rect x="37" y="24" width="7" height="10" rx="3.5" fill="#3dffa2"/></g>
-      <path d="M26 40q6 4 12 0" fill="none" stroke="#3dffa2" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="49" cy="18" r="2.5" fill="#ff9f43"/>
-      <rect x="14" y="52" width="36" height="4" rx="2" fill="#3dffa2" opacity=".35"/>
+      <rect x="6" y="10" width="52" height="42" rx="12" fill="#06130e" stroke="#3dffa2" stroke-width="3"/>
+      <g class="eyes"><rect x="20" y="23" width="7" height="11" rx="3.5" fill="#3dffa2"/><rect x="37" y="23" width="7" height="11" rx="3.5" fill="#3dffa2"/></g>
+      <path d="M26 41q6 4 12 0" fill="none" stroke="#3dffa2" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="49" cy="19" r="2.5" fill="#ff9f43"/>
     </symbol>
   </svg>
-
   <script type="module" src="main.js"></script>
 </body>
 </html>

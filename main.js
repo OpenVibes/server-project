@@ -1,236 +1,288 @@
-// Server Project: small motion kit. No dependencies, every effect respects prefers-reduced-motion.
-const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const fine = matchMedia("(pointer: fine)").matches;
+// Server Project: scroll drives one 3D scene (scene.js); this file owns the words, the app tiles,
+// the sheet an app opens into, and the calendar. Without WebGL or with reduced motion the page is still.
+const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ramp = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const still = !root.classList.contains("live");
 
-// Stagger index for the hero headline's blur-in.
-$$(".split .w, .split .swap").forEach((el, i) => el.style.setProperty("--i", i));
+const story = $(".story"), stage = $(".stage"), nav = $(".nav");
+const tiles = $$(".tile"), ids = tiles.map((t) => t.dataset.app), index = new Map(ids.map((id, i) => [id, i]));
+// where the story rests, in screens from its top
+const REST = { top: 0, apps: 1.95, inside: 3.95 };
+let scene = null;
+const phone = matchMedia("(max-width: 760px), (max-aspect-ratio: 17/20)");
 
-// Nav border once the page scrolls.
-const nav = $(".nav");
-const onScroll = () => nav.classList.toggle("scrolled", scrollY > 12);
+/** A spring as a CSS easing. `bounce` 0 is critically damped. */
+function spring(bounce = 0.12, steps = 40) {
+  const z = 1 - bounce, w = 9.5, wd = w * Math.sqrt(1 - z * z) || 1e-6, pts = [];
+  for (let i = 0; i <= steps; i++) { const t = i / steps; pts.push((1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + ((z * w) / wd) * Math.sin(wd * t))).toFixed(4)); }
+  pts[steps] = "1";
+  return `linear(${pts.join()})`;
+}
+const EASE = CSS.supports("transition-timing-function", "linear(0, 1)") ? { open: spring(0.2), close: spring(0) } : { open: "cubic-bezier(.2,1.1,.3,1)", close: "cubic-bezier(.2,.8,.2,1)" };
+
+// ------------------------------------------------------------------ the sheet
+const sheet = $("#sheet"), cover = $(".cover"), pages = new Map($$(".app", sheet).map((a) => [a.dataset.app, a]));
+let shown = null, moving = [], closing = false, lastFocus = null;
+
+const tileRect = (id) => {
+  const i = index.get(id);
+  if (scene && story.getBoundingClientRect().bottom > innerHeight * 0.9) {
+    const r = scene.rectOf(i), s = stage.getBoundingClientRect();
+    if (r.width > 20) return { left: r.left + s.left, top: r.top + s.top, width: r.width, height: r.height };
+  }
+  const f = $(".face", tiles[i]).getBoundingClientRect();
+  return f.bottom > 0 && f.top < innerHeight ? f : { left: innerWidth / 2 - 40, top: innerHeight / 2 - 40, width: 80, height: 80 };
+};
+/** The sheet, folded down to a rectangle somewhere else on the screen. */
+function folded(rect) {
+  cover.style.setProperty("--w", rect.width + "px");
+  const w = sheet.offsetWidth, h = sheet.offsetHeight, L = (innerWidth - w) / 2, T = (innerHeight - h) / 2;
+  const dx = rect.left + rect.width / 2 - (L + w / 2), dy = rect.top + rect.height / 2 - (T + h / 2);
+  const x = Math.max(0, (w - rect.width) / 2), y = Math.max(0, (h - rect.height) / 2);
+  return { transform: `translate(${dx}px, ${dy}px)`, clipPath: `inset(${y}px ${x}px round ${rect.width * 0.22}px)` };
+}
+const unfolded = () => ({ transform: "translate(0px, 0px)", clipPath: `inset(0px 0px round ${innerWidth <= 860 ? 0 : 30}px)` });
+
+function show(id) {
+  if (shown) { stopFilm(); pages.get(shown).hidden = true; }
+  shown = id;
+  const page = pages.get(id);
+  page.hidden = false; page.scrollTop = 0; $(".words", page).scrollTop = 0;
+  sheet.setAttribute("aria-label", tiles[index.get(id)].querySelector("b").textContent);
+  cover.style.setProperty("--a", getComputedStyle(page).getPropertyValue("--a"));
+  $("img", cover).src = $(".badge", page).src;
+  return page;
+}
+function arrive(page, dir = 0) {
+  if (still) return;
+  const from = dir ? `translateX(${dir * 46}px)` : "translateY(26px)";
+  [...$(".words", page).children].forEach((el, i) => el.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }], { duration: 460, delay: (dir ? 0 : 150) + i * 32, easing: EASE.close, fill: "backwards" }));
+  $(".shot", page).animate([{ opacity: 0, transform: `translate(${dir * 14}%, 34%) rotateX(38deg) rotateY(-26deg) scale(.86)` }, { opacity: 1, offset: 0.4 }, {}], { duration: 820, delay: dir ? 0 : 90, easing: EASE.open, fill: "backwards" });
+  $(".play", page).animate([{ opacity: 0, transform: "translateY(20px)" }, { opacity: 1, transform: "none" }], { duration: 400, delay: 380, easing: EASE.close, fill: "backwards" });
+}
+
+function open(id, rect = tileRect(id)) {
+  if (!pages.has(id)) return;
+  if (sheet.open && !closing) return void step(id);
+  lastFocus = document.activeElement;
+  const page = show(id);
+  closing = false;
+  moving.forEach((a) => a.cancel()); moving = [];
+  if (!sheet.open) { sheet.showModal(); sheet.focus({ preventScroll: true }); }
+  root.classList.add("locked");
+  sheet.style.removeProperty("--dim");
+  history.replaceState(null, "", "#" + id);
+  if (still) return;
+  scene?.open(index.get(id));
+  moving = [
+    sheet.animate([folded(rect), unfolded()], { duration: 720, easing: EASE.open }),
+    cover.animate([{ opacity: 1 }, { opacity: 1, offset: 0.3 }, { opacity: 0 }], { duration: 440 }),
+  ];
+  arrive(page);
+}
+
+function step(id, dir = Math.sign(index.get(id) - index.get(shown)) || 1) {
+  const page = show(id);
+  history.replaceState(null, "", "#" + id);
+  scene?.open(index.get(id));
+  arrive(page, dir);
+}
+
+function close() {
+  if (!sheet.open || closing) return;
+  stopFilm();
+  const done = () => {
+    closing = false; moving.forEach((a) => a.cancel()); moving = [];
+    sheet.close(); root.classList.remove("locked"); pages.get(shown).hidden = true; shown = null;
+    if (lastFocus?.isConnected) lastFocus.focus({ preventScroll: true });
+  };
+  history.replaceState(null, "", location.pathname + location.search);
+  if (still) return done();
+  closing = true;
+  // carry on from wherever the opening got to
+  const now = getComputedStyle(sheet), from = { transform: now.transform === "none" ? "translate(0px, 0px)" : now.transform, clipPath: now.clipPath === "none" ? unfolded().clipPath : now.clipPath };
+  const id = shown;
+  scene?.open(-1);
+  const f = $(".face", tiles[index.get(id)]).getBoundingClientRect(), onGrid = f.bottom > 0 && f.top < innerHeight && stageAt() > 0.9 && stageAt() < 2.9;
+  const to = folded(onGrid || !scene ? f : tileRect(id));
+  sheet.style.setProperty("--dim", 0);
+  moving.forEach((a) => a.cancel());
+  const main = sheet.animate([from, to], { duration: 420, easing: EASE.close, fill: "forwards" });
+  moving = [main, cover.animate([{ opacity: 0 }, { opacity: 1, offset: 0.55 }, { opacity: 1 }], { duration: 420, fill: "forwards" })];
+  main.finished.then(() => { if (closing) done(); }).catch(() => {});
+}
+
+function stopFilm() { const v = shown && $("video", pages.get(shown)); if (v) { v.pause(); v.remove(); } }
+sheet.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
+sheet.addEventListener("click", (e) => {
+  if (e.target === sheet) return close();
+  const b = e.target.closest("button");
+  if (!b) return;
+  if ("close" in b.dataset) close();
+  else if (b.dataset.go) { const dir = +b.dataset.go; step(ids[(index.get(shown) + dir + ids.length) % ids.length], dir); }
+  else if (b.dataset.film) {
+    const v = Object.assign(document.createElement("video"), { src: b.dataset.film, controls: true, autoplay: true, playsInline: true });
+    b.after(v); v.focus();
+  }
+});
+sheet.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "VIDEO") return;
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const dir = e.key === "ArrowRight" ? 1 : -1; step(ids[(index.get(shown) + dir + ids.length) % ids.length], dir); }
+});
+sheet.addEventListener("pointermove", (e) => {
+  const art = e.target.closest(".art"); if (!art || e.pointerType === "touch") return;
+  const r = art.getBoundingClientRect();
+  art.style.setProperty("--rx", ((e.clientX - r.left) / r.width - 0.5) * 2); art.style.setProperty("--ry", ((e.clientY - r.top) / r.height - 0.5) * 2);
+});
+
+// ------------------------------------------------------------------ tiles and filters
+const grid = $(".grid");
+for (const [i, t] of tiles.entries()) {
+  t.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); scene?.press(i); open(ids[i]); });
+  t.addEventListener("pointermove", (e) => {
+    if (!scene || e.pointerType === "touch") return;
+    const r = $(".face", t).getBoundingClientRect();
+    scene.hover(i, clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1), clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1));
+  });
+  t.addEventListener("pointerleave", () => scene?.hover(-1));
+  t.addEventListener("focus", () => { if (scene && t.matches(":focus-visible")) { scene.hover(i); if (stageAt() < 1.3 || stageAt() > 2.5) goTo("apps"); } });
+  t.addEventListener("blur", () => scene?.hover(-1));
+}
+$(".filters").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const f = b.dataset.filter;
+  $$(".filters button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  const on = tiles.filter((t) => f === "all" || t.dataset.cats.split(" ").includes(f));
+  tiles.forEach((t) => t.classList.toggle("off", !on.includes(t)));
+  scene?.filter(f === "all" ? null : on.map((t) => t.dataset.app));
+});
+
+// ------------------------------------------------------------------ getting around
+const screenH = () => stage.offsetHeight || innerHeight;
+const stageAt = () => (scrollY - story.offsetTop) / screenH();
+function goTo(id, smooth = true) {
+  if (!still && id in REST) scrollTo({ top: story.offsetTop + REST[id] * screenH(), behavior: smooth ? "smooth" : "instant" });
+  else (id === "top" ? document.body : document.getElementById(id))?.scrollIntoView({ behavior: smooth && !still ? "smooth" : "instant" });
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]'); if (!a || a.classList.contains("tile")) return;
+  e.preventDefault(); const id = a.getAttribute("href").slice(1); goTo(id);
+  if (a.classList.contains("skip")) tiles[0].focus({ preventScroll: true });
+});
+
+// ------------------------------------------------------------------ why: the words fill in as you read
+const why = $(".why p");
+if (!still) {
+  const wrap = (node) => { for (const n of [...node.childNodes]) { if (n.nodeType === 1) wrap(n); else n.replaceWith(...n.textContent.split(/(\s+)/).filter(Boolean).map((w) => (w.trim() ? Object.assign(document.createElement("span"), { className: "w", textContent: w }) : w))); } };
+  wrap(why);
+  const words = $$(".w", why); words.forEach((w, i) => w.style.setProperty("--n", ((i / words.length) * 0.88).toFixed(3)));
+}
+
+// ------------------------------------------------------------------ six weeks
+const calendar = $(".calendar"), reader = $(".reader");
+if (matchMedia("(hover: none)").matches) $("span", reader).textContent = "Tap a day to see what it brought.";
+const hello = reader.innerHTML;
+const names = (list) => list.split(" ").filter(Boolean);
+calendar.addEventListener("pointerover", (e) => { const b = e.target.closest("button"); if (b) read(b); });
+calendar.addEventListener("focusin", (e) => read(e.target.closest("button")));
+calendar.addEventListener("pointerleave", () => { reader.innerHTML = hello; });
+function read(b) { if (!b) return; reader.replaceChildren(Object.assign(document.createElement("b"), { textContent: `${b.dataset.day}: ${$(".what b", b).textContent}` }), Object.assign(document.createElement("span"), { textContent: $(".what span", b).textContent })); }
+calendar.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  read(b);
+  const list = names(b.dataset.apps); if (!list.length) return;
+  const pics = $$("img", b), k = Math.max(0, pics.indexOf(e.target));
+  open(list[k], pics[k].getBoundingClientRect());
+});
+
+let lastY = scrollY;
+function onScroll() {
+  const y = scrollY, h = innerHeight;
+  // the menu steps aside while you read on, and comes back when you scroll up
+  if (Math.abs(y - lastY) > 6) { nav.classList.toggle("away", y > lastY && y > h * 0.3); lastY = y; }
+  nav.classList.toggle("on-paper", y > story.offsetTop + story.offsetHeight - 50);
+  if (still) return;
+  const w = why.getBoundingClientRect(); why.style.setProperty("--p", clamp((h * 0.86 - w.top) / (h * 0.5 + w.height)).toFixed(4));
+  const c = calendar.parentElement.getBoundingClientRect(); calendar.style.setProperty("--p", clamp((h * 0.98 - c.top) / (h * 0.62)).toFixed(4));
+  scene?.setScroll(stageAt());
+}
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-// ---------- Scramble word in the headline ----------
-const words = ["streaming service", "notes app", "print server", "voice typing", "taste library", "agent monitor", "app store", "art gallery", "agent inbox", "shopping board", "remote control"];
-const swap = $("#swap");
-const glyphs = "abcdefghijklmnopqrstuvwxyz#%&*+=<>/";
-function scrambleTo(next) {
-  const from = swap.textContent;
-  const len = Math.max(from.length, next.length);
-  const start = performance.now();
-  const dur = 520;
-  const tick = (now) => {
-    const t = Math.min(1, (now - start) / dur);
-    let out = "";
-    for (let i = 0; i < len; i++) {
-      const settle = i / len;
-      if (t >= settle + 0.25 || next[i] === " ") out += next[i] ?? "";
-      else if (t >= settle) out += glyphs[(Math.random() * glyphs.length) | 0];
-      else out += from[i] ?? "";
-    }
-    swap.textContent = out;
-    if (t < 1) requestAnimationFrame(tick);
-    else swap.textContent = next;
-  };
-  requestAnimationFrame(tick);
-}
-if (!reduced) {
-  let w = 0;
-  setInterval(() => {
-    if (document.hidden) return;
-    w = (w + 1) % words.length;
-    scrambleTo(words[w]);
-  }, 2600);
-}
+const endBoxy = $(".end .boxy");
+if (!still) addEventListener("pointermove", (e) => {
+  const r = endBoxy.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return;
+  endBoxy.style.setProperty("--ex", clamp((e.clientX - r.left - r.width / 2) / 400, -1, 1)); endBoxy.style.setProperty("--ey", clamp((e.clientY - r.top - r.height / 2) / 300, -1, 1));
+}, { passive: true });
 
-// ---------- Terminal: lines come up one by one ----------
-const term = $(".term");
-const lines = $$(".term-body li");
-setTimeout(() => {
-  lines.forEach((li, i) => setTimeout(() => li.classList.add("on"), reduced ? 0 : 120 * i));
-  setTimeout(() => term.classList.add("ready"), reduced ? 0 : 120 * lines.length);
-}, reduced ? 0 : 700);
-
-// ---------- Scroll reveals ----------
-const io = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    if (!e.isIntersecting) continue;
-    e.target.classList.add("in");
-    io.unobserve(e.target);
-  }
-}, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-// Stagger siblings that reveal together.
-for (const group of [".why-grid", ".grid", ".also", ".timeline"]) {
-  $$(`${group} > .reveal`).forEach((el, i) => el.style.setProperty("--d", i % 4));
-}
-$$(".reveal").forEach((el) => (reduced ? el.classList.add("in") : io.observe(el)));
-
-// ---------- Stats count up ----------
-const statIO = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    if (!e.isIntersecting) continue;
-    statIO.unobserve(e.target);
-    const el = e.target;
-    const end = +el.dataset.count;
-    if (reduced || end === 0) continue;
-    const start = performance.now();
-    const step = (now) => {
-      const t = Math.min(1, (now - start) / 600);
-      el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3)));
-      if (t < 1) requestAnimationFrame(step);
-    };
-    el.textContent = "0";
-    requestAnimationFrame(step);
-  }
-}, { threshold: 0.6 });
-$$("[data-count]").forEach((el) => statIO.observe(el));
-
-// ---------- Filter bar ----------
-const chips = $$(".chip");
-const cards = $$(".card");
-chips.forEach((chip) =>
-  chip.addEventListener("click", () => {
-    const f = chip.dataset.filter;
-    chips.forEach((c) => {
-      c.classList.toggle("on", c === chip);
-      c.setAttribute("aria-pressed", String(c === chip));
-    });
-    cards.forEach((card) => {
-      const show = f === "all" || card.dataset.cats.split(" ").includes(f);
-      if (show) {
-        card.classList.remove("hide");
-        card.classList.add("in");
-        requestAnimationFrame(() => card.classList.remove("fade"));
-      } else {
-        card.classList.add("fade");
-        setTimeout(() => card.classList.contains("fade") && card.classList.add("hide"), reduced ? 0 : 220);
-      }
-    });
-  }),
-);
-
-// ---------- Card tilt + spotlight ----------
-if (fine && !reduced) {
-  for (const card of cards) {
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width;
-      const y = (e.clientY - r.top) / r.height;
-      card.style.setProperty("--mx", `${x * 100}%`);
-      card.style.setProperty("--my", `${y * 100}%`);
-      card.style.setProperty("--ry", `${(x - 0.5) * 5}deg`);
-      card.style.setProperty("--rx", `${(0.5 - y) * 5}deg`);
-    });
-    card.addEventListener("pointerleave", () => {
-      card.style.setProperty("--rx", "0deg");
-      card.style.setProperty("--ry", "0deg");
-    });
-  }
-
-  // Magnetic buttons.
-  for (const btn of $$(".magnetic")) {
-    btn.addEventListener("pointermove", (e) => {
-      const r = btn.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height / 2);
-      btn.style.transform = `translate(${dx * 0.18}px, ${dy * 0.25}px)`;
-    });
-    btn.addEventListener("pointerleave", () => (btn.style.transform = ""));
-  }
-}
-
-// ---------- Hero background: devices sending packets to the server ----------
-// Started after first paint, paused when the hero is off screen or the tab is hidden.
-function network(canvas) {
-  const ctx = canvas.getContext("2d");
-  let w = 0, h = 0, dpr = 1, nodes = [], hub = { x: 0, y: 0 }, packets = [];
-  let mouse = { x: -1e4, y: -1e4 };
-  let running = false, raf = 0, last = 0;
-
-  function layout() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    w = canvas.clientWidth; h = canvas.clientHeight;
-    canvas.width = w * dpr; canvas.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const wide = w > 1020;
-    hub = { x: wide ? w * 0.74 : w * 0.5, y: wide ? h * 0.42 : h * 0.62 };
-    const count = Math.round(Math.min(34, Math.max(16, (w * h) / 42000)));
-    nodes = Array.from({ length: count }, (_, i) => {
-      const a = (i / count) * Math.PI * 2 + Math.random() * 0.4;
-      const rad = (0.32 + Math.random() * 0.55) * Math.max(w, h) * 0.55;
-      return { x: hub.x + Math.cos(a) * rad, y: hub.y + Math.sin(a) * rad * 0.62, r: 1.2 + Math.random() * 1.6, ph: Math.random() * 6.28 };
-    });
-    packets = [];
-  }
-
-  function spawn() {
-    const n = nodes[(Math.random() * nodes.length) | 0];
-    const out = Math.random() < 0.35;
-    packets.push({ n, t: 0, speed: 0.25 + Math.random() * 0.35, out, amber: Math.random() < 0.22 });
-  }
-
-  function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
-    last = now;
-    ctx.clearRect(0, 0, w, h);
-
-    // Links.
-    for (const n of nodes) {
-      const near = Math.hypot(n.x - mouse.x, n.y - mouse.y) < 160;
-      ctx.strokeStyle = near ? "rgba(61,255,162,0.22)" : "rgba(255,255,255,0.045)";
-      ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(hub.x, hub.y); ctx.stroke();
-    }
-    // Nodes.
-    for (const n of nodes) {
-      const near = Math.hypot(n.x - mouse.x, n.y - mouse.y) < 160;
-      const a = 0.35 + 0.25 * Math.sin(now / 900 + n.ph);
-      ctx.fillStyle = near ? "rgba(61,255,162,0.9)" : `rgba(220,220,235,${a})`;
-      ctx.beginPath(); ctx.arc(n.x, n.y, near ? n.r + 1.2 : n.r, 0, 6.283); ctx.fill();
-    }
-    // Packets.
-    if (Math.random() < 0.18) spawn();
-    packets = packets.filter((p) => (p.t += dt * p.speed) < 1);
-    for (const p of packets) {
-      const t = p.out ? 1 - p.t : p.t;
-      const x = p.n.x + (hub.x - p.n.x) * t;
-      const y = p.n.y + (hub.y - p.n.y) * t;
-      const c = p.amber ? "255,159,67" : "61,255,162";
-      ctx.fillStyle = `rgba(${c},0.9)`;
-      ctx.shadowColor = `rgba(${c},0.9)`; ctx.shadowBlur = 8;
-      ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 6.283); ctx.fill();
-      ctx.shadowBlur = 0;
-    }
-    // Hub.
-    const pulse = 1 + 0.08 * Math.sin(now / 500);
-    const g = ctx.createRadialGradient(hub.x, hub.y, 0, hub.x, hub.y, 90 * pulse);
-    g.addColorStop(0, "rgba(61,255,162,0.22)"); g.addColorStop(1, "rgba(61,255,162,0)");
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hub.x, hub.y, 90 * pulse, 0, 6.283); ctx.fill();
-
-    if (running) raf = requestAnimationFrame(frame);
-  }
-
-  function start() { if (running) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
-  function stop() { running = false; cancelAnimationFrame(raf); }
-
-  layout();
-  let rt;
-  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
-  canvas.parentElement.addEventListener("pointermove", (e) => {
-    const r = canvas.getBoundingClientRect();
-    mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+// ------------------------------------------------------------------ the 3D story
+async function live() {
+  const { createScene } = await import("./scene.js");
+  await document.fonts.load('650 84px "Mona Sans"').catch(() => {});
+  const canvas = $("#scene"), hero = $(".hero"), foot = $(".hero-foot"), under = $(".under"), apps = $(".apps"), steps = $$(".step"), pins = $$(".pin");
+  const made = await createScene({
+    canvas,
+    apps: tiles.map((t) => ({ id: t.dataset.app, name: $("b", t).textContent, edge: t.dataset.edge })),
+    onPick: (i, r) => open(ids[i], r),
+    onHover: (i) => { stage.style.cursor = i >= 0 ? "pointer" : ""; },
   });
-  canvas.parentElement.addEventListener("pointerleave", () => (mouse = { x: -1e4, y: -1e4 }));
-  new IntersectionObserver(([e]) => (e.isIntersecting && !document.hidden ? start() : stop())).observe(canvas);
-  document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
-  canvas.classList.add("on");
+
+  const measure = () => {
+    const s = stage.getBoundingClientRect(), h1 = $("h1", hero), h = stage.clientHeight, tall = phone.matches, shift = apps.style.transform;
+    // the hero moves while you scroll: measure it where it rests
+    const at = (el) => { const keep = el.style.transform; el.style.transform = "none"; const r = (el === hero ? h1 : el.firstElementChild).getBoundingClientRect(); el.style.transform = keep; return r; };
+    const head = at(hero).bottom - s.top, copy = at(foot).top - s.top;
+    made.resize(stage.clientWidth, h, { top: tall ? head + 14 : head + 4, bottom: tall ? copy - 16 : h * 0.94, share: tall ? 0.95 : 0.5 }, tall);
+    apps.style.transform = "none";
+    made.setSlots(tiles.map((t) => { const r = $(".face", t).getBoundingClientRect(); return { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height / 2, size: r.width }; }));
+    apps.style.transform = shift;
+  };
+
+  const set = (el, o, t) => { el.style.opacity = o.toFixed(3); el.style.transform = t; el.style.visibility = o < 0.005 ? "hidden" : ""; };
+  made.onFrame = (u, s) => {
+    const leave = ramp(0.04, 0.62, u);
+    set(hero, 1 - leave, `translateY(${(-u * 34).toFixed(2)}vh) scale(${(1 + u * 0.12).toFixed(4)})`);
+    set(foot, 1 - ramp(0.02, 0.3, u), `translateY(${(-u * 60).toFixed(2)}px)`);
+    const come = ramp(0.78, 1.2, u), go = ramp(2.5, 2.8, u);
+    apps.style.opacity = (come * (1 - go)).toFixed(3);
+    apps.classList.toggle("here", u > 0.98 && u < 2.6);
+    under.style.transform = `translateY(${((1 - ramp(2.55, 3.4, u)) * 112).toFixed(2)}%)`;
+    steps.forEach((el, k) => {
+      const a = k === 0 ? ramp(3.3, 3.62, u) : ramp(3.32 + k * 0.92, 3.58 + k * 0.92, u), b = k === 3 ? 0 : ramp(4.0 + k * 0.92, 4.24 + k * 0.92, u);
+      set(el, a * (1 - b), `translateY(calc(${phone.matches ? "0%" : "-50%"} + ${((1 - a) * 70 - b * 70).toFixed(1)}px))`);
+    });
+    const on = [0, s.stepAI * (1 - s.stepDisk) > 0.7, s.stepDisk * (1 - s.stepNet) > 0.7, s.stepNet > 0.8];
+    for (const p of pins) {
+      const show = on[p.dataset.step];
+      p.classList.toggle("show", !!show);
+      if (show) { const at = made.project(p.dataset.at); p.style.transform = `translate(${at.x.toFixed(1)}px, ${(at.y - (p.classList.contains("no") ? 40 : p.classList.contains("tall") ? 80 : 48)).toFixed(1)}px) translateX(-50%)`; }
+    }
+  };
+
+  scene = made;
+  measure(); made.setScroll(stageAt(), true);
+  new ResizeObserver(() => { measure(); onScroll(); }).observe(stage);
+  addEventListener("pointermove", (e) => {
+    const s = stage.getBoundingClientRect(), inside = e.pointerType !== "touch" && e.clientY < s.bottom && !sheet.open;
+    made.pointer(e.clientX - s.left, e.clientY - s.top, inside);
+    if (stageAt() < 0.35) { if (inside && !e.target.closest("a, button")) made.hoverAt(e.clientX - s.left, e.clientY - s.top); else made.hover(-1); }
+  }, { passive: true });
+  stage.addEventListener("click", (e) => { if (e.target.closest("a, button") || stageAt() > 0.35) return; const s = stage.getBoundingClientRect(); made.clickAt(e.clientX - s.left, e.clientY - s.top); });
+
+  let near = true;
+  const run = () => (near && !document.hidden ? made.start() : made.stop());
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; run(); }).observe(stage);
+  document.addEventListener("visibilitychange", run);
+  run();
+  requestAnimationFrame(() => root.classList.add("ready"));
+  window.stage3d = made;
 }
 
-const canvas = $(".hero-bg");
-if (canvas && !reduced) {
-  const go = () => network(canvas);
-  "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 800 }) : setTimeout(go, 300);
-}
+addEventListener("hashchange", () => { const id = location.hash.slice(1); if (pages.has(id)) { if (id !== shown) open(id); } else if (!id) close(); });
+const wanted = location.hash.slice(1);
+if (!still) await live().catch((err) => { console.warn("3D is off:", err); scene = null; root.classList.remove("live", "ready"); });
+if (pages.has(wanted)) { goTo("apps", false); setTimeout(() => open(wanted), still ? 0 : 350); }
+else if (wanted) goTo(wanted, false);

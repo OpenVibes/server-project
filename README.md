@@ -41,14 +41,19 @@ Every service listens only on a private Tailscale network, and nothing goes to s
 
 ## This site
 
-Plain HTML, CSS and JavaScript with no build step and no dependencies, served by GitHub Pages from `main`.
+Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages from `main`. Nothing loads from another site until you press "Play the film".
 Preview it with any static server:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-The motion respects `prefers-reduced-motion`. The design follows my own `webdev/motions` taste from Tasteful.
+- `scene.js` builds the laptop, its insides and the twenty-one app keys in code with [three.js](https://threejs.org) (a trimmed copy in `vendor/`, MIT). There are no model files.
+- `main.js` ties the scene to the scroll, opens each app from its key, and fills the calendar.
+- The app details are plain HTML in `index.html`, so they work as links (`/#surflex`), for search engines and without JavaScript.
+- With `prefers-reduced-motion` or without WebGL the page is still: same content, a picture of the laptop, no 3D.
+- `assets/keys.webp` holds the key faces, seven by three, in the order the tiles have in `index.html`. A new app needs a face there, a tile, its details and a day in the calendar.
+- The typeface is [Mona Sans](https://github.com/github/mona-sans) (SIL Open Font License).
 
 ## License
 
