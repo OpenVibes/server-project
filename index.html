@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Server Project: a whole cloud under my desk</title>
-  <meta name="description" content="One laptop turned home server, and the twenty-one apps I built to run on it: films, notes, chat, printing, dictation and a local AI. Open source, private by default, no one else's cloud.">
+  <meta name="description" content="One laptop turned home server, and the twenty-two apps I built to run on it: films, notes, chat, printing, dictation and a local AI. Open source, private by default, no one else's cloud.">
   <meta name="theme-color" content="#0e3d2e">
   <link rel="canonical" href="https://servewell.site/">
   <meta property="og:title" content="Server Project: a whole cloud under my desk">
-  <meta property="og:description" content="One laptop turned home server, and the twenty-one apps I built to run on it.">
+  <meta property="og:description" content="One laptop turned home server, and the twenty-two apps I built to run on it.">
   <meta property="og:image" content="https://servewell.site/assets/og.jpg">
   <meta property="og:url" content="https://servewell.site/">
   <meta property="og:type" content="website">
@@ -32,7 +32,7 @@
     <nav aria-label="Sections">
       <a href="#apps">Apps</a>
       <a href="#inside">Inside</a>
-      <a href="#weeks">Six weeks</a>
+      <a href="#weeks">Calendar</a>
       <a href="https://github.com/OpenVibes">GitHub</a>
     </nav>
   </header>
@@ -48,10 +48,10 @@
         </section>
 
         <canvas id="scene" aria-hidden="true"></canvas>
-        <img class="poster" src="assets/laptop.webp" width="1500" height="1243" alt="A silver laptop with a smiling face on its screen. Every key on its keyboard is one of the twenty-one app icons.">
+        <img class="poster" src="assets/laptop.webp" width="1500" height="1243" alt="A silver laptop with a smiling face on its screen. Every key on its keyboard is one of the twenty-two app icons.">
 
         <div class="hero-foot">
-          <p>One laptop runs twenty-one apps I wrote for it: films, notes, chat, printing and a local AI. Nothing goes to someone else's cloud.</p>
+          <p>One laptop runs twenty-two apps I wrote for it: films, notes, chat, printing and a local AI. Nothing goes to someone else's cloud.</p>
           <a class="btn light" href="#apps">See the apps</a>
         </div>
 
@@ -59,7 +59,7 @@
           <div class="apps-head">
             <h2 id="apps-title">Press any key.</h2>
             <div class="filters" role="group" aria-label="Show only">
-              <button type="button" data-filter="all" aria-pressed="true">All 21</button>
+              <button type="button" data-filter="all" aria-pressed="true">All 22</button>
               <button type="button" data-filter="ai" aria-pressed="false">AI</button>
               <button type="button" data-filter="media" aria-pressed="false">Media</button>
               <button type="button" data-filter="productivity" aria-pressed="false">Everyday</button>
@@ -100,6 +100,9 @@
           <li><a class="tile" href="#appyard" data-app="appyard" data-cats="dev" data-edge="#8f1c53" style="--a: #E5398A">
             <span class="face"><img src="assets/icons/appyard.svg" width="104" height="104" alt="" loading="lazy"></span>
             <b>AppYard</b><small>App store</small></a></li>
+          <li><a class="tile" href="#meme-server" data-app="meme-server" data-cats="media ai" data-edge="#cc7a72" style="--a: #F2A59D">
+            <span class="face"><img src="assets/icons/meme-server.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Meme Server</b><small>Friends' memes</small></a></li>
           <li><a class="tile" href="#deskgeist" data-app="deskgeist" data-cats="ai productivity" data-edge="#2f7a3f" style="--a: #7CE38B">
             <span class="face"><img src="assets/icons/deskgeist.svg" width="104" height="104" alt="" loading="lazy"></span>
             <b>Deskgeist</b><small>Local AI chat</small></a></li>
@@ -140,7 +143,7 @@
           </article>
           <article class="step">
             <h2>The AI runs right here.</h2>
-            <p>Whisper, Qwen 2.5, bge-m3 and CLIP share one GPU. There's no bill per request, so every app gets to use them. Eighteen of the apps also speak MCP, so an agent can search my notes or print a PDF.</p>
+            <p>Whisper, Qwen 2.5, bge-m3 and CLIP share one GPU. There's no bill per request, so every app gets to use them. Nineteen of the apps also speak MCP, so an agent can search my notes or print a PDF.</p>
           </article>
           <article class="step">
             <h2>The data stays on a disk I can touch.</h2>
@@ -168,8 +171,8 @@
 
     <section class="weeks" id="weeks" aria-labelledby="weeks-title">
       <div class="weeks-head">
-        <h2 id="weeks-title">Six weeks, twenty-one apps.</h2>
-        <p class="reader" aria-live="polite"><b>Nov 9 to Dec 20</b> <span>Point at a day to see what it brought.</span></p>
+        <h2 id="weeks-title">Forty-four days, twenty-two apps.</h2>
+        <p class="reader" aria-live="polite"><b>Nov 9 to Dec 22</b> <span>Point at a day to see what it brought.</span></p>
       </div>
       <div class="table">
         <ol class="calendar">
@@ -231,6 +234,9 @@
         <li style="--i: 40"><time datetime="2026-12-19">19</time></li>
         <li style="--i: 41" class="on n1"><time datetime="2026-12-20">20</time>
           <button type="button" data-day="Dec 20" data-apps="juice"><span class="pics"><img src="assets/icons/juice.png" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Juice</b> <span>How much of each coding agent's limit is left on every computer, as a glass of juice.</span></span></button></li>
+        <li style="--i: 42"><time datetime="2026-12-21">21</time></li>
+        <li style="--i: 43" class="on n1"><time datetime="2026-12-22">22</time>
+          <button type="button" data-day="Dec 22" data-apps="meme-server"><span class="pics"><img src="assets/icons/meme-server.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Meme Server</b> <span>A page for every meme my friends send, and a Studio to send it back funnier.</span></span></button></li>
         </ol>
       </div>
     </section>
@@ -452,6 +458,24 @@
         </ul>
         <p class="stack">Python, FastAPI, SQLite, Kotlin, Compose, MCP</p>
         <p class="go"><a class="btn solid" href="https://appyard.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/appyard">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-meme-server" data-app="meme-server" style="--a: #F2A59D" aria-labelledby="t-meme-server" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/meme-server.jpg" width="1600" height="1000" alt="A meme's own page in Meme Server: a duck hugging a baguette, its title, who sent it and the Remix and Serve buttons" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/meme-server/releases/latest/download/MemeServer_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/meme-server.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-meme-server">Meme Server</h3>
+        <p class="slogan">Every meme, served hot.</p>
+        <ul>
+          <li>Every meme a friend sends gets a page of its own: who sent it, when and what it says, in colours taken from the picture.</li>
+          <li>A Studio for captions, backgrounds, 26 effects and 22 motions, plus two-second clips from an open video model on my own GPU.</li>
+          <li>Serves it in 20 sizes, from a WhatsApp sticker to a YouTube thumbnail, each under that app's limit. The Android app sits in the share sheet, and agents get an MCP server.</li>
+        </ul>
+        <p class="stack">Python, FastAPI, Pillow, FFmpeg, PyTorch, Ollama, Kotlin, MCP</p>
+        <p class="go"><a class="btn solid" href="https://memeserver.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/meme-server">Code</a></p>
       </div>
     </article>
     <article class="app" id="app-deskgeist" data-app="deskgeist" style="--a: #7CE38B" aria-labelledby="t-deskgeist" hidden>

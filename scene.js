@@ -1,4 +1,4 @@
-// The server, in 3D: a laptop whose keyboard is the twenty-one apps.
+// The server, in 3D: a laptop whose keyboard is the twenty-two apps.
 // Everything is built from code here (no model files). main.js feeds it the scroll position `u`,
 // measured in screens from the top of the story, and the pixel rectangles of the app tiles.
 import {
@@ -9,8 +9,9 @@ import {
 } from "./vendor/three.js";
 
 const W = 7.2, D = 4.9, H = 0.26;            // the laptop's base
-const PITCH = 0.87, KEY = 0.77, KEY_H = 0.3; // the keyboard: 7 by 3
-const COLS = 7, ROWS = 3;
+const PITCH = 0.81, KEY = 0.72, KEY_H = 0.29; // the keyboard
+const ROWS = [7, 8, 7], WIDE = Math.max(...ROWS), SHEET = 8; // keys in each row; faces in a row of the atlas
+const PLACE = ROWS.flatMap((n, row) => Array.from({ length: n }, (_, c) => ({ row, col: c - (n - 1) / 2 }))); // col counts from the middle
 const FOV = 30;
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -138,8 +139,11 @@ export async function createScene({ canvas, apps, onPick, onHover }) {
   const lay = (g) => g.rotateX(-Math.PI / 2);
 
   mesh(slab(W, D, 0.12, 0.34, 0.035), metal, deck, 0, H - 0.12);
-  mesh(lay(flat(COLS * PITCH + 0.14, ROWS * PITCH + 0.14, 0.17)), black, deck, 0, H + 0.002, -0.68).castShadow = false;
+  mesh(lay(flat(WIDE * PITCH + 0.14, ROWS.length * PITCH + 0.14, 0.17)), black, deck, 0, H + 0.002, -0.68).castShadow = false;
   mesh(lay(flat(2.36, 1.22, 0.1)), new MeshStandardMaterial({ color: "#bcc5c0", metalness: 0.6, roughness: 0.3 }), deck, 0, H + 0.002, 1.56).castShadow = false;
+  // the shorter rows end in half keys, as on any keyboard
+  const blankKey = new MeshStandardMaterial({ color: "#1a2621", roughness: 0.6, metalness: 0.15 });
+  ROWS.forEach((n, row) => { if (n < WIDE) for (const s of [-1, 1]) mesh(slab(PITCH / 2 - 0.09, KEY, 0.16, 0.1, 0.035), blankKey, deck, s * (WIDE * PITCH / 2 - PITCH / 4), H - 0.02, -0.68 + (row - 1) * PITCH); });
   const power = mesh(new BoxGeometry(0.34, 0.03, 0.02), led, deck, 2.9, H - 0.06, D / 2 + 0.002);
 
   lid.position.set(0, H, -D / 2 + 0.07);
@@ -214,7 +218,7 @@ export async function createScene({ canvas, apps, onPick, onHover }) {
   const capGeo = keycap(), faceGeo = flat(KEY * 0.83, KEY * 0.83, 0.12), blob = blobTexture();
   const blobGeo = new PlaneGeometry(KEY * 1.75, KEY * 1.75);
   const keys = apps.map((app, i) => {
-    const c = canvas2d(256, 256); c.getContext("2d").drawImage(atlas, (i % COLS) * 256, Math.floor(i / COLS) * 256, 256, 256, 0, 0, 256, 256);
+    const c = canvas2d(256, 256); c.getContext("2d").drawImage(atlas, (i % SHEET) * 256, Math.floor(i / SHEET) * 256, 256, 256, 0, 0, 256, 256);
     const g = new Group();
     const side = new MeshPhysicalMaterial({ color: new Color(app.edge), roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.4 });
     const top = new MeshBasicMaterial({ map: texture(c), toneMapped: false });   // true icon colours; shaded by hand in pose()
@@ -224,11 +228,11 @@ export async function createScene({ canvas, apps, onPick, onHover }) {
     shade.position.set(0, -0.12, -0.12); shade.renderOrder = -1;
     g.add(shade, body, art); scene.add(g);
     body.userData.i = art.userData.i = i;
-    const col = i % COLS, row = Math.floor(i / COLS);
+    const { col, row } = PLACE[i];
     return {
       app, g, body, art, side, top, shade, col, row,
-      home: new Vector3((col - 3) * PITCH, H - 0.06, -0.68 + (row - 1) * PITCH),
-      stagger: clamp((Math.hypot(col - 3, (row - 1) * 1.4) / 3.4) * 0.75 + ((i * 37) % 11) / 44),
+      home: new Vector3(col * PITCH, H - 0.06, -0.68 + (row - 1) * PITCH),
+      stagger: clamp((Math.hypot(col, (row - 1) * 1.4) / 3.4) * 0.75 + ((i * 37) % 11) / 44),
       spin: ((i * 53) % 7) / 7 - 0.5,
       lift: 0, tx: 0, ty: 0, dim: 0, press: 0, gone: 0, ox: 0, oy: 0, oz: 0,
     };
@@ -247,7 +251,7 @@ export async function createScene({ canvas, apps, onPick, onHover }) {
     x.fillStyle = "#06261b"; x.fillRect(0, 0, c.width, c.height);
     if (id === "agents") { x.strokeStyle = "#3dffa2"; x.lineWidth = 13; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(36, 46); x.lineTo(70, 78); x.lineTo(36, 110); x.moveTo(82, 114); x.lineTo(126, 114); x.stroke(); return texture(c); }
     const n = id === "phone" ? 3 : id === "ipad" ? 4 : 6, cell = c.width / (n + 0.4);
-    for (let i = 0; i < 21; i++) { const px = cell * 0.3 + (i % n) * cell, py = cell * 0.4 + Math.floor(i / n) * cell * 1.05; if (py + cell * 0.8 < c.height) { x.save(); x.beginPath(); x.roundRect(px, py, cell * 0.8, cell * 0.8, cell * 0.18); x.clip(); x.drawImage(atlas, (i % COLS) * 256, Math.floor(i / COLS) * 256, 256, 256, px, py, cell * 0.8, cell * 0.8); x.restore(); } }
+    for (let i = 0; i < apps.length; i++) { const px = cell * 0.3 + (i % n) * cell, py = cell * 0.4 + Math.floor(i / n) * cell * 1.05; if (py + cell * 0.8 < c.height) { x.save(); x.beginPath(); x.roundRect(px, py, cell * 0.8, cell * 0.8, cell * 0.18); x.clip(); x.drawImage(atlas, (i % SHEET) * 256, Math.floor(i / SHEET) * 256, 256, 256, px, py, cell * 0.8, cell * 0.8); x.restore(); } }
     return texture(c);
   };
   const RING = 5.2;
@@ -352,7 +356,7 @@ export async function createScene({ canvas, apps, onPick, onHover }) {
     // screen
     nextBlink -= dt; if (nextBlink < 0) nextBlink = 2.2 + Math.random() * 3.5;
     blink = nextBlink < 0.16 ? Math.abs(nextBlink - 0.08) / 0.08 : 1;
-    const lookX = hover >= 0 && uS < 0.5 ? (keys[hover].col - 3) / 3 : ptr.sx, lookY = hover >= 0 && uS < 0.5 ? 1 : ptr.sy;
+    const lookX = hover >= 0 && uS < 0.5 ? keys[hover].col / 3.5 : ptr.sx, lookY = hover >= 0 && uS < 0.5 ? 1 : ptr.sy;
     face.draw({ lx: clamp(lookX, -1, 1), ly: clamp(lookY, -1, 1), open: blink * clamp((age - 0.75) / 0.3) * (1 - shut), label });
     screen.visible = lidAngle > 0.05;
 
@@ -372,7 +376,7 @@ export async function createScene({ canvas, apps, onPick, onHover }) {
       k.ox = damp(k.ox, ox, 7, dt); k.oy = damp(k.oy, oy, 7, dt); k.oz = damp(k.oz, oz, 7, dt);
 
       // on the keyboard
-      const drop = clamp((age - 0.7 - k.col * 0.05 - k.row * 0.07) / 0.55), wave = explode * (1 - stepAI) * Math.max(0, Math.sin(time * 2.6 - k.col * 0.55 - k.row * 0.8)) * 0.16;
+      const drop = clamp((age - 0.7 - (k.col + 3.5) * 0.05 - k.row * 0.07) / 0.55), wave = explode * (1 - stepAI) * Math.max(0, Math.sin(time * 2.6 - k.col * 0.55 - k.row * 0.8)) * 0.16;
       v.copy(k.home); v.y += (1 - backOut(drop)) * 2.4 + k.lift * 0.13 - k.press * 0.12 + wave - shut * 0.24;
       deck.localToWorld(v); q.copy(laptop.quaternion).multiply(faceUp); sc.setScalar(Math.max(0.001, clamp(drop * 4)) * (1 - k.gone));
 

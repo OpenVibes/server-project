@@ -90,7 +90,10 @@ h1 span { display: inline-block; }
 .filters button { min-height: 40px; padding: 0 14px; border-radius: 12px; color: var(--on-dark-2); font-weight: 560; font-size: 16px; transition: color 180ms, background-color 180ms; }
 .filters button:hover { color: var(--on-dark); }
 .filters button[aria-pressed="true"] { color: var(--ink); background: var(--on-dark); }
-.grid { --k: clamp(64px, 8vw, 104px); display: grid; grid-template-columns: repeat(7, 1fr); gap: 34px 8px; width: min(1120px, 100%); margin: 48px auto 0; }
+/* rows of 7, 8 and 7, half a key apart, like the keyboard they come from */
+.grid { --k: clamp(64px, 7.6vw, 104px); display: grid; grid-template-columns: repeat(16, 1fr); gap: 34px 0; width: min(1160px, 100%); margin: 48px auto 0; }
+.grid li { grid-column: span 2; min-width: 0; }
+.grid li:nth-child(1), .grid li:nth-child(16) { grid-column: 2 / span 2; }
 .tile { display: grid; justify-items: center; text-align: center; text-decoration: none; line-height: 1.25; -webkit-tap-highlight-color: transparent; transition: opacity 260ms; }
 .face { position: relative; width: var(--k); height: var(--k); margin-bottom: 16px; }
 .face img { width: 100%; height: 100%; border-radius: 22%; transition: transform 240ms var(--out); }
@@ -128,7 +131,7 @@ h1 span { display: inline-block; }
 
 .live .apps { inset: 0 0 auto; height: var(--screen); z-index: 3; padding: clamp(82px, 11vh, 112px) var(--pad) 28px; display: flex; flex-direction: column; opacity: 0; }
 .live .apps-head { flex: none; }
-.live .grid { --k: min(112px, 8.6vw, calc((var(--screen) - 330px) / 3 - 62px)); margin-block: auto; gap: clamp(14px, 4vh, 40px) 8px; }
+.live .grid { --k: min(108px, 7.9vw, calc((var(--screen) - 330px) / 3 - 62px)); margin-block: auto; gap: clamp(14px, 4vh, 40px) 0; }
 .live.ready .face img { visibility: hidden; }
 .live .apps:not(.here) { pointer-events: none; }
 .live .apps:not(.here) .tile { pointer-events: none; }
@@ -149,7 +152,7 @@ h1 span { display: inline-block; }
 .why em { font-style: normal; color: #0b7a4f; }
 .live .why .w { opacity: calc(0.16 + 0.84 * clamp(0, (var(--p, 0) - var(--n)) * 9, 1)); }
 
-/* ---------- six weeks ---------- */
+/* ---------- the calendar ---------- */
 .weeks { overflow-x: clip; background: var(--paper); padding: 40px var(--pad) clamp(90px, 15vh, 170px); }
 .weeks-head { width: min(1120px, 100%); margin: 0 auto 26px; }
 .weeks h2 { font-size: clamp(34px, 5.5vw, 78px); }
@@ -171,7 +174,7 @@ h1 span { display: inline-block; }
 .mark { width: 12px; height: 12px; border-radius: 50%; background: var(--green); }
 .what { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .calendar button:hover .pics, .calendar button:focus-visible .pics { transform: translateY(-5px) scale(1.06); }
-.live .calendar .pics { --k: clamp(0, (var(--p, 1) * 1.7 - 0.25 - var(--i) / 42) * 4, 1); opacity: var(--k); translate: 0 calc((1 - var(--k)) * -90px); rotate: calc((1 - var(--k)) * 14deg); }
+.live .calendar .pics { --k: clamp(0, (var(--p, 1) * 1.7 - 0.25 - var(--i) / 44) * 4, 1); opacity: var(--k); translate: 0 calc((1 - var(--k)) * -90px); rotate: calc((1 - var(--k)) * 14deg); }
 
 /* ---------- end ---------- */
 .end { padding: clamp(80px, 14vh, 150px) var(--pad); display: grid; justify-items: center; text-align: center; background: var(--paper-2); }
@@ -254,13 +257,15 @@ html.locked { overflow: hidden; scrollbar-gutter: stable; }
   h1, .live h1 { font-size: clamp(42px, 13.4vw, 92px); font-stretch: 104%; }
   .live h1 span { display: block; }
   .live .hero { padding-top: clamp(76px, 12vh, 108px); padding-inline: 12px; }
-  .grid { grid-template-columns: repeat(4, 1fr); --k: 64px; gap: 24px 4px; }
+  .grid { grid-template-columns: repeat(8, 1fr); --k: 64px; gap: 24px 0; }
+  .grid li:nth-child(1), .grid li:nth-child(16) { grid-column: span 2; }
+  .grid li:nth-child(21) { grid-column: 3 / span 2; }
   .live .apps { padding: 66px 14px 14px; }
   .apps-head { gap: 8px; }
   .apps-head h2 { font-size: 30px; }
   .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; }
   .filters button { padding: 0 11px; font-size: 15px; flex: none; }
-  .live .grid { --k: min(104px, 16vw, calc((var(--screen) - 206px) / 6 - 48px)); gap: 6px 2px; }
+  .live .grid { --k: min(104px, 16vw, calc((var(--screen) - 206px) / 6 - 48px)); gap: 6px 0; }
   .face { margin-bottom: 8px; }
   .tile b { font-size: clamp(14px, 2vw, 18px); }
   .tile small { font-size: clamp(10.5px, 3.05vw, 12px); letter-spacing: -0.02em; white-space: nowrap; }
@@ -281,6 +286,7 @@ html.locked { overflow: hidden; scrollbar-gutter: stable; }
 }
 @media (min-width: 761px) and (max-height: 620px) {
   .live .grid { grid-template-columns: repeat(11, minmax(0, 1fr)); --k: min(54px, 5.6vw, 17vh); gap: 10px 4px; }
+  .live .grid li { grid-column: auto; }
   .live .apps { padding-top: 34px; }
   .apps-head h2 { font-size: 30px; }
   .tile b { font-size: 12px; }

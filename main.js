@@ -181,7 +181,7 @@ if (!still) {
   const words = $$(".w", why); words.forEach((w, i) => w.style.setProperty("--n", ((i / words.length) * 0.88).toFixed(3)));
 }
 
-// ------------------------------------------------------------------ six weeks
+// ------------------------------------------------------------------ the calendar
 const calendar = $(".calendar"), reader = $(".reader");
 if (matchMedia("(hover: none)").matches) $("span", reader).textContent = "Tap a day to see what it brought.";
 const hello = reader.innerHTML;

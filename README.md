@@ -1,10 +1,10 @@
 # Server Project
 
-**A laptop turned home server, and the twenty-one apps I built to run on it.**
+**A laptop turned home server, and the twenty-two apps I built to run on it.**
 
 Website: https://servewell.site/
 
-Movies, notes, pictures, printing, dictation, messages and calls, an app store, shopping lists, a daily record that turns into posts, a library of every film cut, a notebook lab, a shelf for every LaTeX draft, a map of every research paper, a glass for each coding agent's limit, a local AI chat and a status page for all of it, all on my own hardware, with the AI on its own GPU.
+Movies, notes, pictures, printing, dictation, messages and calls, an app store, shopping lists, a daily record that turns into posts, a library of every film cut, a notebook lab, a shelf for every LaTeX draft, a map of every research paper, a glass for each coding agent's limit, a page for every meme my friends send, a local AI chat and a status page for all of it, all on my own hardware, with the AI on its own GPU.
 Every service listens only on a private Tailscale network, and nothing goes to someone else's cloud.
 
 ## The apps
@@ -32,6 +32,7 @@ Every service listens only on a private Tailscale network, and nothing goes to s
 | **Texloft** | Every draft finds its shelf: every LaTeX document you have in one library, drafts grouped into one paper, builds without litter, checks before you send it and an MCP server | [OpenVibes/texloft](https://github.com/OpenVibes/texloft) |
 | **Refgrove** | Every paper near its kin: every research PDF you have, with its real title, topics, citations between papers, a similarity map and an MCP server | [OpenVibes/refgrove](https://github.com/OpenVibes/refgrove) |
 | **Juice** | Every limit, by the glass: how much of each coding agent's limit is left on every computer, as a glass of juice, with refill times, history, phone alerts and an MCP server | [OpenVibes/juice](https://github.com/OpenVibes/juice) |
+| **Meme Server** | Every meme, served hot: a page for every meme your friends send, a Studio with effects, motions and clips from open models, and 20 sizes for every app | [OpenVibes/meme-server](https://github.com/OpenVibes/meme-server) |
 
 ## How it runs
 
@@ -48,11 +49,11 @@ Preview it with any static server:
 python3 -m http.server 8000
 ```
 
-- `scene.js` builds the laptop, its insides and the twenty-one app keys in code with [three.js](https://threejs.org) (a trimmed copy in `vendor/`, MIT). There are no model files.
+- `scene.js` builds the laptop, its insides and the twenty-two app keys in code with [three.js](https://threejs.org) (a trimmed copy in `vendor/`, MIT). There are no model files.
 - `main.js` ties the scene to the scroll, opens each app from its key, and fills the calendar.
 - The app details are plain HTML in `index.html`, so they work as links (`/#surflex`), for search engines and without JavaScript.
 - With `prefers-reduced-motion` or without WebGL the page is still: same content, a picture of the laptop, no 3D.
-- `assets/keys.webp` holds the key faces, seven by three, in the order the tiles have in `index.html`. A new app needs a face there, a tile, its details and a day in the calendar.
+- `assets/keys.webp` holds the key faces, eight to a row, in the order the tiles have in `index.html`. A new app needs a face there, a place on the keyboard (`ROWS` in `scene.js`), a tile, its details and a day in the calendar.
 - The typeface is [Mona Sans](https://github.com/github/mona-sans) (SIL Open Font License).
 
 ## License
