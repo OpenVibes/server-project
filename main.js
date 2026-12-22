@@ -204,6 +204,9 @@ function onScroll() {
   // the menu steps aside while you read on, and comes back when you scroll up
   if (Math.abs(y - lastY) > 6) { nav.classList.toggle("away", y > lastY && y > h * 0.3); lastY = y; }
   nav.classList.toggle("on-paper", y > story.offsetTop + story.offsetHeight - 50);
+  // Phones tint their toolbars with the page's own background: keep it the colour that's on screen.
+  const at = stage.parentElement.getBoundingClientRect().bottom < h * 0.9 ? "paper" : scene && stageAt() > 3 ? "under" : "green";
+  if (root.dataset.at !== at) { root.dataset.at = at; $("meta[name=theme-color]").content = { green: "#0e3d2e", under: "#04120d", paper: "#eaf1ec" }[at]; }
   if (still) return;
   const w = why.getBoundingClientRect(); why.style.setProperty("--p", clamp((h * 0.86 - w.top) / (h * 0.5 + w.height)).toFixed(4));
   const c = calendar.parentElement.getBoundingClientRect(); calendar.style.setProperty("--p", clamp((h * 0.98 - c.top) / (h * 0.62)).toFixed(4));
@@ -258,7 +261,7 @@ async function live() {
     for (const p of pins) {
       const show = on[p.dataset.step];
       p.classList.toggle("show", !!show);
-      if (show) { const at = made.project(p.dataset.at); p.style.transform = `translate(${at.x.toFixed(1)}px, ${(at.y - (p.classList.contains("no") ? 40 : p.classList.contains("tall") ? 80 : 48)).toFixed(1)}px) translateX(-50%)`; }
+      if (show) { const at = made.project(p.dataset.at); p.style.transform = `translate(${Math.round(at.x)}px, ${(at.y - (p.classList.contains("no") ? 40 : p.classList.contains("tall") ? 80 : 48)).toFixed()}px) translateX(-50%)`; }
     }
   };
 
@@ -278,7 +281,6 @@ async function live() {
   document.addEventListener("visibilitychange", run);
   run();
   requestAnimationFrame(() => root.classList.add("ready"));
-  window.stage3d = made;
 }
 
 addEventListener("hashchange", () => { const id = location.hash.slice(1); if (pages.has(id)) { if (id !== shown) open(id); } else if (!id) close(); });

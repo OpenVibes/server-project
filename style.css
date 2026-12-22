@@ -27,7 +27,9 @@
 @supports (height: 100svh) { :root { --screen: 100svh; --stage: 100lvh; } }
 
 * { box-sizing: border-box; }
-html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+html { background: var(--paper-2); -webkit-text-size-adjust: 100%; }
+html[data-at="green"] { background: var(--green); }
+html[data-at="under"] { background: var(--under); }
 body { margin: 0; color: var(--ink); font: 430 17px/1.5 "Mona Sans", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
@@ -134,7 +136,7 @@ h1 span { display: inline-block; }
 .live .inside { inset: 0 0 auto; height: var(--screen); z-index: 3; background: none; padding: 0; display: block; pointer-events: none; }
 .live .step { position: absolute; left: var(--pad); top: 50%; width: min(34%, 30em); opacity: 0; will-change: transform, opacity; }
 .live .step h2 { font-size: clamp(34px, 4.3vw, 72px); }
-.live .pin { display: block; position: absolute; left: 0; top: 0; opacity: 0; font-size: 15px; font-weight: 600; color: var(--on-dark); white-space: nowrap; transition: opacity 300ms; }
+.live .pin { display: block; position: absolute; left: 0; top: 0; opacity: 0; font-size: 15px; font-weight: 600; color: var(--on-dark); white-space: nowrap; transition: opacity 300ms; will-change: transform, opacity; }
 .live .pin::before { content: ""; position: absolute; left: 50%; bottom: -22px; width: 2px; height: 18px; margin-left: -1px; background: var(--led); }
 .live .pin.tall::before { bottom: -56px; height: 52px; }
 .live .pin.no { color: var(--amber); }
@@ -142,13 +144,13 @@ h1 span { display: inline-block; }
 .live .pin.show { opacity: 1; }
 
 /* ---------- why ---------- */
-.why { padding: clamp(110px, 20vh, 220px) var(--pad); }
+.why { background: var(--paper); padding: clamp(110px, 20vh, 220px) var(--pad); }
 .why p { width: min(23em, 100%); margin: 0 auto; font-size: clamp(27px, 3.7vw, 56px); line-height: 1.16; letter-spacing: -0.035em; font-weight: 600; font-stretch: 106%; text-wrap: pretty; }
 .why em { font-style: normal; color: #0b7a4f; }
 .live .why .w { opacity: calc(0.16 + 0.84 * clamp(0, (var(--p, 0) - var(--n)) * 9, 1)); }
 
 /* ---------- six weeks ---------- */
-.weeks { overflow-x: clip; padding: 40px var(--pad) clamp(90px, 15vh, 170px); }
+.weeks { overflow-x: clip; background: var(--paper); padding: 40px var(--pad) clamp(90px, 15vh, 170px); }
 .weeks-head { width: min(1120px, 100%); margin: 0 auto 26px; }
 .weeks h2 { font-size: clamp(34px, 5.5vw, 78px); }
 .reader { min-height: 3.2em; margin-top: 18px; color: var(--ink-2); text-wrap: pretty; }
