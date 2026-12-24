@@ -17,7 +17,7 @@ Every service listens only on a private Tailscale network, and nothing goes to s
 | **WisprRam** | Self-hosted voice dictation: hold a key, speak, clean text in any app | [OpenVibes/wisprram](https://github.com/OpenVibes/wisprram) |
 | **Tasteful** | Write your taste once and every AI agent follows it, over MCP, with an approval inbox | private beta |
 | **Hostdeck** | One deck for every machine you can SSH into: the remote for this whole server | [OpenVibes/hostdeck](https://github.com/OpenVibes/hostdeck) |
-| **Idlebeat** | The heartbeat of every coding agent: see which agent CLIs are working or idle, read and reply to them, from the web, a Mac or a phone | [OpenVibes/idlebeat](https://github.com/OpenVibes/idlebeat) |
+| **Idlebeat** | The heartbeat of every coding agent: see which agent CLIs are working or idle and who works for whom, read and reply to them, from the web, a Mac or a phone | [OpenVibes/idlebeat](https://github.com/OpenVibes/idlebeat) |
 | **AppYard** | Every app you build, one tap away: a private app store for your own Android apps, with publishing over MCP | [OpenVibes/appyard](https://github.com/OpenVibes/appyard) |
 | **Icon Gallery** | Hang what you love: a private gallery for app icons, wallpapers, images and frames | [OpenVibes/icon-gallery](https://github.com/OpenVibes/icon-gallery) |
 | **Ping Mail** | The inbox your agents write to: agent questions with quick-reply choices, local Ollama triage, five built-in watchers, and an Android app | [OpenVibes/pingmail](https://github.com/OpenVibes/pingmail) |
