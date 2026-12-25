@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#8FA6FF"/>
+  <!-- Cream slip sticking out of the folder pocket at a tilt -->
+  <g transform="rotate(-7 264 236)">
+    <rect x="128" y="102" width="268" height="232" rx="22" fill="#F2F0E2"/>
+    <!-- One carbon-blue scribbled line -->
+    <path d="M 168 172 C 184 146, 200 182, 220 162 C 238 144, 252 174, 274 156 C 292 142, 310 168, 342 152"
+          fill="none" stroke="#3148C8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Solid round dot at the top corner: the ring -->
+    <circle cx="386" cy="112" r="36" fill="#23241B"/>
+  </g>
+  <!-- Folder-like pocket -->
+  <path d="M 60 228
+           Q 60 204 84 204
+           L 178 204
+           Q 198 204 210 220
+           L 222 236
+           Q 230 246 244 246
+           L 428 246
+           Q 452 246 452 270
+           L 452 414
+           Q 452 452 414 452
+           L 98 452
+           Q 60 452 60 414
+           Z" fill="#23241B"/>
+</svg>

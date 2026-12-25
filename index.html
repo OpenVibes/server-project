@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Server Project: a whole cloud under my desk</title>
-  <meta name="description" content="One laptop turned home server, and the twenty-two apps I built to run on it: films, notes, chat, printing, dictation and a local AI. Open source, private by default, no one else's cloud.">
+  <meta name="description" content="One laptop turned home server, and the twenty-five apps I built to run on it: films, notes, chat, printing, dictation and a local AI. Open source, private by default, no one else's cloud.">
   <meta name="theme-color" content="#0e3d2e">
   <link rel="canonical" href="https://servewell.site/">
   <meta property="og:title" content="Server Project: a whole cloud under my desk">
-  <meta property="og:description" content="One laptop turned home server, and the twenty-two apps I built to run on it.">
+  <meta property="og:description" content="One laptop turned home server, and the twenty-five apps I built to run on it.">
   <meta property="og:image" content="https://servewell.site/assets/og.jpg">
   <meta property="og:url" content="https://servewell.site/">
   <meta property="og:type" content="website">
@@ -48,10 +48,10 @@
         </section>
 
         <canvas id="scene" aria-hidden="true"></canvas>
-        <img class="poster" src="assets/laptop.webp" width="1500" height="1243" alt="A silver laptop with a smiling face on its screen. Every key on its keyboard is one of the twenty-two app icons.">
+        <img class="poster" src="assets/laptop.webp" width="1500" height="1243" alt="A silver laptop with a smiling face on its screen. Every key on its keyboard is one of the twenty-five app icons.">
 
         <div class="hero-foot">
-          <p>One laptop runs twenty-two apps I wrote for it: films, notes, chat, printing and a local AI. Nothing goes to someone else's cloud.</p>
+          <p>One laptop runs twenty-five apps I wrote for it: films, notes, chat, printing and a local AI. Nothing goes to someone else's cloud.</p>
           <a class="btn light" href="#apps">See the apps</a>
         </div>
 
@@ -59,7 +59,7 @@
           <div class="apps-head">
             <h2 id="apps-title">Press any key.</h2>
             <div class="filters" role="group" aria-label="Show only">
-              <button type="button" data-filter="all" aria-pressed="true">All 22</button>
+              <button type="button" data-filter="all" aria-pressed="true">All 25</button>
               <button type="button" data-filter="ai" aria-pressed="false">AI</button>
               <button type="button" data-filter="media" aria-pressed="false">Media</button>
               <button type="button" data-filter="productivity" aria-pressed="false">Everyday</button>
@@ -88,6 +88,9 @@
           <li><a class="tile" href="#refgrove" data-app="refgrove" data-cats="productivity ai" data-edge="#4d7a55" style="--a: #FF9DB0">
             <span class="face"><img src="assets/icons/refgrove.svg" width="104" height="104" alt="" loading="lazy"></span>
             <b>Refgrove</b><small>Research papers</small></a></li>
+          <li><a class="tile" href="#renewloft" data-app="renewloft" data-cats="productivity ai" data-edge="#5a6fc4" style="--a: #8FA6FF">
+            <span class="face"><img src="assets/icons/renewloft.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Renewloft</b><small>Renewals</small></a></li>
           <li><a class="tile" href="#pingset" data-app="pingset" data-cats="productivity ai" data-edge="#0c6b61" style="--a: #14B8A6">
             <span class="face"><img src="assets/icons/pingset.svg" width="104" height="104" alt="" loading="lazy"></span>
             <b>Pingset</b><small>Chat and calls</small></a></li>
@@ -97,6 +100,9 @@
           <li><a class="tile" href="#wisprram" data-app="wisprram" data-cats="ai productivity" data-edge="#4a2f9c" style="--a: #A68BFF">
             <span class="face"><img src="assets/icons/wisprram.png" width="104" height="104" alt="" loading="lazy"></span>
             <b>WisprRam</b><small>Dictation</small></a></li>
+          <li><a class="tile" href="#pingdesk" data-app="pingdesk" data-cats="ai dev" data-edge="#d5ccb9" style="--a: #DE84A8">
+            <span class="face"><img src="assets/icons/pingdesk.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Pingdesk</b><small>Agent alerts</small></a></li>
           <li><a class="tile" href="#appyard" data-app="appyard" data-cats="dev" data-edge="#8f1c53" style="--a: #E5398A">
             <span class="face"><img src="assets/icons/appyard.svg" width="104" height="104" alt="" loading="lazy"></span>
             <b>AppYard</b><small>App store</small></a></li>
@@ -127,6 +133,9 @@
           <li><a class="tile" href="#hookmill" data-app="hookmill" data-cats="ai productivity" data-edge="#8c8424" style="--a: #EDE35B">
             <span class="face"><img src="assets/icons/hookmill.svg" width="104" height="104" alt="" loading="lazy"></span>
             <b>Hookmill</b><small>Post ideas</small></a></li>
+          <li><a class="tile" href="#katori" data-app="katori" data-cats="ai productivity" data-edge="#8d3054" style="--a: #E8588A">
+            <span class="face"><img src="assets/icons/katori.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Katori</b><small>Food diary</small></a></li>
           <li><a class="tile" href="#daytrail" data-app="daytrail" data-cats="dev productivity ai" data-edge="#7a6340" style="--a: #E3C08D">
             <span class="face"><img src="assets/icons/daytrail.svg" width="104" height="104" alt="" loading="lazy"></span>
             <b>Daytrail</b><small>Daily record</small></a></li>
@@ -143,7 +152,7 @@
           </article>
           <article class="step">
             <h2>The AI runs right here.</h2>
-            <p>Whisper, Qwen 2.5, bge-m3 and CLIP share one GPU. There's no bill per request, so every app gets to use them. Nineteen of the apps also speak MCP, so an agent can search my notes or print a PDF.</p>
+            <p>Whisper, Qwen 2.5, bge-m3 and CLIP share one GPU. There's no bill per request, so every app gets to use them. Twenty-two of the apps also speak MCP, so an agent can search my notes or print a PDF.</p>
           </article>
           <article class="step">
             <h2>The data stays on a disk I can touch.</h2>
@@ -171,8 +180,8 @@
 
     <section class="weeks" id="weeks" aria-labelledby="weeks-title">
       <div class="weeks-head">
-        <h2 id="weeks-title">Forty-four days, twenty-two apps.</h2>
-        <p class="reader" aria-live="polite"><b>Nov 9 to Dec 22</b> <span>Point at a day to see what it brought.</span></p>
+        <h2 id="weeks-title">Forty-seven days, twenty-five apps.</h2>
+        <p class="reader" aria-live="polite"><b>Nov 9 to Dec 25</b> <span>Point at a day to see what it brought.</span></p>
       </div>
       <div class="table">
         <ol class="calendar">
@@ -237,6 +246,10 @@
         <li style="--i: 42"><time datetime="2026-12-21">21</time></li>
         <li style="--i: 43" class="on n1"><time datetime="2026-12-22">22</time>
           <button type="button" data-day="Dec 22" data-apps="meme-server"><span class="pics"><img src="assets/icons/meme-server.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Meme Server</b> <span>A page for every meme my friends send, and a Studio to send it back funnier.</span></span></button></li>
+        <li style="--i: 44"><time datetime="2026-12-23">23</time></li>
+        <li style="--i: 45"><time datetime="2026-12-24">24</time></li>
+        <li style="--i: 46" class="on n3"><time datetime="2026-12-25">25</time>
+          <button type="button" data-day="Dec 25" data-apps="katori renewloft pingdesk"><span class="pics"><img src="assets/icons/katori.svg" width="48" height="48" alt="" loading="lazy"><img src="assets/icons/renewloft.svg" width="48" height="48" alt="" loading="lazy"><img src="assets/icons/pingdesk.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Katori, Renewloft, Pingdesk</b> <span>A food diary that counts from tables, a slip that rings before a trial ends, and one tray of alerts for agents.</span></span></button></li>
         </ol>
       </div>
     </section>
@@ -389,6 +402,24 @@
         <p class="go"><a class="btn solid" href="https://refgrove.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/refgrove">Code</a></p>
       </div>
     </article>
+    <article class="app" id="app-renewloft" data-app="renewloft" style="--a: #8FA6FF" aria-labelledby="t-renewloft" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/renewloft.jpg" width="1600" height="1000" alt="Renewloft's upcoming page: a field for a new line, an overdue scooter insurance with a Renewed button, and the trials, subscriptions and bills of the next 30 days" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/renewloft/releases/latest/download/Renewloft_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/renewloft.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-renewloft">Renewloft</h3>
+        <p class="slogan">Throw it in. It rings on time.</p>
+        <ul>
+          <li>Write one line, like "Reelhouse 649 renewed today, monthly", and plain rules turn it into a card with its price, its date and its reminders.</li>
+          <li>When a price or a date is missing it asks instead of guessing, and your own words stay under every card.</li>
+          <li>Subscriptions, trials, bills and warranties, with what it all costs a month. The Android app rings on time even when the server is off.</li>
+        </ul>
+        <p class="stack">Python, FastAPI, SQLite, Ollama, Kotlin, Jetpack Compose, MCP</p>
+        <p class="go"><a class="btn solid" href="https://renewloft.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/renewloft">Code</a></p>
+      </div>
+    </article>
     <article class="app" id="app-pingset" data-app="pingset" style="--a: #14B8A6" aria-labelledby="t-pingset" hidden>
       <div class="art">
         <div class="shot"><img src="assets/shots/pingset.jpg" width="1600" height="1000" alt="A group chat called Weekend trip in Pingset, with a pinned message, a shared PDF, emoji reactions and a photo, beside the chat list" loading="lazy"></div>
@@ -441,6 +472,24 @@
         </ul>
         <p class="stack">Electron, React, FastAPI, faster-whisper, Ollama, SQLite</p>
         <p class="go"><a class="btn solid" href="https://wisprram.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/wisprram">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-pingdesk" data-app="pingdesk" style="--a: #DE84A8" aria-labelledby="t-pingdesk" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/pingdesk.jpg" width="1600" height="1000" alt="Pingdesk's feed: an agent's question with a field for the answer, one stuck alert, and the open alerts below" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/pingdesk/releases/latest/download/Pingdesk_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/pingdesk.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-pingdesk">Pingdesk</h3>
+        <p class="slogan">One inbox for your agents.</p>
+        <ul>
+          <li>Your apps post a short alert when you change something. One agent claims it, does the work through that app's own tools and closes it.</li>
+          <li>A claim runs out after 15 minutes, so a dead agent blocks nothing. After five failed tries you hear about it, once.</li>
+          <li>A playbook says what to do with each kind of alert, and only you can answer an agent's question. The web page fits a phone, so there is no app to install.</li>
+        </ul>
+        <p class="stack">Python, FastAPI, SQLite, MCP, webhooks</p>
+        <p class="go"><a class="btn solid" href="https://pingdesk.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/pingdesk">Code</a></p>
       </div>
     </article>
     <article class="app" id="app-appyard" data-app="appyard" style="--a: #E5398A" aria-labelledby="t-appyard" hidden>
@@ -621,6 +670,24 @@
         </ul>
         <p class="stack">Python, FastAPI, SQLite, Kotlin, Ollama, MCP</p>
         <p class="go"><a class="btn solid" href="https://hookmill.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/hookmill">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-katori" data-app="katori" style="--a: #E8588A" aria-labelledby="t-katori" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/katori.jpg" width="1600" height="1000" alt="Katori's week: averages for protein, calories, carbs and fat, and a bar of protein for each day against the target line" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/katori/releases/latest/download/Katori_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/katori.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-katori">Katori</h3>
+        <p class="slogan">Snap the plate, see what's left.</p>
+        <ul>
+          <li>Take a photo of the plate, or type "2 roti, 1 katori dal". A local model, or an agent you connect, names the foods.</li>
+          <li>The server works out 12 nutrients from food tables, so no number comes from a model. What nobody knows is shown as unknown, not as 0.</li>
+          <li>1,386 foods and 201 North Indian dishes, three ideas for what would fill today's gap, and an Android app that opens on the camera.</li>
+        </ul>
+        <p class="stack">Python, FastAPI, SQLite, Ollama, Kotlin, Jetpack Compose, MCP</p>
+        <p class="go"><a class="btn solid" href="https://katori.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/katori">Code</a></p>
       </div>
     </article>
     <article class="app" id="app-daytrail" data-app="daytrail" style="--a: #E3C08D" aria-labelledby="t-daytrail" hidden>

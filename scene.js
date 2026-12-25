@@ -1,4 +1,4 @@
-// The server, in 3D: a laptop whose keyboard is the twenty-two apps.
+// The server, in 3D: a laptop whose keyboard is the twenty-five apps.
 // Everything is built from code here (no model files). main.js feeds it the scroll position `u`,
 // measured in screens from the top of the story, and the pixel rectangles of the app tiles.
 import {
@@ -9,8 +9,8 @@ import {
 } from "./vendor/three.js";
 
 const W = 7.2, D = 4.9, H = 0.26;            // the laptop's base
-const PITCH = 0.81, KEY = 0.72, KEY_H = 0.29; // the keyboard
-const ROWS = [7, 8, 7], WIDE = Math.max(...ROWS), SHEET = 8; // keys in each row; faces in a row of the atlas
+const PITCH = 0.735, KEY = 0.655, KEY_H = 0.29; // the keyboard
+const ROWS = [8, 9, 8], WIDE = Math.max(...ROWS), HALF = (WIDE - 1) / 2, SHEET = 5; // keys in each row; faces in a row of the atlas
 const PLACE = ROWS.flatMap((n, row) => Array.from({ length: n }, (_, c) => ({ row, col: c - (n - 1) / 2 }))); // col counts from the middle
 const FOV = 30;
 
@@ -232,7 +232,7 @@ export async function createScene({ canvas, apps, onPick, onHover }) {
     return {
       app, g, body, art, side, top, shade, col, row,
       home: new Vector3(col * PITCH, H - 0.06, -0.68 + (row - 1) * PITCH),
-      stagger: clamp((Math.hypot(col, (row - 1) * 1.4) / 3.4) * 0.75 + ((i * 37) % 11) / 44),
+      stagger: clamp((Math.hypot(col, (row - 1) * 1.4) / (HALF - 0.1)) * 0.75 + ((i * 37) % 11) / 44),
       spin: ((i * 53) % 7) / 7 - 0.5,
       lift: 0, tx: 0, ty: 0, dim: 0, press: 0, gone: 0, ox: 0, oy: 0, oz: 0,
     };
@@ -356,7 +356,7 @@ export async function createScene({ canvas, apps, onPick, onHover }) {
     // screen
     nextBlink -= dt; if (nextBlink < 0) nextBlink = 2.2 + Math.random() * 3.5;
     blink = nextBlink < 0.16 ? Math.abs(nextBlink - 0.08) / 0.08 : 1;
-    const lookX = hover >= 0 && uS < 0.5 ? keys[hover].col / 3.5 : ptr.sx, lookY = hover >= 0 && uS < 0.5 ? 1 : ptr.sy;
+    const lookX = hover >= 0 && uS < 0.5 ? keys[hover].col / HALF : ptr.sx, lookY = hover >= 0 && uS < 0.5 ? 1 : ptr.sy;
     face.draw({ lx: clamp(lookX, -1, 1), ly: clamp(lookY, -1, 1), open: blink * clamp((age - 0.75) / 0.3) * (1 - shut), label });
     screen.visible = lidAngle > 0.05;
 
@@ -376,7 +376,7 @@ export async function createScene({ canvas, apps, onPick, onHover }) {
       k.ox = damp(k.ox, ox, 7, dt); k.oy = damp(k.oy, oy, 7, dt); k.oz = damp(k.oz, oz, 7, dt);
 
       // on the keyboard
-      const drop = clamp((age - 0.7 - (k.col + 3.5) * 0.05 - k.row * 0.07) / 0.55), wave = explode * (1 - stepAI) * Math.max(0, Math.sin(time * 2.6 - k.col * 0.55 - k.row * 0.8)) * 0.16;
+      const drop = clamp((age - 0.7 - (k.col + HALF) * 0.05 - k.row * 0.07) / 0.55), wave = explode * (1 - stepAI) * Math.max(0, Math.sin(time * 2.6 - k.col * 0.55 - k.row * 0.8)) * 0.16;
       v.copy(k.home); v.y += (1 - backOut(drop)) * 2.4 + k.lift * 0.13 - k.press * 0.12 + wave - shut * 0.24;
       deck.localToWorld(v); q.copy(laptop.quaternion).multiply(faceUp); sc.setScalar(Math.max(0.001, clamp(drop * 4)) * (1 - k.gone));
 
