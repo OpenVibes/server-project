@@ -1,6 +1,6 @@
 # Server Project
 
-**A laptop turned home server, and the twenty-five apps I built to run on it.**
+**A laptop turned home server, and the twenty-six apps I built to run on it.**
 
 Website: https://servewell.site/
 
@@ -36,6 +36,7 @@ Every service listens only on a private Tailscale network, and nothing goes to s
 | **Katori** | Snap the plate, see what's left: a food diary where models name the food and tables count 12 nutrients, with an Android app that opens on the camera | [OpenVibes/katori](https://github.com/OpenVibes/katori) |
 | **Renewloft** | Throw it in, it rings on time: subscriptions, trials, bills and warranties from one line in your own words, with an Android app that rings offline | [OpenVibes/renewloft](https://github.com/OpenVibes/renewloft) |
 | **Pingdesk** | One inbox for your agents: apps post alerts, one agent claims each, and you only hear the questions | [OpenVibes/pingdesk](https://github.com/OpenVibes/pingdesk) |
+| **PingBuddy** | Your agents, on the clock: coding agents that start on a schedule or a webhook on your own computer, and an Android app that rings when one has a question | [OpenVibes/pingbuddy](https://github.com/OpenVibes/pingbuddy) |
 
 ## How it runs
 
@@ -52,7 +53,7 @@ Preview it with any static server:
 python3 -m http.server 8000
 ```
 
-- `scene.js` builds the laptop, its insides and the twenty-five app keys in code with [three.js](https://threejs.org) (a trimmed copy in `vendor/`, MIT). There are no model files.
+- `scene.js` builds the laptop, its insides and the twenty-six app keys in code with [three.js](https://threejs.org) (a trimmed copy in `vendor/`, MIT). There are no model files.
 - `main.js` ties the scene to the scroll, opens each app from its key, and fills the calendar.
 - The app details are plain HTML in `index.html`, so they work as links (`/#surflex`), for search engines and without JavaScript.
 - With `prefers-reduced-motion` or without WebGL the page is still: same content, a picture of the laptop, no 3D.

@@ -10,7 +10,7 @@ import {
 
 const W = 7.2, D = 4.9, H = 0.26;            // the laptop's base
 const PITCH = 0.735, KEY = 0.655, KEY_H = 0.29; // the keyboard
-const ROWS = [8, 9, 8], WIDE = Math.max(...ROWS), HALF = (WIDE - 1) / 2, SHEET = 5; // keys in each row; faces in a row of the atlas
+const ROWS = [9, 8, 9], WIDE = Math.max(...ROWS), HALF = (WIDE - 1) / 2, SHEET = 6; // keys in each row; faces in a row of the atlas
 const PLACE = ROWS.flatMap((n, row) => Array.from({ length: n }, (_, c) => ({ row, col: c - (n - 1) / 2 }))); // col counts from the middle
 const FOV = 30;
 

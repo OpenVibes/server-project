@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Server Project: a whole cloud under my desk</title>
-  <meta name="description" content="One laptop turned home server, and the twenty-five apps I built to run on it: films, notes, chat, printing, dictation and a local AI. Open source, private by default, no one else's cloud.">
+  <meta name="description" content="One laptop turned home server, and the twenty-six apps I built to run on it: films, notes, chat, printing, dictation and a local AI. Open source, private by default, no one else's cloud.">
   <meta name="theme-color" content="#0e3d2e">
   <link rel="canonical" href="https://servewell.site/">
   <meta property="og:title" content="Server Project: a whole cloud under my desk">
-  <meta property="og:description" content="One laptop turned home server, and the twenty-five apps I built to run on it.">
+  <meta property="og:description" content="One laptop turned home server, and the twenty-six apps I built to run on it.">
   <meta property="og:image" content="https://servewell.site/assets/og.jpg">
   <meta property="og:url" content="https://servewell.site/">
   <meta property="og:type" content="website">
@@ -48,10 +48,10 @@
         </section>
 
         <canvas id="scene" aria-hidden="true"></canvas>
-        <img class="poster" src="assets/laptop.webp" width="1500" height="1243" alt="A silver laptop with a smiling face on its screen. Every key on its keyboard is one of the twenty-five app icons.">
+        <img class="poster" src="assets/laptop.webp" width="1500" height="1243" alt="A silver laptop with a smiling face on its screen. Every key on its keyboard is one of the twenty-six app icons.">
 
         <div class="hero-foot">
-          <p>One laptop runs twenty-five apps I wrote for it: films, notes, chat, printing and a local AI. Nothing goes to someone else's cloud.</p>
+          <p>One laptop runs twenty-six apps I wrote for it: films, notes, chat, printing and a local AI. Nothing goes to someone else's cloud.</p>
           <a class="btn light" href="#apps">See the apps</a>
         </div>
 
@@ -59,7 +59,7 @@
           <div class="apps-head">
             <h2 id="apps-title">Press any key.</h2>
             <div class="filters" role="group" aria-label="Show only">
-              <button type="button" data-filter="all" aria-pressed="true">All 25</button>
+              <button type="button" data-filter="all" aria-pressed="true">All 26</button>
               <button type="button" data-filter="ai" aria-pressed="false">AI</button>
               <button type="button" data-filter="media" aria-pressed="false">Media</button>
               <button type="button" data-filter="productivity" aria-pressed="false">Everyday</button>
@@ -142,6 +142,9 @@
           <li><a class="tile" href="#reelwell" data-app="reelwell" data-cats="media" data-edge="#12725a" style="--a: #22D3A6">
             <span class="face"><img src="assets/icons/reelwell.svg" width="104" height="104" alt="" loading="lazy"></span>
             <b>Reelwell</b><small>Film versions</small></a></li>
+          <li><a class="tile" href="#pingbuddy" data-app="pingbuddy" data-cats="ai dev" data-edge="#d8702c" style="--a: #FF8A3D">
+            <span class="face"><img src="assets/icons/pingbuddy.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>PingBuddy</b><small>Agent schedules</small></a></li>
           </ul>
         </section>
 
@@ -152,7 +155,7 @@
           </article>
           <article class="step">
             <h2>The AI runs right here.</h2>
-            <p>Whisper, Qwen 2.5, bge-m3 and CLIP share one GPU. There's no bill per request, so every app gets to use them. Twenty-two of the apps also speak MCP, so an agent can search my notes or print a PDF.</p>
+            <p>Whisper, Qwen 2.5, bge-m3 and CLIP share one GPU. There's no bill per request, so every app gets to use them. Twenty-three of the apps also speak MCP, so an agent can search my notes or print a PDF.</p>
           </article>
           <article class="step">
             <h2>The data stays on a disk I can touch.</h2>
@@ -180,7 +183,7 @@
 
     <section class="weeks" id="weeks" aria-labelledby="weeks-title">
       <div class="weeks-head">
-        <h2 id="weeks-title">Forty-seven days, twenty-five apps.</h2>
+        <h2 id="weeks-title">Forty-seven days, twenty-six apps.</h2>
         <p class="reader" aria-live="polite"><b>Nov 9 to Dec 25</b> <span>Point at a day to see what it brought.</span></p>
       </div>
       <div class="table">
@@ -239,7 +242,8 @@
           <button type="button" data-day="Dec 16" data-apps="texloft"><span class="pics"><img src="assets/icons/texloft.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Texloft</b> <span>A shelf for every LaTeX file I have, with fifteen drafts of one paper kept as one paper.</span></span></button></li>
         <li style="--i: 38" class="on n1"><time datetime="2026-12-17">17</time>
           <button type="button" data-day="Dec 17" data-apps="refgrove"><span class="pics"><img src="assets/icons/refgrove.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Refgrove</b> <span>Every research paper I have, on a map where the similar ones sit together.</span></span></button></li>
-        <li style="--i: 39"><time datetime="2026-12-18">18</time></li>
+        <li style="--i: 39" class="on n1"><time datetime="2026-12-18">18</time>
+          <button type="button" data-day="Dec 18" data-apps="pingbuddy"><span class="pics"><img src="assets/icons/pingbuddy.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>PingBuddy</b> <span>My coding agents start on the minute, stop at their time limit and ring when they have a question.</span></span></button></li>
         <li style="--i: 40"><time datetime="2026-12-19">19</time></li>
         <li style="--i: 41" class="on n1"><time datetime="2026-12-20">20</time>
           <button type="button" data-day="Dec 20" data-apps="juice"><span class="pics"><img src="assets/icons/juice.png" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Juice</b> <span>How much of each coding agent's limit is left on every computer, as a glass of juice.</span></span></button></li>
@@ -724,6 +728,24 @@
         </ul>
         <p class="stack">FastAPI, SQLite, FFmpeg, Kotlin, MCP</p>
         <p class="go"><a class="btn solid" href="https://reelwell.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/reelwell">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-pingbuddy" data-app="pingbuddy" style="--a: #FF8A3D" aria-labelledby="t-pingbuddy" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/pingbuddy.jpg" width="1600" height="1000" alt="PingBuddy's Today page: two agents with a question and a field for each answer, the latest results, and the next runs with their times" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/pingbuddy/releases/latest/download/PingBuddy_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/pingbuddy.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-pingbuddy">PingBuddy</h3>
+        <p class="slogan">Your agents, on the clock.</p>
+        <ul>
+          <li>Write a task once: what to do, which agent, which folder and when. “Weekdays at 9:30” works, and so does a webhook.</li>
+          <li>Every run has a time limit. If the server was off, a task gets one catch-up run, not a pile, and at a usage limit a second agent can take over.</li>
+          <li>Quiet results stay quiet. When an agent has a question, the Android app rings with the answers as buttons, and the same conversation goes on.</li>
+        </ul>
+        <p class="stack">Python, FastAPI, SQLite, MCP, tmux, Kotlin</p>
+        <p class="go"><a class="btn solid" href="https://pingbuddy.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/pingbuddy">Code</a></p>
       </div>
     </article>
     <div class="bar">
