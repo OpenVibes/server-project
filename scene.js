@@ -1,4 +1,4 @@
-// The server, in 3D: a laptop whose keyboard is the twenty-five apps.
+// The server, in 3D: a laptop whose keyboard is the twenty-seven apps.
 // Everything is built from code here (no model files). main.js feeds it the scroll position `u`,
 // measured in screens from the top of the story, and the pixel rectangles of the app tiles.
 import {
@@ -9,8 +9,8 @@ import {
 } from "./vendor/three.js";
 
 const W = 7.2, D = 4.9, H = 0.26;            // the laptop's base
-const PITCH = 0.735, KEY = 0.655, KEY_H = 0.29; // the keyboard
-const ROWS = [9, 8, 9], WIDE = Math.max(...ROWS), HALF = (WIDE - 1) / 2, SHEET = 6; // keys in each row; faces in a row of the atlas
+const PITCH = 0.665, KEY = 0.592, KEY_H = 0.27; // the keyboard
+const ROWS = [10, 9, 8], WIDE = Math.max(...ROWS), HALF = (WIDE - 1) / 2, SHEET = 6; // keys in each row; faces in a row of the atlas
 const PLACE = ROWS.flatMap((n, row) => Array.from({ length: n }, (_, c) => ({ row, col: c - (n - 1) / 2 }))); // col counts from the middle
 const FOV = 30;
 
@@ -141,9 +141,10 @@ export async function createScene({ canvas, apps, onPick, onHover }) {
   mesh(slab(W, D, 0.12, 0.34, 0.035), metal, deck, 0, H - 0.12);
   mesh(lay(flat(WIDE * PITCH + 0.14, ROWS.length * PITCH + 0.14, 0.17)), black, deck, 0, H + 0.002, -0.68).castShadow = false;
   mesh(lay(flat(2.36, 1.22, 0.1)), new MeshStandardMaterial({ color: "#bcc5c0", metalness: 0.6, roughness: 0.3 }), deck, 0, H + 0.002, 1.56).castShadow = false;
-  // the shorter rows end in half keys, as on any keyboard
+  // the shorter rows end in blank keys, as on any keyboard
+  const blanks = new Group(); deck.add(blanks);
   const blankKey = new MeshStandardMaterial({ color: "#1a2621", roughness: 0.6, metalness: 0.15 });
-  ROWS.forEach((n, row) => { if (n < WIDE) for (const s of [-1, 1]) mesh(slab(PITCH / 2 - 0.09, KEY, 0.16, 0.1, 0.035), blankKey, deck, s * (WIDE * PITCH / 2 - PITCH / 4), H - 0.02, -0.68 + (row - 1) * PITCH); });
+  ROWS.forEach((n, row) => { const end = (WIDE - n) / 2 * PITCH; if (end) for (const s of [-1, 1]) mesh(slab(end - 0.09, KEY, 0.16, 0.1, 0.035), blankKey, blanks, s * (WIDE * PITCH - end) / 2, H - 0.02, -0.68 + (row - 1) * PITCH); });
   const power = mesh(new BoxGeometry(0.34, 0.03, 0.02), led, deck, 2.9, H - 0.06, D / 2 + 0.002);
 
   lid.position.set(0, H, -D / 2 + 0.07);
@@ -338,6 +339,7 @@ export async function createScene({ canvas, apps, onPick, onHover }) {
     const out = hB * 1.25;   // each step lifts one more layer out of the picture
     deck.position.y = explode * (1.55 + stepAI * out); board.position.y = explode * (0.12 + stepDisk * out); store.position.y = -explode * 1.25; shell.position.y = -explode * 2.45;
     const up = stepDisk * explode; disk.position.set(0.5 - up * 0.3, 0.05 + up * 1.15, -0.85 + up * 0.5); disk.rotation.set(up * 0.35, up * 0.2, 0); disk.scale.setScalar(1 + up * 0.4);
+    blanks.position.y = -shut * 0.17;   // like the keys, they go down with the lid
     board.visible = store.visible = explode > 0.004;
     laptop.updateMatrixWorld(true);
     for (const [k, r] of fans.entries()) r.rotation.y += dt * (k ? -1 : 1) * (2 + 16 * stepAI * (1 - stepDisk));

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Server Project: a whole cloud under my desk</title>
-  <meta name="description" content="One laptop turned home server, and the twenty-six apps I built to run on it: films, notes, chat, printing, dictation and a local AI. Open source, private by default, no one else's cloud.">
+  <meta name="description" content="One laptop turned home server, and the twenty-seven apps I built to run on it: films, notes, chat, printing, dictation and a local AI. Open source, private by default, no one else's cloud.">
   <meta name="theme-color" content="#0e3d2e">
   <link rel="canonical" href="https://servewell.site/">
   <meta property="og:title" content="Server Project: a whole cloud under my desk">
-  <meta property="og:description" content="One laptop turned home server, and the twenty-six apps I built to run on it.">
+  <meta property="og:description" content="One laptop turned home server, and the twenty-seven apps I built to run on it.">
   <meta property="og:image" content="https://servewell.site/assets/og.jpg">
   <meta property="og:url" content="https://servewell.site/">
   <meta property="og:type" content="website">
@@ -48,10 +48,10 @@
         </section>
 
         <canvas id="scene" aria-hidden="true"></canvas>
-        <img class="poster" src="assets/laptop.webp" width="1500" height="1243" alt="A silver laptop with a smiling face on its screen. Every key on its keyboard is one of the twenty-six app icons.">
+        <img class="poster" src="assets/laptop.webp" width="1500" height="1242" alt="A silver laptop with a smiling face on its screen. Every key on its keyboard is one of the twenty-seven app icons.">
 
         <div class="hero-foot">
-          <p>One laptop runs twenty-six apps I wrote for it: films, notes, chat, printing and a local AI. Nothing goes to someone else's cloud.</p>
+          <p>One laptop runs twenty-seven apps I wrote for it: films, notes, chat, printing and a local AI. Nothing goes to someone else's cloud.</p>
           <a class="btn light" href="#apps">See the apps</a>
         </div>
 
@@ -59,7 +59,7 @@
           <div class="apps-head">
             <h2 id="apps-title">Press any key.</h2>
             <div class="filters" role="group" aria-label="Show only">
-              <button type="button" data-filter="all" aria-pressed="true">All 26</button>
+              <button type="button" data-filter="all" aria-pressed="true">All 27</button>
               <button type="button" data-filter="ai" aria-pressed="false">AI</button>
               <button type="button" data-filter="media" aria-pressed="false">Media</button>
               <button type="button" data-filter="productivity" aria-pressed="false">Everyday</button>
@@ -145,6 +145,9 @@
           <li><a class="tile" href="#pingbuddy" data-app="pingbuddy" data-cats="ai dev" data-edge="#d8702c" style="--a: #FF8A3D">
             <span class="face"><img src="assets/icons/pingbuddy.svg" width="104" height="104" alt="" loading="lazy"></span>
             <b>PingBuddy</b><small>Agent schedules</small></a></li>
+          <li><a class="tile" href="#tradeloft" data-app="tradeloft" data-cats="productivity ai" data-edge="#3a7f8c" style="--a: #FFD84D">
+            <span class="face"><img src="assets/icons/tradeloft.svg" width="104" height="104" alt="" loading="lazy"></span>
+            <b>Tradeloft</b><small>Stock research</small></a></li>
           </ul>
         </section>
 
@@ -155,7 +158,7 @@
           </article>
           <article class="step">
             <h2>The AI runs right here.</h2>
-            <p>Whisper, Qwen 2.5, bge-m3 and CLIP share one GPU. There's no bill per request, so every app gets to use them. Twenty-three of the apps also speak MCP, so an agent can search my notes or print a PDF.</p>
+            <p>Whisper, Qwen 2.5, bge-m3 and CLIP share one GPU. There's no bill per request, so every app gets to use them. Twenty-four of the apps also speak MCP, so an agent can search my notes or print a PDF.</p>
           </article>
           <article class="step">
             <h2>The data stays on a disk I can touch.</h2>
@@ -183,9 +186,9 @@
 
     <section class="weeks" id="weeks" aria-labelledby="weeks-title">
       <div class="weeks-head">
-        <h2 id="weeks-title">Twenty-five days, twenty-five apps.</h2>
+        <h2 id="weeks-title">Twenty-six days, twenty-six apps.</h2>
         <p class="before">First came <button type="button" data-app="wisprram"><img src="assets/icons/wisprram.png" width="48" height="48" alt="" loading="lazy">WisprRam</button> on Nov 9: dictation that runs on the server's GPU. A small remote followed on Nov 12, and on Nov 28 the server was locked down to my own devices.</p>
-        <p class="reader" aria-live="polite"><b>Dec 1 to Dec 25</b> <span>Point at a day to see what it brought.</span></p>
+        <p class="reader" aria-live="polite"><b>Dec 1 to Dec 26</b> <span>Point at a day to see what it brought.</span></p>
       </div>
       <div class="table">
         <ol class="calendar">
@@ -239,6 +242,8 @@
           <button type="button" data-day="Dec 24" data-apps="renewloft"><span class="pics"><img src="assets/icons/renewloft.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Renewloft</b> <span>A slip that rings before a trial ends.</span></span></button></li>
         <li style="--i: 24" class="on n1"><time datetime="2026-12-25">25</time>
           <button type="button" data-day="Dec 25" data-apps="pingdesk"><span class="pics"><img src="assets/icons/pingdesk.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Pingdesk</b> <span>One tray of alerts for agents.</span></span></button></li>
+        <li style="--i: 25" class="on n1"><time datetime="2026-12-26">26</time>
+          <button type="button" data-day="Dec 26" data-apps="tradeloft"><span class="pics"><img src="assets/icons/tradeloft.svg" width="48" height="48" alt="" loading="lazy"></span><span class="what"><b>Tradeloft</b> <span>A research desk for stocks that keeps my reasons next to what happened afterwards.</span></span></button></li>
         </ol>
       </div>
     </section>
@@ -731,6 +736,24 @@
         </ul>
         <p class="stack">Python, FastAPI, SQLite, MCP, tmux, Kotlin</p>
         <p class="go"><a class="btn solid" href="https://pingbuddy.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/pingbuddy">Code</a></p>
+      </div>
+    </article>
+    <article class="app" id="app-tradeloft" data-app="tradeloft" style="--a: #FFD84D" aria-labelledby="t-tradeloft" hidden>
+      <div class="art">
+        <div class="shot"><img src="assets/shots/tradeloft.jpg" width="1600" height="1000" alt="A stock's page in Tradeloft: six horizons from a day to ten years as one bent strip, small ducks holding it where the reasons are, and the odds under each horizon" loading="lazy"></div>
+        <button class="play" type="button" data-film="https://github.com/OpenVibes/tradeloft/releases/latest/download/Tradeloft_demo.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</button>
+      </div>
+      <div class="words">
+        <img class="badge" src="assets/icons/tradeloft.svg" width="72" height="72" alt="" loading="lazy">
+        <h3 id="t-tradeloft">Tradeloft</h3>
+        <p class="slogan">Get your ducks in a row.</p>
+        <ul>
+          <li>Watches prices, news and filings, Indian companies first, and opens on what changed since you last looked.</li>
+          <li>Every stock gets six horizons, from a day to ten years, drawn as one bent strip. Your reasons hold it in place like a boatbuilder's lead ducks, and you hear about it when one stops being true.</li>
+          <li>Agents research with 60 tools over MCP, and every pick comes with the case against it. It never places an order.</li>
+        </ul>
+        <p class="stack">Python, FastAPI, SQLite, MCP, Kotlin</p>
+        <p class="go"><a class="btn solid" href="https://tradeloft.servewell.site/">Visit the site</a><a class="btn line" href="https://github.com/OpenVibes/tradeloft">Code</a></p>
       </div>
     </article>
     <div class="bar">

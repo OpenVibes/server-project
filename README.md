@@ -1,10 +1,10 @@
 # Server Project
 
-**A laptop turned home server, and the twenty-six apps I built to run on it.**
+**A laptop turned home server, and the twenty-seven apps I built to run on it.**
 
 Website: https://servewell.site/
 
-Movies, notes, pictures, printing, dictation, messages and calls, an app store, shopping lists, a daily record that turns into posts, a library of every film cut, a notebook lab, a shelf for every LaTeX draft, a map of every research paper, a glass for each coding agent's limit, a page for every meme my friends send, a food diary, a slip that rings before a trial ends, a tray of alerts for agents, a local AI chat and a status page for all of it, all on my own hardware, with the AI on its own GPU.
+Movies, notes, pictures, printing, dictation, messages and calls, an app store, shopping lists, a daily record that turns into posts, a library of every film cut, a notebook lab, a shelf for every LaTeX draft, a map of every research paper, a glass for each coding agent's limit, a page for every meme my friends send, a food diary, a slip that rings before a trial ends, a tray of alerts for agents, a research desk for stocks, a local AI chat and a status page for all of it, all on my own hardware, with the AI on its own GPU.
 Every service listens only on a private Tailscale network, and nothing goes to someone else's cloud.
 
 ## The apps
@@ -37,6 +37,7 @@ Every service listens only on a private Tailscale network, and nothing goes to s
 | **Renewloft** | Throw it in, it rings on time: subscriptions, trials, bills and warranties from one line in your own words, with an Android app that rings offline | [OpenVibes/renewloft](https://github.com/OpenVibes/renewloft) |
 | **Pingdesk** | One inbox for your agents: apps post alerts, one agent claims each, and you only hear the questions | [OpenVibes/pingdesk](https://github.com/OpenVibes/pingdesk) |
 | **PingBuddy** | Your agents, on the clock: coding agents that start on a schedule or a webhook on your own computer, and an Android app that rings when one has a question | [OpenVibes/pingbuddy](https://github.com/OpenVibes/pingbuddy) |
+| **Tradeloft** | Get your ducks in a row: a research desk for Indian stocks, with dated trend turns, six horizons for each company, picks with the case against them, and 60 MCP tools. It never places an order | [OpenVibes/tradeloft](https://github.com/OpenVibes/tradeloft) |
 
 ## How it runs
 
@@ -53,11 +54,11 @@ Preview it with any static server:
 python3 -m http.server 8000
 ```
 
-- `scene.js` builds the laptop, its insides and the twenty-six app keys in code with [three.js](https://threejs.org) (a trimmed copy in `vendor/`, MIT). There are no model files.
+- `scene.js` builds the laptop, its insides and the twenty-seven app keys in code with [three.js](https://threejs.org) (a trimmed copy in `vendor/`, MIT). There are no model files.
 - `main.js` ties the scene to the scroll, opens each app from its key, and fills the calendar.
 - The app details are plain HTML in `index.html`, so they work as links (`/#surflex`), for search engines and without JavaScript.
 - With `prefers-reduced-motion` or without WebGL the page is still: same content, a picture of the laptop, no 3D.
-- `assets/keys.webp` holds the key faces, five to a row, in the order the tiles have in `index.html`. A new app needs a face there, a place on the keyboard (`ROWS` in `scene.js`), a tile, its details and a day in the calendar.
+- `assets/keys.webp` holds the key faces, six to a row, in the order the tiles have in `index.html`. A new app needs a face there, a place on the keyboard (`ROWS` in `scene.js`), a tile, its details and a day in the calendar.
 - The typeface is [Mona Sans](https://github.com/github/mona-sans) (SIL Open Font License).
 
 ## License

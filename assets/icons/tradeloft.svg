@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Tradeloft">
+  <rect width="512" height="512" rx="116" fill="#14343B"/>
+  <g stroke="#2B5A62" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M128 60V452M256 60V452M384 60V452M60 128H452M60 256H452M60 384H452"/>
+  </g>
+  <path d="M44 432C150 420 214 392 286 346S402 238 468 116" fill="none" stroke="#F3ECDC" stroke-width="26" stroke-linecap="round"/>
+  <g transform="translate(226 250) rotate(-29) scale(1.08)">
+    <path d="M-124 34C-138 6-150-26-156-58C-124-52-98-38-74-18C-52-34-22-40 6-34C10-44 14-52 20-60C4-106 36-150 84-148C126-146 152-112 146-74C143-54 134-40 124-28C134 14 118 62 84 84H-62C-92 78-112 60-124 34Z" fill="#FFD84D"/>
+    <path d="M140-104C168-108 190-100 204-86C190-70 166-64 144-70Z" fill="#FF8A5C"/>
+    <circle cx="96" cy="-100" r="13" fill="#14343B"/>
+    <path d="M-70 14C-46 44 4 52 44 26" fill="none" stroke="#C99A1E" stroke-width="16" stroke-linecap="round"/>
+  </g>
+</svg>
