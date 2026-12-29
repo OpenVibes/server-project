@@ -194,9 +194,9 @@ calendar.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   read(b);
   const list = names(b.dataset.apps); if (!list.length) return;
-  const pics = $$("img", b), k = Math.max(0, pics.indexOf(e.target));
-  open(list[k], pics[k].getBoundingClientRect());
+  open(list[0], $("img", b).getBoundingClientRect()); // one app a day
 });
+$(".before button").addEventListener("click", (e) => { const b = e.currentTarget; open(b.dataset.app, $("img", b).getBoundingClientRect()); });
 
 let lastY = scrollY;
 function onScroll() {
@@ -209,7 +209,7 @@ function onScroll() {
   if (root.dataset.at !== at) { root.dataset.at = at; $("meta[name=theme-color]").content = { green: "#0e3d2e", under: "#04120d", paper: "#eaf1ec" }[at]; }
   if (still) return;
   const w = why.getBoundingClientRect(); why.style.setProperty("--p", clamp((h * 0.86 - w.top) / (h * 0.5 + w.height)).toFixed(4));
-  const c = calendar.parentElement.getBoundingClientRect(); calendar.style.setProperty("--p", clamp((h * 0.98 - c.top) / (h * 0.62)).toFixed(4));
+  const c = calendar.parentElement.getBoundingClientRect(); calendar.style.setProperty("--p", clamp((h * 0.98 - c.top) / Math.min(h * 0.62, c.height + h * 0.12)).toFixed(4));
   scene?.setScroll(stageAt());
 }
 addEventListener("scroll", onScroll, { passive: true });
