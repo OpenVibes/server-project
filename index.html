@@ -52,7 +52,10 @@
 
         <div class="hero-foot">
           <p>One laptop runs twenty-seven apps I wrote for it: films, notes, chat, printing and a local AI. Nothing goes to someone else's cloud.</p>
-          <a class="btn light" href="#apps">See the apps</a>
+          <div class="ways">
+            <a class="btn light" href="#apps">See the apps</a>
+            <a class="btn film-key" href="https://github.com/OpenVibes/server-project/releases/download/recap-2026/Server_Project_Recap.mp4" data-watch><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Watch the film</a>
+          </div>
         </div>
 
         <section class="apps" id="apps" aria-labelledby="apps-title">
@@ -184,6 +187,24 @@
       <p>It started with a laptop that sat idle most of the day. Each app began as <em>“why does this need someone else's server?”</em> and ended as something I use from my Mac, my phone and my terminal.</p>
     </section>
 
+    <section class="reel" id="film" aria-labelledby="film-title">
+      <div class="reel-head">
+        <h2 id="film-title">December, in 46 seconds.</h2>
+        <p>Every key is an app. Each one grows into a tower of its own code, a floor for every thousand lines and a lit window for every test.</p>
+      </div>
+      <a class="frame" href="https://github.com/OpenVibes/server-project/releases/download/recap-2026/Server_Project_Recap.mp4" data-watch>
+        <img src="assets/film.webp" width="1600" height="900" alt="A still from the film: the laptop's keys have grown into a small city with lit windows, and fireworks go off above it. It says: 75 releases, one firework each." loading="lazy">
+        <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>Play the film</span>
+      </a>
+      <dl class="count">
+        <div><dt>apps, 27 of them on this page</dt><dd>41</dd></div>
+        <div><dt>lines of code</dt><dd>834,103</dd></div>
+        <div><dt>tests</dt><dd>7,234</dd></div>
+        <div><dt>releases since December 1</dt><dd>75</dd></div>
+      </dl>
+      <p class="fine">Counted on January 1, 2027, without libraries, generated files, comments or blank lines.</p>
+    </section>
+
     <section class="weeks" id="weeks" aria-labelledby="weeks-title">
       <div class="weeks-head">
         <h2 id="weeks-title">Twenty-six days, twenty-six apps.</h2>
@@ -265,6 +286,10 @@
     <p>Also on the same laptop: Immich for my photos, TypeDash (my typing game, now with 49 themes), screen recordings exported on its GPU, and coding agents at work.</p>
     <p><span>Server Project by OpenVibes, MIT licensed.</span> <a href="https://github.com/OpenVibes/server-project">This site's code</a> <a href="https://x.com/SharmaAni236">X</a> <a href="https://github.com/anisharma07">GitHub</a></p>
   </footer>
+
+  <dialog id="cinema" aria-label="The film: December, in 46 seconds">
+    <button type="button" aria-label="Close the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </dialog>
 
   <dialog id="sheet" tabindex="-1" aria-label="App details">
     <div class="cover" aria-hidden="true"><img src="assets/mascot.svg" width="100" height="100" alt=""></div>

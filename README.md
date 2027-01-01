@@ -4,6 +4,8 @@
 
 Website: https://servewell.site/
 
+[December, in 46 seconds](https://servewell.site/#film): a film of the whole server. 41 apps (27 of them below), 834,103 lines of code, 7,234 tests and 75 releases since December 1, counted on January 1, 2027.
+
 Movies, notes, pictures, printing, dictation, messages and calls, an app store, shopping lists, a daily record that turns into posts, a library of every film cut, a notebook lab, a shelf for every LaTeX draft, a map of every research paper, a glass for each coding agent's limit, a page for every meme my friends send, a food diary, a slip that rings before a trial ends, a tray of alerts for agents, a research desk for stocks, a local AI chat and a status page for all of it, all on my own hardware, with the AI on its own GPU.
 Every service listens only on a private Tailscale network, and nothing goes to someone else's cloud.
 
@@ -47,7 +49,7 @@ Every service listens only on a private Tailscale network, and nothing goes to s
 
 ## This site
 
-Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages from `main`. Nothing loads from another site until you press "Play the film".
+Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages from `main`. Nothing loads from another site until you press "Play the film" or "Watch the film".
 Preview it with any static server:
 
 ```bash

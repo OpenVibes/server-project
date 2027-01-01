@@ -11,7 +11,7 @@ const story = $(".story"), stage = $(".stage"), nav = $(".nav");
 const tiles = $$(".tile"), ids = tiles.map((t) => t.dataset.app), index = new Map(ids.map((id, i) => [id, i]));
 // where the story rests, in screens from its top
 const REST = { top: 0, apps: 1.95, inside: 3.95 };
-let scene = null;
+let scene = null, run = () => {};   // run: starts or rests the 3D scene
 const phone = matchMedia("(max-width: 760px), (max-aspect-ratio: 17/20)");
 
 /** A spring as a CSS easing. `bounce` 0 is critically damped. */
@@ -137,6 +137,37 @@ sheet.addEventListener("pointermove", (e) => {
   const r = art.getBoundingClientRect();
   art.style.setProperty("--rx", ((e.clientX - r.left) / r.width - 0.5) * 2); art.style.setProperty("--ry", ((e.clientY - r.top) / r.height - 0.5) * 2);
 });
+
+// ------------------------------------------------------------------ the film: it grows out of whatever opened it
+const cinema = $("#cinema");
+let filmFrom = null;
+const overFilm = (el) => {
+  const f = el.getBoundingClientRect(), t = cinema.getBoundingClientRect();
+  return `translate(${f.left + f.width / 2 - t.left - t.width / 2}px, ${f.top + f.height / 2 - t.top - t.height / 2}px) scale(${f.width / t.width})`;
+};
+function watch(from) {
+  filmFrom = from;
+  const v = Object.assign(document.createElement("video"), { src: from.href, poster: "assets/film.webp", controls: true, autoplay: true, playsInline: true });
+  cinema.prepend(v);
+  cinema.style.removeProperty("--dim");
+  cinema.showModal(); v.focus();
+  root.classList.add("locked"); run();
+  if (!still) cinema.animate([{ transform: overFilm(from), opacity: 0.4 }, { opacity: 1, offset: 0.3 }, { transform: "none", opacity: 1 }], { duration: 620, easing: EASE.close });
+}
+async function unwatch() {
+  const v = $("video", cinema); if (!v || cinema.dataset.going) return;
+  v.pause();
+  if (!still) {
+    cinema.dataset.going = 1; cinema.style.setProperty("--dim", 0);
+    await cinema.animate([{ transform: "none", opacity: 1 }, { opacity: 1, offset: 0.6 }, { transform: overFilm(filmFrom), opacity: 0 }], { duration: 380, easing: EASE.close, fill: "forwards" }).finished.catch(() => {});
+    cinema.getAnimations().forEach((a) => a.cancel()); delete cinema.dataset.going;
+  }
+  cinema.close();
+}
+cinema.addEventListener("close", () => { $("video", cinema)?.remove(); root.classList.remove("locked"); run(); });   // also when the browser closes it itself
+$$("[data-watch]").forEach((a) => a.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); watch(a); }));
+cinema.addEventListener("cancel", (e) => { e.preventDefault(); unwatch(); });
+cinema.addEventListener("click", (e) => { if (e.target === cinema || e.target.closest("button")) unwatch(); });
 
 // ------------------------------------------------------------------ tiles and filters
 const grid = $(".grid");
@@ -276,7 +307,7 @@ async function live() {
   stage.addEventListener("click", (e) => { if (e.target.closest("a, button") || stageAt() > 0.35) return; const s = stage.getBoundingClientRect(); made.clickAt(e.clientX - s.left, e.clientY - s.top); });
 
   let near = true;
-  const run = () => (near && !document.hidden ? made.start() : made.stop());
+  run = () => (near && !document.hidden && !cinema.open ? made.start() : made.stop());
   new IntersectionObserver(([e]) => { near = e.isIntersecting; run(); }).observe(stage);
   document.addEventListener("visibilitychange", run);
   run();
